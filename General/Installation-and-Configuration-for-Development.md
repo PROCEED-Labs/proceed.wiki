@@ -118,18 +118,22 @@ Install and run all software how it is described in the [README](https://github.
 - `yarn dev`: start of the PROCEED Engine in dev mode
 - `yarn dev-ms-server`: start of the PROCEED Management System in dev mode
 
-Beware: We are using HTTPS with a self-signed certificate for development. This will most likely lead to your browser warning you upon the first start of the frontend. You have to accept that warning and create an exception to continue to the site. The self-signed certificate will also lead to errors when the frontend tries to connect to the other HTTPS endpoints (API, Webpack-Dev-Server, WebSocket and Puppeteer-Server). The easiest way to solve this, is to open all endpoints directly inside the browser and add an exception for every endpoint-certificate combination. For the development this is:
+_Beware:_ We are using HTTPS with a self-signed certificate for development. This will most likely lead to your browser warning you upon the first start of the frontend. You have to accept that warning and create an exception to continue to the site. The self-signed certificate will also lead to errors when the frontend tries to connect to the other HTTPS endpoints (API, Webpack-Dev-Server, WebSocket and Puppeteer-Server). The easiest way to solve this, is to open all endpoints directly inside the browser and add an exception for every endpoint-certificate combination. For the development this is:
   - API: https://localhost:33080/ 
   - WebSocket: https://localhost:33081/
   - Webpack-Dev-Server (Frontend): https://localhost:33083/
   - Puppeteer-Server: https://localhost:33084/
 
-This should allow the frontend to connect to the other endpoints in subsequent tries.
+This should allow the Frontend to connect to the other endpoints in subsequent tries.
 
 
 ## Developing for PROCEED
 
-1. make sure you have the development environment properly configured and every extension enabled
-   - Add Dependencies: navigate into the project folder, e.g. `cd src/management-system`, and use `yarn add [--dev] eslint` to add a dependency => this automatically add the dependency to the `package.json` of the current project but hoist the installation to `root/node_modules` (instead of the `node_modules` folder of the current project)
+- make sure you have the development environment properly configured and every extension enabled
+- Read the [Contribution Guide](Contribution-Guidelines-for-Development)
+- Read how to [Debug the MS and the Engine](Debugging)
+- Read how to [handle Errors](Error-Handling)
+
+- _Add Dependencies:_ navigate into the project folder, e.g. `cd src/management-system`, and use `yarn add [--dev] eslint` to add a dependency => this automatically add the dependency to the `package.json` of the current project but hoist the installation to `root/node_modules` (instead of the `node_modules` folder of the current project)
    - there is only one `yarn.lock` file in the root of the PROCEED repo
-2. Ideally: write tests before writing the actual source code (like TDD development style). You can find example tests in the projects
+- Ideally: write tests before writing the actual source code (like TDD development style). You can find example tests in the projects
