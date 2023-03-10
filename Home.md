@@ -20,7 +20,7 @@ This wiki documents important information about the internal structures and impl
 - [BPMN process serialization to XML: Working with XML and XSD files](PROCEED-working-with-xsd-files) 
 - [How the processes are versioned](https://docs.proceed-labs/concepts/versioning/)
 ---
-- [Origin and History of the PROCEED System](History-of-the-PROCEED-System)
+- [Origin and History of the PROCEED System](History-of-PROCEED)
 
 
 ## Documentation concerning _MS_ and _Engine_
