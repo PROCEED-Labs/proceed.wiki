@@ -2,25 +2,25 @@
 
 PROCEED is an open-source process documentation, analysis and automation tool. It is designed as a fully comprehensive process management system and offers special features for internal Business Process organisation, Industry 4.0, Smart Home and Supply Chains.
 
-The PROCEED system basically consists of two software packages: the Management System (MS) and the Engine. These systems in turn consist of several components. 
+The PROCEED system basically consists of two software packages: the _Management System (MS)_ and the _Engine_. These systems in turn consist of several components. 
 
-This wiki documents important information about the internal structures and implementations that are necessary for the further development of the PROCEED software. For easy, immediate start of development, follow the instructions for local execution in the [README](https://github.com/PROCEED-Labs/proceed) and additionally our [recommendations for setting up the development environment](Installation-and-Configuration-for-Development). Also, you should read the [Contribution page](Contribution) and must sign the [Contributor Agreement](https://cla-assistant.io/PROCEED-Labs/proceed) before we can accept any pull request from you. 
+This wiki documents important information about the internal structures and implementations that are necessary for the further development of the PROCEED software. For easy, immediate start of development, follow the instructions for local execution in the [README](https://github.com/PROCEED-Labs/proceed) and additionally our [recommendations for setting up the development environment](Installation-and-Configuration-for-Development). Also, you should read the [Contribution Guidelines page](Contribution-Guidelines-for-Development) and must sign the [Contributor Agreement](https://cla-assistant.io/PROCEED-Labs/proceed) before we can accept any pull request from you. 
 
 
-## General Documentation concerning MS and Engine
+## General Documentation concerning _MS_ and _Engine_
 
 - [Git Repository Organisation](Git-Repo-Organisation)
 - [Download, Installation and Configuration for Development](Installation-and-Configuration-for-Development)
 - [Environments, Servers, MS Systems and Deployment Pipeline](Environments,-Servers,-MS-Systems-and-Deployment-Pipeline)
 - [BPMN process serialization to XML: Working with XML and XSD files](PROCEED-working-with-xsd-files) 
 - [How the processes are versioned](https://docs.proceed-labs/concepts/versioning/)
-- [Contribution](Contribution)
+- [Contribution Guidelines for Development](Contribution-Guidelines-for-Development)
 - [Origin and History of the PROCEED system + Past Contributors]()
 
 ---
 
-- [REST Endpoints: Process Artifacts on Engine and MS](Process-Artifacts:-Content-and-REST-Endpoints-on-the-Management-System-and-Engine)
-- [REST Endpoints: Common Functionality on Engine and MS (Config, Logging, Machine, Evaluation)](REST:-Common-Functionality)
+- [REST Endpoints: Process Artifacts on Engine and MS](Process-Artifacts-Content-and-REST-Endpoints-on-the-Management-System-and-Engine)
+- [REST Endpoints: Common Functionality on Engine and MS (Config, Logging, Machine, Evaluation)](REST-Common-Functionality)
 - [Configuration files of the MS and Engine -- not in `config_default.json`](Config-Files)
 - [Debugging](Debugging)
 - [JSDoc commenting and documentation](PROCEED-JSDoc-Documentation)
