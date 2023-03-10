@@ -1,4 +1,4 @@
-> _Hint Windows:_ in Windows you can use the normal command line, but then the installation of the dependencies need a little bit more time because some dependencies have to be build for Windows with node-gyp. You can also use the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/en-us/windows/wsl/install-win10) with Ubuntu (and the build-essentials toolchain)
+> _Hint Windows:_ in Windows you can use the normal command line, but then the installation of the dependencies need a little bit more time because some dependencies have to be build for Windows with node-gyp. You can also use the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/en-us/windows/wsl/install-win10) with Ubuntu (and the build-essentials toolchain)<br/>
 > _Hint Mac OS with ARM CPUs:_ Chrome (Puppeteer) must be adapted for the new ARM CPUs. Install [new Chrome like here](https://linguinecode.com/post/how-to-fix-m1-mac-puppeteer-chromium-arm64-bug) and manually set the Electron version to 11.0.0 or higher
 
 
