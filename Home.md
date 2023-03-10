@@ -13,6 +13,7 @@ This wiki documents important information about the internal structures and impl
 - [Contribution Guidelines for Development](Contribution-Guidelines-for-Development)
 - [Debugging](Debugging)
 - [JSDoc commenting and documentation](PROCEED-JSDoc-Documentation)
+- [E2E Testing the GUI with Playwright](E2E-Testing-the-GUI-with-Playwright)
 - [Error Handling and Crashing](Error-Handling)
 ---
 - [Git Repository Organisation](Git-Repo-Organisation)
