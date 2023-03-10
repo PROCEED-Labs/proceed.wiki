@@ -1,13 +1,11 @@
-# Guidelines
+## Code Understandability
 
-## Understandability
-
-One very important point is understandability. So, please consider the following points:
+One very important point is understandability fo the source code. So, please consider the following points:
 
 - prefer long descriptive names instead of short, abbreviated names (variables, files, resources, etc.): `bpmn-activity-modifications-in-xml.js` instead of `act-mod.js`
-- comment the source code, so that it is absolutely clear what is done. On a class/file level it is preferred to use JSDoc (we have a [wiki entry](General/PROCEED-JSDoc-Documentation) for that), inside a function normal `//` are preferred
-- internal concepts about the program code and structures should be documented in the wiki
-- concepts that influence the handling with the programs should be documented at [the public docu website](https://gitlab.com/dBPMS-PROCEED/proceed-documentation-website)
+- comment the source code, so that it is absolutely clear what is done. On a class/file level it is preferred to use JSDoc (we have a [wiki entry](General/PROCEED-JSDoc-Documentation) for that), inside a function `//` are preferred
+- overarching, internal concepts about the program code and structures should be documented in the wiki
+- concepts that influence the handling with the programs should be documented at [the public user docu](https://docs.proceed-labs.org/)
 
 ## Naming Convention
 
@@ -37,4 +35,4 @@ We try to have a low footprint and an understanding of the underlying code, so:
 
 ## Errors
 
-[see the wiki page about error handling](General/Error-Handling)
+[see the wiki page about error handling](Error-Handling)
