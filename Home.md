@@ -61,7 +61,8 @@ This wiki documents important information about the internal structures and impl
 ## PROCEED Management System
 
 - [Architecture of the Server and the Desktop Application](Architecture-Server-and-Desktop-App)
-- [MS-Server: Network Ports and Endpoint URLs](PROCEED-MS-Server-Network-Ports-and-Endpoint-URLs)
+- [MS-Server: main Communication Components, Network Ports and Endpoints](PROCEED-MS-Server-Backend;-Communication-Components,-Network-Ports-and-Endpoints)
+- [MS-Server: Development, Ports and Build](PROCEED-MS-Server;-Development,-Ports-and-Build)
 - [Source Code Structure, Components and Software Libs](PROCEED-MS-Code-Structure) 
 - [Configuration Values](PROCEED-MS-Configuration)
 
