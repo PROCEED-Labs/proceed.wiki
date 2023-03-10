@@ -7,17 +7,19 @@ The PROCEED system basically consists of two software packages: the _Management 
 This wiki documents important information about the internal structures and implementations that are necessary for the further development of the PROCEED software. For easy, immediate start of development, follow the instructions for local execution in the [README](https://github.com/PROCEED-Labs/proceed) and additionally our [recommendations for setting up the development environment](Installation-and-Configuration-for-Development). Also, you should read the [Contribution Guidelines page](Contribution-Guidelines-for-Development) and must sign the [Contributor Agreement](https://cla-assistant.io/PROCEED-Labs/proceed) before we can accept any pull request from you. 
 
 
-## General Documentation concerning _MS_ and _Engine_
+## General Documentation
 
-- [Git Repository Organisation](Git-Repo-Organisation)
 - [Download, Installation and Configuration for Development](Installation-and-Configuration-for-Development)
+- [Contribution Guidelines for Development](Contribution-Guidelines-for-Development)
+---
+- [Git Repository Organisation](Git-Repo-Organisation)
 - [Environments, Servers, MS Systems and Deployment Pipeline](Environments,-Servers,-MS-Systems-and-Deployment-Pipeline)
 - [BPMN process serialization to XML: Working with XML and XSD files](PROCEED-working-with-xsd-files) 
 - [How the processes are versioned](https://docs.proceed-labs/concepts/versioning/)
-- [Contribution Guidelines for Development](Contribution-Guidelines-for-Development)
+---
 - [Origin and History of the PROCEED system + Past Contributors]()
 
----
+## Documentation concerning _MS_ and _Engine_
 
 - [REST Endpoints: Process Artifacts on Engine and MS](Process-Artifacts-Content-and-REST-Endpoints-on-the-Management-System-and-Engine)
 - [REST Endpoints: Common Functionality on Engine and MS (Config, Logging, Machine, Evaluation)](REST-Common-Functionality)
