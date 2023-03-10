@@ -1,73 +1,76 @@
 # PROCEED Project Internal Wiki for Development
 
+PROCEED is an open-source process documentation, analysis and automation tool. It is designed as a fully comprehensive process management system and offers special features for internal Business Process organisation, Industry 4.0, Smart Home and Supply Chains.
 
-For Quick Starting the Management System (MS) or the Engine, have a look at the [README](https://gitlab.com/dBPMS-PROCEED/proceed/-/blob/master/README.md)
+The PROCEED system basically consists of two software packages: the Management System (MS) and the Engine. These systems in turn consist of several components. 
+
+This wiki documents important information about the internal structures and implementations that are necessary for the further development of the PROCEED software. For easy, immediate start of development, follow the instructions for local execution in the [README](https://github.com/PROCEED-Labs/proceed) and additionally our [recommendations for setting up the development environment](Installation-and-Configuration-for-Development). Also, you should read the [Contribution page](Contribution) and must sign the [Contributor Agreement](https://cla-assistant.io/PROCEED-Labs/proceed) before we can accept any pull request from you. 
+
 
 ## General Documentation concerning MS and Engine
 
-[test](Git-Repo-Organisation)
-
-- [Git Repository Organisation](General/Git-Repo-Organisation)
-- [Download, Installation and Configuration for Development](General/Installation-and-Configuration-for-Development)
-- [Environments, Servers, MS Systems and Deployment Pipeline](General/Environments,-Servers,-MS-Systems-and-Deployment-Pipeline)
-- [Working with XML and XSD files for BPMN processes](General/PROCEED-working-with-xsd-files) 
+- [Git Repository Organisation](Git-Repo-Organisation)
+- [Download, Installation and Configuration for Development](Installation-and-Configuration-for-Development)
+- [Environments, Servers, MS Systems and Deployment Pipeline](Environments,-Servers,-MS-Systems-and-Deployment-Pipeline)
+- [BPMN process serialization to XML: Working with XML and XSD files](PROCEED-working-with-xsd-files) 
 - [How the processes are versioned](https://docs.proceed-labs/concepts/versioning/)
-- [Contribution](General/Contribution)
+- [Contribution](Contribution)
+- [Origin and History of the PROCEED system + Past Contributors]()
 
 ---
 
-- [REST Endpoints: Process Artifacts on Engine and MS](Engine-and-MS/Process-Artifacts:-Content-and-REST-Endpoints-on-the-Management-System-and-Engine)
-- [REST Endpoints: Common Functionality on Engine and MS (Config, Logging, Machine, Evaluation)](Engine-and-MS/REST:-Common-Functionality)
-- [Configuration files of the MS and Engine -- not in `config_default.json`](Engine-and-MS/Config-Files)
-- [Debugging](Engine-and-MS/Debugging)
-- [JSDoc commenting and documentation](Engine-and-MS/PROCEED-JSDoc-Documentation)
-- [Error Handling and Crashing](Engine-and-MS/Error-Handling)
+- [REST Endpoints: Process Artifacts on Engine and MS](Process-Artifacts:-Content-and-REST-Endpoints-on-the-Management-System-and-Engine)
+- [REST Endpoints: Common Functionality on Engine and MS (Config, Logging, Machine, Evaluation)](REST:-Common-Functionality)
+- [Configuration files of the MS and Engine -- not in `config_default.json`](Config-Files)
+- [Debugging](Debugging)
+- [JSDoc commenting and documentation](PROCEED-JSDoc-Documentation)
+- [Error Handling and Crashing](Error-Handling)
 
 ### PROCEED Engine
 
-- [Platform Independence](Engine/Cross-Platform-Framework)
-- [Component Overview](Engine/Components-Overview)
-- [Engine usage, import and build structures](Engine/Engine-usage,-import-and-build-structures)
-- [NodeJS Native Part Module System](Engine/NodeJS-Native-Part-Module-System)
+- [Platform Independence](Cross-Platform-Framework)
+- [Component Overview](Components-Overview)
+- [Engine usage, import and build structures](Engine-usage,-import-and-build-structures)
+- [NodeJS Native Part Module System](NodeJS-Native-Part-Module-System)
 
 
 #### Modules:
 
-- [Process Distribution Module](Engine/Universal/Distribution/PROCEED-Engine-Process-Distribution-Module)
-  - [Engine Network Discovery](Engine/Universal/Distribution/PROCEED-Engine-Network-Discovery)
-  - [Network Abstraction: Communication and Procotol Abstraction](Engine/Universal/Distribution/PROCEED-Engine-Network-Abstraction)
-- [Process (Instance) Manager Module](Engine/Universal/Process/PROCEED-Engine-Process-Manager-Module)
-  - [Process Instance and Tokens and REST Endpoints](Engine/Universal/Process/Process-Instance,-Tokens,-Datastructure-and-REST-Endpoint)
-  - [Decider, Constraints and Examples](Engine/Universal/Process/Decision-Making)
-  - [Script execution environment for ScriptTasks and making services for it](Engine/Universal/Process/Script-Executor)
+- [Process Distribution Module](PROCEED-Engine-Process-Distribution-Module)
+  - [Engine Network Discovery](PROCEED-Engine-Network-Discovery)
+  - [Network Abstraction: Communication and Procotol Abstraction](PROCEED-Engine-Network-Abstraction)
+- [Process (Instance) Manager Module](PROCEED-Engine-Process-Manager-Module)
+  - [Process Instance and Tokens and REST Endpoints](Process-Instance,-Tokens,-Datastructure-and-REST-Endpoint)
+  - [Decider, Constraints and Examples](Decision-Making)
+  - [Script execution environment for ScriptTasks and making services for it](Script-Executor)
 - Machine Module
-  - [Logging and Log Levels](Engine/Universal/Machine/Logging)
-  - [Engine Machine Configuration Keys and Internal Keys](Engine/Universal/Machine/Configuration-Keys-and-Internal-Keys)
-  - [Environment and User Profiles](Engine/Universal/Machine/Profiles)
-  - [Machine Information](Engine/Universal/Machine/Machine-Information)
-- [Capability Module](Engine/Universal/Capability-Module/Capability-Module)
-  - [Android Capabilities](Engine/Universal/Capability-Module/Capabilities_Android)
-- [UI Module](Engine/Universal/UI/PROCEED-Engine-UI-Module)
+  - [Logging and Log Levels](Logging)
+  - [Engine Machine Configuration Keys and Internal Keys](Configuration-Keys-and-Internal-Keys)
+  - [Environment and User Profiles](Profiles)
+  - [Machine Information](Machine-Information)
+- [Capability Module](Capability-Module)
+  - [Android Capabilities](Capabilities_Android)
+- [UI Module](PROCEED-Engine-UI-Module)
 
 
 
 ### PROCEED Management System
 
-- [Architecture of the Server and the Desktop Application](MS/Architecture-Server-and-Desktop-App)
-- [Source Code Structure, Components and Software Libs](MS/PROCEED-MS-Code-Structure) 
-- [Storage Structure and Paths](MS/PROCEED-MS-Storage-Structure-and-Data)
-- [BPMN Editor: Generated BPMN, serialized Properties and `processes.json`](MS/BPMN-serialization-and-processes.json)
-- [Configuration Values](MS/PROCEED-MS-Configuration)
-- [HTML Editor: generated HTML Code](MS/PROCEED-MS-HTML-Editor)
-- [Source Code Editor: generated JS Code](MS/PROCEED-MS-JS-Editor)
-- [Architecture of the ProcessForm Components](MS/Architecture-of-the-ProcessForm-Components)
+- [Architecture of the Server and the Desktop Application](Architecture-Server-and-Desktop-App)
+- [Source Code Structure, Components and Software Libs](PROCEED-MS-Code-Structure) 
+- [Storage Structure and Paths](PROCEED-MS-Storage-Structure-and-Data)
+- [BPMN Editor: Generated BPMN, serialized Properties and `processes.json`](BPMN-serialization-and-processes.json)
+- [Configuration Values](PROCEED-MS-Configuration)
+- [HTML Editor: generated HTML Code](PROCEED-MS-HTML-Editor)
+- [Source Code Editor: generated JS Code](PROCEED-MS-JS-Editor)
+- [Architecture of the ProcessForm Components](Architecture-of-the-ProcessForm-Components)
 
 ### Identity & Access Management
 
-- [IAM Architecture](IAM/IAM-Architecture)
-- [Auth0 Setup](IAM/Auth0-Setup)
-- [Authorization](IAM/Authorization)
+- [IAM Architecture](IAM-Architecture)
+- [Auth0 Setup](Auth0-Setup)
+- [Authorization](Authorization)
 
 ### Extensions
 
-- [5thIndustry Applications](extensions/5thIndustry)
+- [5thIndustry Applications](5thIndustry)
