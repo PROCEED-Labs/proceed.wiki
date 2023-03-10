@@ -126,14 +126,3 @@ _Beware:_ We are using HTTPS with a self-signed certificate for development. Thi
 
 This should allow the Frontend to connect to the other endpoints in subsequent tries.
 
-
-## Developing for PROCEED
-
-- make sure you have the development environment properly configured and every extension enabled
-- Read the [Contribution Guide](Contribution-Guidelines-for-Development)
-- Read how to [Debug the MS and the Engine](Debugging)
-- Read how to [handle Errors](Error-Handling)
-
-- _Add Dependencies:_ navigate into the project folder, e.g. `cd src/management-system`, and use `yarn add [--dev] eslint` to add a dependency => this automatically add the dependency to the `package.json` of the current project but hoist the installation to `root/node_modules` (instead of the `node_modules` folder of the current project)
-   - there is only one `yarn.lock` file in the root of the PROCEED repo
-- Ideally: write tests before writing the actual source code (like TDD development style). You can find example tests in the projects
