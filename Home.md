@@ -30,7 +30,7 @@ This wiki documents important information about the internal structures and impl
 - [Configuration Files of the MS and Engine -- not in `config_default.json`](Config-Files)
 
 
-### PROCEED Engine
+## PROCEED Engine
 
 - [Platform Independence](Cross-Platform-Framework)
 - [Component Overview](Components-Overview)
@@ -38,7 +38,7 @@ This wiki documents important information about the internal structures and impl
 - [NodeJS Native Part Module System](NodeJS-Native-Part-Module-System)
 
 
-#### Modules:
+#### Engine Modules:
 
 - [Process Distribution Module](PROCEED-Engine-Process-Distribution-Module)
   - [Engine Network Discovery](PROCEED-Engine-Network-Discovery)
@@ -58,18 +58,25 @@ This wiki documents important information about the internal structures and impl
 
 
 
-### PROCEED Management System
+## PROCEED Management System
 
 - [Architecture of the Server and the Desktop Application](Architecture-Server-and-Desktop-App)
+- [MS-Server: Network Ports and Endpoint URLs](PROCEED-MS-Server-Network-Ports-and-Endpoint-URLs)
 - [Source Code Structure, Components and Software Libs](PROCEED-MS-Code-Structure) 
+- [Configuration Values](PROCEED-MS-Configuration)
+
+#### MS Components
+
 - [Storage Structure and Paths](PROCEED-MS-Storage-Structure-and-Data)
 - [BPMN Editor: Generated BPMN, serialized Properties and `processes.json`](BPMN-serialization-and-processes.json)
-- [Configuration Values](PROCEED-MS-Configuration)
 - [HTML Editor: generated HTML Code](PROCEED-MS-HTML-Editor)
 - [Source Code Editor: generated JS Code](PROCEED-MS-JS-Editor)
-- [Architecture of the ProcessForm Components](Architecture-of-the-ProcessForm-Components)
 
-### Identity & Access Management
+#### Vue Components
+
+- [Vue Component: Architecture of the ProcessForm Components](Architecture-of-the-ProcessForm-Components)
+
+#### MS Identity & Access Management
 
 - [IAM Architecture](IAM-Architecture)
 - [Auth0 Setup](Auth0-Setup)
