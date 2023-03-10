@@ -25,8 +25,8 @@ This wiki documents important information about the internal structures and impl
 
 ## Documentation concerning _MS_ and _Engine_
 
-- [API/Interface: Process Artifacts on Engine and MS](Process-Artifacts-Content-and-REST-Endpoints-on-the-Management-System-and-Engine)
-- [API/Interface: Common Functionality on Engine and MS (Config, Logging, Machine, Evaluation)](Interface:-Common-Functionality)
+- [API/Interface: Interface and Structure of the Process File and its related Artifacts]([API]-Interface-and-Structure-of-the-Process-File-and-its-related-Artifacts)
+- [API/Interface: Common Functionality on Engine and MS (Config, Logging, Machine, Evaluation)]([API]-Common-Functionality)
 - [Configuration Files of the MS and Engine -- not in `config_default.json`](Config-Files)
 
 
