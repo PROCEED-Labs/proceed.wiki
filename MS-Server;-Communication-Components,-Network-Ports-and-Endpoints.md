@@ -15,4 +15,6 @@ This is needed for the collaborative editing: in general, the backend server is 
 
 We decided to create a separate endpoint to host the Puppeteer files, because only _one_ client is allowed to access this endpoint and via a separate port we can easily restrict it to localhost. The endpoint runs on TCP port **33082**.
 
+---
+
 > For development, the ports of the endpoint change, [see the documentation](MS-Server;-Development,-Ports-and-Build)
