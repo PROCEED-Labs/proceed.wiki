@@ -11,6 +11,9 @@ This wiki documents important information about the internal structures and impl
 
 - [Download, Installation and Configuration for Development](Installation-and-Configuration-for-Development)
 - [Contribution Guidelines for Development](Contribution-Guidelines-for-Development)
+- [Debugging](Debugging)
+- [JSDoc commenting and documentation](PROCEED-JSDoc-Documentation)
+- [Error Handling and Crashing](Error-Handling)
 ---
 - [Git Repository Organisation](Git-Repo-Organisation)
 - [Environments, Servers, MS Systems and Deployment Pipeline](Environments,-Servers,-MS-Systems-and-Deployment-Pipeline)
@@ -19,14 +22,13 @@ This wiki documents important information about the internal structures and impl
 ---
 - [Origin and History of the PROCEED system + Past Contributors]()
 
+
 ## Documentation concerning _MS_ and _Engine_
 
-- [REST Endpoints: Process Artifacts on Engine and MS](Process-Artifacts-Content-and-REST-Endpoints-on-the-Management-System-and-Engine)
-- [REST Endpoints: Common Functionality on Engine and MS (Config, Logging, Machine, Evaluation)](REST-Common-Functionality)
-- [Configuration files of the MS and Engine -- not in `config_default.json`](Config-Files)
-- [Debugging](Debugging)
-- [JSDoc commenting and documentation](PROCEED-JSDoc-Documentation)
-- [Error Handling and Crashing](Error-Handling)
+- [API/Interface: Process Artifacts on Engine and MS](Process-Artifacts-Content-and-REST-Endpoints-on-the-Management-System-and-Engine)
+- [API/Interface: Common Functionality on Engine and MS (Config, Logging, Machine, Evaluation)](Interface:-Common-Functionality)
+- [Configuration Files of the MS and Engine -- not in `config_default.json`](Config-Files)
+
 
 ### PROCEED Engine
 
