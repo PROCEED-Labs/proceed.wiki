@@ -1,16 +1,16 @@
-The PROCEED [JSDoc documentation](https://docs.proceed-labs.org/api/) is mainly for getting nice overview/understanding of the implemented functionalities **for the developer**.
-Especially in the case of the [_Dispatcher_](https://docs.proceed-labs.org/api/module-@proceed_system.html) it can also be thought of as a reference.
+The PROCEED JSDoc documentation is mainly for getting a good overview/understanding of the implemented functionalities **for the developer**.
 
-If you want to see the JSDoc output before uploading it to the Git Repo, execute this command locally:
+Although we mainly use JSDoc to document the code inside the source files, JSDoc can create a HTML-Documentation out of the source files.
+If you want to see the JSDoc output or want to test if the written JSDoc code is correct, execute this command locally:
 ```
 yarn jsdoc
 ```
 
 Afterwards the generated HTML files are in `./jsdoc/output_html`. You can open the `index.html` to see the JSDoc documentation.
 
-For common configurations of JSDoc in the repo, [see the README inside the jsdoc folder](https://gitlab.com/dBPMS-PROCEED/proceed/-/tree/master/jsdoc).
+For configurations of the JSDoc output, [see the README inside the `jsdoc` folder](https://github.com/PROCEED-Labs/proceed/tree/main/jsdoc).
 
-This page shows how to add the correct JSDoc keywords to get a good documentation
+This wiki page shows how to add the correct JSDoc keywords to get a good documentation.
 
 ## Describing classes and functions
 
@@ -34,11 +34,10 @@ A function/class should usually at least have a JSDoc description (what+why), pa
  getEnginesWithProcessID(processID) { ...}
 ```
 
-**Don't document test classes/files with JSDoc, only use** `/* ... */`
 
 ## Vue Component Files
 
-SFC (`*.vue` files) can also be documented. Inside `methods:` you can normally use JSDoc comments before every function.
+Vue files (`*.vue`) can also be documented. Inside `methods:` you can normally use JSDoc comments before every function.
 ```
   ...
   methods: {
@@ -86,19 +85,14 @@ export default {
       ...
 ```  
 
-## Empty JSDoc blocks
-
-In the code you will often find empty JSDoc blocks like this: `/** */`
-
-So is the absolute minimum so that sth is shown in the HTML output. But if possible, document a little bit more.
 
 
 ## Creating a module or a class
 
-A _module_ or a _class_ creates a new documentation page visible in the JSDoc navigation on the right side.
+A _module_ or a _class_ creates a new documentation page visible in the generated JSDoc output.
 E.g. in the following picture `@proceed/machine, rotation, writer, ...` are modules (lowercased) and `ConfigHandler, Logging, MachineManager, ...` are classes (capitalized)
 
-![image](uploads/cc714cd000e450aaf892a6781d4e21ac/image.png)
+![image](https://user-images.githubusercontent.com/70608052/224485737-69a33d3e-36d9-4c6c-bbf4-8be1b3762b8e.png)
 
 A module is used if the JS file only consists of functions (no class):
 ```js
@@ -147,7 +141,7 @@ It's possible, but it's not beautiful.
 
 ## Visually Nesting
 
-The modules and classes can be nested to get a good looking tree structure in the JSDoc navigation, as seen in the above picture.
+The modules and classes can be nested to get a good looking tree structure in the JSDoc output, as seen in the above picture.
 
 Therefore use `@memberof`. If its under a module, prepend the module name with "module:"
 ```js
