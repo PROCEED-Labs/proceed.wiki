@@ -1,3 +1,7 @@
+## Contributor License Agreement
+
+Before you are able to deliver Pull Requests, you must accept the [Contributor License Agreement](https://cla-assistant.io/PROCEED-Labs/proceed).
+
 ## Code Understandability
 
 One very important point is understandability of the source code. So, please consider the following points:
