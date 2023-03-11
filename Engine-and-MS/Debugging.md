@@ -5,13 +5,13 @@ To debug the applications in VS Code:
 1. open the "Run" view on the left
 1. select the correct launch profile from the drop down menu (e.g. "Launch PROCEED") and start the debugging
 
-![image](uploads/54b81a855c2ad2e5987af534f9ed691b/image.png)
+![image](https://user-images.githubusercontent.com/70608052/224482803-441dc060-2fe9-498f-9dc8-7042ba270fa4.png)
 
-## Background Proceed-Engine
+## Debugging the PROCEED Engine
 
-For development, you use the NodeJS  implementation of the PROCEED Engine.  In order to debug code, NodeJS offers the ability to specify an [`--inspect` flag](https://nodejs.org/en/docs/guides/debugging-getting-started/).
+For development, you start the PROCEED Engine with its implementation for the NodeJS  runtime (the Engine has multiple implementations for different Architectures).  In order to debug code, NodeJS offers the ability to specify an [`--inspect` flag](https://nodejs.org/en/docs/guides/debugging-getting-started/).
 
-The Engine usually starts the Native Part in a process and the Universal part as a child process. However, giving a port with the inspect flag (like VS Code does) would mean that the NodeJS child process, as it gets forked, would [inherit the same executive arguments](https://nodejs.org/api/child_process.html#child_process_child_process_fork_modulepath_args_options) (including the debug port). This leads to the problem of the child process encountering an `address in use` error while trying to use the same port as the parent process.
+The Engine consists of two parts: [the Native Part and the Universal Part](Cross-Platform-Framework).  First, the NodeJS implementation starts the Native Part in a separate OS process, and then the Universal Part as a child process. However, giving a port with the inspect flag (like VS Code does) would mean that the NodeJS child process, as it gets forked, would [inherit the same executive arguments](https://nodejs.org/api/child_process.html#child_process_child_process_fork_modulepath_args_options) (including the debug port). This leads to the problem of the child process encountering an `address in use` error while trying to use the same port as the parent process.
 
 For that reason, the code checks prior to forking if an inspect flag is present and changes the port, if so. This means that the child process (the universal part of the proceed engine) is always listening on the same debug port: `59130`
 
@@ -19,7 +19,9 @@ By using the `autoAttachChildProcesses` property of the VS Code launch configura
 
 > Note that it is normal, that you see the `debugger listening` and `debugger attached` messages twice, as they appear for both, the parent process and the child process.
 
-![Bildschirmfoto_2019-03-05_um_18.21.51](uploads/fbc09911f4ef2ff5f1de9958bbc1fdac/Bildschirmfoto_2019-03-05_um_18.21.51.png)
+<img width="1152" alt="Bildschirmfoto_2019-03-05_um_18 21 51" src="https://user-images.githubusercontent.com/70608052/224482867-a6deccdf-d5a8-498c-9e26-52bb0a746f3e.png">
+
+
 
 ## Background Proceed-Management-System
 
@@ -34,7 +36,8 @@ To debug using your browsers devtools you have to start either the browser or el
 
 > Firefox doesn't seem to give you both `webpack:///src/frontend` and `webpack:///./src/frontend`
 
-![Bildschirmfoto_vom_2020-06-12_16-04-48](uploads/045f1840975af72fce0726f6bba45252/Bildschirmfoto_vom_2020-06-12_16-04-48.png)
+![Bildschirmfoto_vom_2020-06-12_16-04-48](https://user-images.githubusercontent.com/70608052/224482932-776722ff-e579-4ff3-bd35-d9a26b0c3f32.png)
+
 
 Above you can see an example from the Chromium browser where we have opened the sources tab in the devtools opened a vue file and set a breakpoint which was then stopped on when this part of the code was executed. You can also see the call stack and the panel for the current variable state.
 
@@ -65,7 +68,9 @@ This will start the server and allows you to set breakpoints inside the server c
 If you want to observe changes in the state of a vue component or store you can use the aforementioned Vue Devtools Extension in the Chrome Devtools of a running Management System.
 
 It should look similar to the following: 
-![Vue_Dev_Utils_Components](uploads/328cf52e56d4368b7bef9302d4fd1028/Vue_Dev_Utils_Components.png)
+![Vue_Dev_Utils_Components](https://user-images.githubusercontent.com/70608052/224482984-176776f4-04e1-4dca-ada5-13ac00ee4315.png)
+
+
 
 **Components**:
 Shows all currently rendered components. You can traverse the component tree like you would in the *normal* Elements tab on the left and see the current state (what is stored in data, its props etc.) of a selected component on the right.
