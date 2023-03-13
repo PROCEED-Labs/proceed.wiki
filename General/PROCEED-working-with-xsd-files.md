@@ -48,7 +48,7 @@ Supported URI protocols: `data, file, ftp, http, https`
 **Develop with Addon:**
 - the _blue line_ at the closing `>` of an element shows the problems
 
-![image](uploads/8be41980c938443609f787b9df51fc87/image.png)
+![vscode-xml-addon](https://user-images.githubusercontent.com/70608052/224583515-75b3698f-2e79-47dc-a8cc-5300ea7dd305.png)
 
 **Addon Problems:**
 - no namespace/prefix usage for attributes inside XML elements
