@@ -129,6 +129,22 @@ The fixture can then be used in the `tasklist.spec.ts` file like `page` in the [
 
 # VS Code Extension
 
-TBD:
-- screenshot and explanation of creating an Playwright test with the VSCode extension
-- short explanation of important concepts
+In order to develop and debug Playwright tests, we recommend installing the "Playwright Tests for VS Code" extension from within the extension store in VS Code.
+
+<img width="624" alt="Screenshot 2023-03-22 at 01 01 39" src="https://user-images.githubusercontent.com/6560930/226768423-2e1bc184-ce04-413c-aba8-ffcfe51fd5b4.png">
+
+This extension will add a "Testing" tab to the menu where you can see your Playwright files and tests. Each file and their individual tests can be run by clicking on the arrow next to their name. If the test succeeds, it will be marked with a green icon. If it fails, a red icon will be shown. Additionally, you can run the tests in debug mode by clicking the other arrow and make use of breakpoints.
+
+<img width="306" alt="Screenshot 2023-03-22 at 01 09 24" src="https://user-images.githubusercontent.com/6560930/226769298-b7dcb76e-ed2c-4904-9092-ce5d17b4d350.png">
+
+At the bottom of the sidemenu there are multiple useful options. With "Pick locator" you can select an element in the browser window and see the corresponding locator, which will be copied to your clipboard.
+
+<img width="307" alt="Screenshot 2023-03-22 at 01 43 20" src="https://user-images.githubusercontent.com/6560930/226773256-f3c7251d-36d7-4529-95f4-9ea4c5fb4f45.png">
+
+<img width="465" alt="Screenshot 2023-03-22 at 01 44 08" src="https://user-images.githubusercontent.com/6560930/226773269-58f1ccba-beb4-4f88-aaaf-d439664aa725.png">
+
+With "Record at cursor" you can perform actions in the browser window and Playwright will record them at your current position in the test file. This is useful to avoid tedious manual writing of locators and actions.
+
+# Tips
+
+The [best practices site of the Playwright docs](https://playwright.dev/docs/best-practices) provide useful hints for developing good end-to-end tests. Especially the section on test isolation and preferring longer tests to a lot of short ones are principles we try to follow in our tests.
