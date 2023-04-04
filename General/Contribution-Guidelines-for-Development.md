@@ -25,6 +25,14 @@ One very important point is understandability of the source code. So, please con
   - before every _commit_ there is a Prettier run automatically done with husky/git hooks, and it is also checked in the CI pipeline
   - we also have ESLint but it is for restricting some JS environment features
 
+## Trunk Based Development
+
+Our monorepo is setup to make use of [Trunk Based Development](https://trunkbaseddevelopment.com/) where all contributors frequently merge directly into main without any long-lasting feature branches. This allows for Continuous Deployment and avoids merge hell. One important concept is to never break the build. So all unstable changes should be commited in a way, that they don't disrupt production (see Feature Flags below).
+
+## Feature Flags
+
+In order to enable Trunk Based Development, we make use of Feature Flags. They are simple booleans collected in a file, that enable/disable certain features for a variety of reasons. Compared to long-lasting feature branches (where a feature is enabled by merging and disabled by a roll-back), they allow to quickly change which combination of features is enabled without complex changes to the source files themselves.
+
 ## Testing
 
 - try to write test code before you start writing the actual functionality (TDD)
