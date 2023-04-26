@@ -52,6 +52,9 @@ We try to have a low footprint and an understanding of the underlying code, so:
 - if possible, don't introduce new libraries
 - don't duplicate code, reuse it
 
+![image](https://user-images.githubusercontent.com/70608052/234568759-c87d555c-cc53-45db-b4c9-51db637e11b7.png)
+
+
 - _Add Dependencies:_ navigate into the project folder, e.g. `cd src/management-system`, and use `yarn add [--dev] eslint` to add a dependency => this automatically add the dependency to the `package.json` of the current project but hoist the installation to `root/node_modules` (instead of the `node_modules` folder of the current project)
    - there is only one `yarn.lock` file in the root of the PROCEED repo
 
