@@ -12,13 +12,13 @@ For source code versioning.
 
 
 ### Node and npm
-_Install_ the current [Node.js version](https://nodejs.org/). At least: **> 12.18.3**
+_Install_ the current [Node.js version](https://nodejs.org/). At least: **> 12.18.3**, Max: 16.20 (LTS)
 
 For **Linux and MacOS** there is the [node version manager](https://github.com/nvm-sh/nvm#installing-and-updating), which gives you a really easy way of installing Node and updating it. There is also a similar [project for **Windows**](https://github.com/coreybutler/nvm-windows)
 
 
 ### Yarn
-_Install_ Yarn for your OS: https://yarnpkg.com/en/docs/install
+_Install_ Yarn v1 for your OS: https://yarnpkg.com/en/docs/install
 
 PROCEED uses `yarn` instead of `npm` for managing the depencies within the Mono-Repo.
 
