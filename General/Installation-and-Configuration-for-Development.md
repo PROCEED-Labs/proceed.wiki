@@ -18,7 +18,11 @@ For **Linux and MacOS** there is the [node version manager](https://github.com/n
 
 
 ### Yarn
-_Install_ Yarn v1 for your OS: https://yarnpkg.com/en/docs/install
+_Install_ Yarn **v1** for your OS: https://yarnpkg.com/en/docs/install
+```
+corepack enable (if Node.js < v16.10, then npm i -g corepack)
+corepack prepare yarn@1.22.19 --activate
+```
 
 PROCEED uses `yarn` instead of `npm` for managing the depencies within the Mono-Repo.
 
