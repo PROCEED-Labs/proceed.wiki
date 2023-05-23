@@ -87,9 +87,9 @@ We have a `.vscode/settings.json` file in the root of our monorepo that configur
 _Install:_ [VSCode Link](https://marketplace.visualstudio.com/items?itemName=octref.vetur)  
 [Doku](https://vuejs.github.io/vetur/)
 
-#### VSCode Extension: EditorConfig
+#### VSCode Extension: _Disable_ EditorConfig
 
-_Install:_ [VSCode Link](https://marketplace.visualstudio.com/items?itemName=EditorConfig.EditorConfig)  
+Prettier recognizes the settings in the `.editorconfig`file (which intends to configure styling information for all IDEs). Please **don't install** the separate VSCode extension since it would set the End-of-Line code always to `LF` (-> this is wrong for Windows systems and `git` already takes care of the conversion between `CRLF`and `LF`on Windows)
 
 
 #### VSCode Extension: Playwright Test
