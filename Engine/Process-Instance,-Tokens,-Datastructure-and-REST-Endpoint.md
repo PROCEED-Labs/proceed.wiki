@@ -52,7 +52,7 @@ An Instance in a PROCEED Engine has the following data structure:
             "<milestone-id>": <number: 0-100>,
             ...
       },
-      "costsRealSetByOwner": <string: costs with specified currency>,
+      "costsRealSetByOwner": "<string: costs with specified currency>",
       "deciderStorageRounds": 0,
       "deciderStorageTime": <number: time in ms>,
       "machineHops": 0,
@@ -75,7 +75,7 @@ An Instance in a PROCEED Engine has the following data structure:
             "<milestone-id>": <number: 0-100>,
             ...
       },
-      "costsRealSetByOwner": <string: costs with specified currency>,
+      "costsRealSetByOwner": "<string: costs with specified currency>",
       "deciderStorageRounds": 0,
       "deciderStorageTime": <number: time in ms>,
       "machineHops": 0,
@@ -112,7 +112,7 @@ An Instance in a PROCEED Engine has the following data structure:
             "<milestone-id>": <number: 0-100>,
             ...
         },
-        "costsRealSetByOwner": <string: costs with specified currency>,
+        "costsRealSetByOwner": "<string: costs with specified currency>",
         "external": boolean,
         "stopped": boolean,
       },
@@ -164,7 +164,7 @@ An Instance in a PROCEED Engine has the following data structure:
 | variables | the process variables | X | X | X |
 | log | contains entries about the execution of a FlowNode by the tokens (not FlowElement, i.e. no Sequence Flow). It is usually filled _after_ a FlowNode was executed. But there are also some more situations when an entry is written: if the token is forwarded to another Engine, if a splitting Gateway is reached (the incoming token is logged and deleted, new outgoing tokens are then generated), and if a boundary event occurs.<br> There are different _types_ of log entries: normal execution entry, error entry, and forwarding entry <br><br>Error Entry: _errorMessage_ is optional and only filled in case of the state _ERROR-SEMANTIC_, _ERROR-TECHNICAL_ or _ERROR-CONSTRAINT-UNFULFILLED_. <br><br>Forwarding Entry: If the token gets into the state _FORWARDED_, the PROCEED Engine logs the _tokenId, flowNodeId_ (which is a SequenceFlow), the _startTime_ (time before the Decider started), the _endTime_ (time when the Token is sent to the next Machine) and _nextMachine_ info. | X | X |  |
 | adaptationLog | contains entries about changes to the instance state that were triggered by a user and are not a result of regular execution |  | X |  |
-| isCurrentlyExecuted-InBpmnEngine | if the local execution of the instance is still running inside the BPMN Engine (not the surrounding PROCEED Engine) | X |  |  |
+| isCurrentlyExecuted InBpmnEngine | if the local execution of the instance is still running inside the BPMN Engine (not the surrounding PROCEED Engine) | X |  |  |
 ||
 | tokenId | a uniquely identifying string for a token. It usually has 7 characters with numbers and letters. Because during process runtime there are often _"new"_ tokens generated, there is a convention how these tokenIds are generated depending on the trigger:<br><br>_inclusive_ or _parallel_ Split or Boundary Event: every outgoing sequence flow contains a new, cloned token based on the incoming token (which is deleted afterwards). The id has the form `<random-7-char-ID of incoming token>\|<sequenceFlow-Number>-<quantity-of-all-outgoing-sequence-flows>-<random-7-char-ID>` with a `\|` as separator, e.g., for the token on sequence flow 2 out of 3 outgoing sequence flows `4r90id6\|2-3-dfui83e`<br><br>_inclusive_ or _parallel_ Merge: the outgoing sequence flow(s) contains a new, cloned token based on the incoming tokens (which are deleted afterwards). The id has the form `<incoming tokenId>_<incoming tokenId>_<incoming tokenId>_...` with a `_` as separator, e.g., for two incoming tokes on a parallel GW the outgoing sequence flow has `4r90id6\|2-3-dfui83e_4r90id6\|3-3-kjdf79y`. Only in special cases (structured diagrams) the beginning of a token is merged and the trailing part is deleted.<br><br>_Embedded Subprocesses_: a new token based on the parent token is generated. The id has the form `<parent tokenId>#<childTokenId random-7-char-ID>` with a `#` as separator, e.g., `4r90id6#ieu7io1`. The subprocesses tokens stay ended inside the token array after the token has been consumed. The parent token is continued in the parent process. |  | X | X |
 | token.state | the current state of a token, see `instanceState` for explanations; does **not** contain _PAUSING_ and _STOPPED_; <br>_DEPLOYMENT-WAITING, FORWARDED, ERROR-CONSTRAINT-UNFULFILLED_ is set by the PROCEED Engine; _READY, RUNNING, PAUSED, FAILED, TERMINATED, ERROR-SEMANTIC, ERROR-TECHNICAL, ENDED_ is set by the BPMN engine; _ABORTED_ is set by both | X | X | X |
@@ -177,7 +177,7 @@ An Instance in a PROCEED Engine has the following data structure:
 | token. currentFlowNodeProgress | Indicates the current progress of a FlowNode (currently only Script Task Activities are supported). | X |  |  |
 | token. milestones | Indicates the current progress of multiple milestones (currently only User Tasks are supported). A UserTask can set Milestones with an <id> and the progress between 0 and 100. E.g. `"M1": 87`. The milestones object is written to the log and deleted from the token after the FlowNode has completed and the token moves on. | X |  |  |
 | token. intermediateVariablesState | Contains the changes of process variables made during the execution of the current FlowNode. They are usually not immediately written to the global variables (unless you do it on purpose within the FlowNode). When the FlowNode is successfully completed, the variables will be written to the instances variables. |  | X |  |
-| token.costsRealSetByOwner | The actual costs of the current activity, which are set during execution | X |  |  |
+| token. costsRealSetByOwner | The actual costs of the current activity, which are set during execution | X |  |  |
 | token. deciderStorageRounds | The number of Decider rounds a Token already waits for deployment | X |  |   |
 | token. deciderStorageTime | The milliseconds (number) of Storage Time inside the re-evaluation storage a Token already waits for deployement. This time is not completely correct, since it gets only updated once out of the re-evaluation storage and, again, in the decider for another round. | X |  |   |
 | token.machineHops | The number of Machines a token was already on (hopping) | X |  |  X |
