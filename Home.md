@@ -28,7 +28,7 @@ This wiki documents important information about the internal structures and impl
 
 - [Functional Architecture: Components of the PROCEED System](Functional-Architecture---Components-of-the-PROCEED-System)
 - [API/Interface: REST and MQTT Support in Engine and MS](MQTT-and-REST-Interface-Overview)
-- [API/Interface: Engine Runtime/Instance Modification](Process-Instance,-Tokens,-Datastructure-and-REST-Endpoint)
+- [API/Interface (Only _Engine_): Process Execution Modification at Runtime (Instance Data)](Process-Instance,-Tokens,-Datastructure-and-REST-Endpoint)
 - [API/Interface: Interface and Structure of the Process File and its related Artifacts]([API]-Interface-and-Structure-of-the-Process-File-and-its-related-Artifacts)
 - [API/Interface: Common Functionality on Engine and MS (Config, Logging, Machine, Evaluation)]([API]-Common-Functionality)
 - [Configuration Files of the MS and Engine -- not in `config_default.json`](Config-Files)
