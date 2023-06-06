@@ -19,9 +19,20 @@ Currently, we provide the interfaces with two technologies: HTTP(S) (REST) and M
 
 **TODO**: pic of config file
 
-## Mapping of the REST Interface to MQTT
+## Concept: Mapping of the REST Interface to MQTT
 
-**TODO**
+_Var 1:_ Every REST path is a topic, Gets the Request Methods on the topic and Sends the response on the same topic
+- Engine needs to subscribe to every Topic, i.e. HTTP path (bad idea because many topics?)
+- Engine receives in this topic the request data, e.g. `{type: request, id: <short-id>, method: POST, headers: ["","",...], body: ""}`
+- Engine sends response to same topic (_Var 1.1.:_ use a special `/response` topic): `{type: response, id: <short-id>, headers: ["","",...], body: ""}`
+
+_Var 2:_ Only one topic, Gets the Request Methods and Paths on the topic and Sends the response on the same topic
+- Engine needs to subscribe to only one Topic
+- Engine receives in this topic the request data, e.g. `{type: request, id: <short-id>,  path: "...",  method: POST, headers: ["","",...], body: ""}`
+- Engine sends response to same topic (_Var 2.1.:_ use a special `/response` topic): `{type: response, id: <short-id>, headers: ["","",...], body: ""}`
+
+=> `id` is necessary because of multiple requests at the same time
+
 
 ## Publish of Runtime/Instance Data on the Engine (and Subscription)
 
