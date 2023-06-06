@@ -27,6 +27,7 @@ This wiki documents important information about the internal structures and impl
 ## Documentation concerning _MS_ and _Engine_
 
 - [Functional Architecture: Components of the PROCEED System](Functional-Architecture---Components-of-the-PROCEED-System)
+- [API/Interface: REST and MQTT Support in Engine and MS](MQTT-and-REST-Interface-Overview)
 - [API/Interface: Engine Runtime/Instance Modification](Process-Instance,-Tokens,-Datastructure-and-REST-Endpoint)
 - [API/Interface: Interface and Structure of the Process File and its related Artifacts]([API]-Interface-and-Structure-of-the-Process-File-and-its-related-Artifacts)
 - [API/Interface: Common Functionality on Engine and MS (Config, Logging, Machine, Evaluation)]([API]-Common-Functionality)
@@ -47,7 +48,7 @@ This wiki documents important information about the internal structures and impl
   - [Engine Network Discovery](PROCEED-Engine-Network-Discovery)
   - [Network Abstraction: Communication and Procotol Abstraction](PROCEED-Engine-Network-Abstraction)
 - [Process (Instance) Manager Module](PROCEED-Engine-Process-Manager-Module)
-  - [Process Instance and Tokens and REST Endpoints](Process-Instance,-Tokens,-Datastructure-and-REST-Endpoint)
+  - [Process Instance and Tokens and REST Endpoints (API/Interface)](Process-Instance,-Tokens,-Datastructure-and-REST-Endpoint)
   - [Decider, Constraints and Examples](Decision-Making)
   - [Script execution environment for ScriptTasks and making services for it](Script-Executor)
 - Machine Module
