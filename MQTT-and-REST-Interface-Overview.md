@@ -13,6 +13,8 @@ Currently, we provide the interfaces with two technologies: HTTP(S) (REST) and M
 
 **TODO:** beschreiben der Auth bei Aufrufen
 
+
+
 # MQTT
 
 - Currently, only provides on the Engine
@@ -20,18 +22,21 @@ Currently, we provide the interfaces with two technologies: HTTP(S) (REST) and M
 ## Enabling the MQTT Interface in the Engine
 
 **TODO**: pic of config file
+- mqtt-server
+- base-topic: ,default = `" "`
+- user/pass
 
-## Concept: Mapping of the REST Interface to MQTT
+If MQTT is configured at Engine level, the monitoring _data_ will be sent for all processes that are running in the Engine.
+For every instance the data is sent to another topic, which is `<mqtt-server>/<base-topic>/engine/<engine-id>/<data topics (see later)>`
 
-_Var 1:_ Every REST path is a topic, Gets the Request Methods on the topic and Sends the response on the same topic
-- Engine needs to subscribe to every Topic, i.e. HTTP path (bad idea because many topics?)
-- Engine receives in this topic the request data, e.g. `{type: request, id: <short-id>, method: POST, headers: ["","",...], body: ""}`
-- Engine sends response to same topic (_Var 1.1.:_ use a special `/response` topic): `{type: response, id: <short-id>, headers: ["","",...], body: ""}`
 
-_Var 2:_ Only one topic, Gets the Request Methods and Paths on the topic and Sends the response on the same topic
-- Engine needs to subscribe to only one Topic
-- Engine receives in this topic the request data, e.g. `{type: request, id: <short-id>,  path: "...",  method: POST, headers: ["","",...], body: ""}`
-- Engine sends response to same topic (_Var 2.1.:_ use a special `/response` topic): `{type: response, id: <short-id>, headers: ["","",...], body: ""}`
+
+## Mapping of the REST Interface to MQTT
+
+Every REST path is a topic, the message contains the request method and the response is sent on the same topic
+- Engine needs to subscribe to every topic, i.e. _Networking_ path => based on the configuration it is `<mqtt-server>/<base-topic>/engine/<engine-id>/<Networking-Path>`
+- Engine receives in this topic the request data, e.g. `{type: "request", id: <short-id>, method: POST, headers: ["","",...], body: ""}`
+- Engine sends response to same topic: `{type: response, id: <short-id>, headers: ["","",...], body: ""}`
 
 => `id` is necessary because of multiple requests at the same time
 
@@ -39,17 +44,6 @@ _Var 2:_ Only one topic, Gets the Request Methods and Paths on the topic and Sen
 ## Publish of Runtime/Instance Data on the Engine (and Subscription)
 
 The Engine can continuously publish data about the process executions to an MQTT topic for monitoring purposes. There are two options to configure this: at the Engine configuration level and inside one process definition.
-
-
-### Engine Configuration Level 
-
-**TODO**: show pic of config file
-- mqtt-server
-- base-topic: ,default = `" "`
-- user/pass
-
-If MQTT is configured at Engine level, the monitoring _data_ will be sent for all processes that are running in the Engine.
-For every instance the data is sent to another topic, which is `<mqtt-server>/<base-topic>/engine/<engine-id>/<data topics (see later)>`
 
 ### BPMN Configuration Level
 
@@ -62,7 +56,17 @@ The base topic for the data is `<mqtt-server>/<bpmn-configured-topic>`.
 ### Transmitted Monitoring Data
 
 After defining the receiving topic, the following data is sent to it:
-- _one time at the process start - on `<mqtt-server>/<base-topic>/engine/<engine-id>/process/<process-id>/version/<version-id>` :_ process meta information and a list of included steps
+
+- _one time at the Engine start - on `<mqtt-server>/<base-topic>/engine/<engine-id>/status`:_ Status that the Engine is alive and able to receive/communicate via MQTT 
+  - has _Last Will Message_ activated: if Engine gets down, then `running`is set to `false`
+```
+{
+"running": <Boolean>,
+"version": <String> //version number of the package.json file from the compiled Engine
+}
+```
+
+- _one time at the process start - on `<mqtt-server>/<base-topic>/engine/<engine-id>/process/<process-id>/version/<version-id>`:_ process meta information and a list of included steps
   - BPMN Configuration: `<mqtt-server>/<bpmn-configured-topic>`
 
 ```
