@@ -11,6 +11,8 @@ Currently, we provide the interfaces with two technologies: HTTP(S) (REST) and M
 
 - Currently, only the Management System requires in the production version a (user) authentification
 
+**TODO:** beschreiben der Auth bei Aufrufen
+
 # MQTT
 
 - Currently, only provides on the Engine
@@ -38,20 +40,36 @@ _Var 2:_ Only one topic, Gets the Request Methods and Paths on the topic and Sen
 
 The Engine can continuously publish data about the process executions to an MQTT topic for monitoring purposes. There are two options to configure this: at the Engine configuration level and inside one process definition.
 
+
+### Engine Configuration Level 
+
 **TODO**: show pic of config file
+- mqtt-server
+- base-topic: ,default = `" "`
+- user/pass
+
+If MQTT is configured at Engine level, the monitoring _data_ will be sent for all processes that are running in the Engine.
+For every instance the data is sent to another topic, which is `<mqtt-server>/<base-topic>/engine/<engine-id>/<data topics (see later)>`
+
+### BPMN Configuration Level
 
 **TODO**: show pic of BPMN configuration and XML serialization.
 
+If MQTT is configured at BPMN level, the monitoring _data_ will be sent for all instances of the BPMN processes.
+
+The base topic for the data is `<mqtt-server>/<bpmn-configured-topic>`.
+
+### Transmitted Monitoring Data
+
 After defining the receiving topic, the following data is sent to it:
-- _one time at the process start - on `<base_topic_path>`:_ process meta information and a list of included steps
+- _one time at the process start - on `<mqtt-server>/<base-topic>/engine/<engine-id>/process/<process-id>/version/<version-id>` :_ process meta information and a list of included steps
+  - BPMN Configuration: `<mqtt-server>/<bpmn-configured-topic>`
 
 ```
 {
 processId: <String>, (aus BPMN)
 processVersion: <number>, (aus BPMN)
 processName: <String>, (aus BPMN)
-processInstanceId: <String>,
-globalStartTime: <number>,
 
 
 timePlannedOccurrence: <String>, (Bsp: 2023-05-23T00:00:00+02:00, aus BPMN)
@@ -64,7 +82,8 @@ customerId: <String>, (aus BPMN)
 customerName: <String>, (aus BPMN)
 
 processSteps: [  (aus BPMN)
-	{   stepId: <String>, 
+	{   
+                stepId: <String>, 
 		name: <String>, 
 		taskType,  
 		description, 
@@ -73,13 +92,15 @@ processSteps: [  (aus BPMN)
 		timePlannedDuration: <String>, (Bsp: P1M1DT2H2M)
 		timePlannedEnd: <String>, (Bsp: 2023-05-25T00:00:00+02:00)
 		costsPlanned: <String>, 
-		property1 .. propertyX },
-	{},
+		property1 .. propertyX 
+        },
+	{ ... step2 - stepX ...},
 ],
 
 bpmnString: <String>
 }
 ```
 
-- _every time on token change - on `<base_topic_path>/instance`:_ the instance data object (see respective wiki page)
+- _every time on token change - on `<mqtt-server>/<base-topic>/engine/<engine-id>/process/<process-id>/instance/<instance-id>`:_ the instance data object (see respective wiki page)
+  - BPMN Configuration: `<mqtt-server>/<bpmn-configured-topic>/instance/<instance-id>`
 
