@@ -35,8 +35,8 @@ For every instance the data is sent to another topic, which is `<mqtt-server>/<b
 
 Every REST path is a topic, the message contains the request method and the response is sent on the same topic
 - Engine needs to subscribe to every topic, i.e. _Networking_ path => based on the configuration it is `<mqtt-server>/<base-topic>/engine/<engine-id>/<Networking-Path>`
-- Engine receives in this topic the request data, e.g. `{type: "request", id: <short-id>, method: POST, headers: ["","",...], body: ""}`
-- Engine sends response to same topic: `{type: response, id: <short-id>, headers: ["","",...], body: ""}`
+- Engine receives in this topic the request data, e.g. `{type: "request", id: <short-id>, method: POST, headers: ["","",...], body: {...} }`
+- Engine sends response to same topic: `{type: response, id: <short-id>, headers: ["","",...], body: {...} }`
 
 => `id` is necessary because of multiple requests at the same time
 
@@ -66,7 +66,7 @@ After defining the receiving topic, the following data is sent to it:
 }
 ```
 
-- _one time at the process start - on `<mqtt-server>/<base-topic>/engine/<engine-id>/process/<process-id>/version/<version-id>`:_ process meta information and a list of included steps
+- _one time at the process start - on `<mqtt-server>/<base-topic>/engine/<engine-id>/process/<definitions-id>/version/<version-id>`:_ process meta information and a list of included steps
   - BPMN Configuration: `<mqtt-server>/<bpmn-configured-topic>`
 
 ```
@@ -104,7 +104,9 @@ processSteps: [  (aus BPMN)
 bpmnString: <String>
 }
 ```
+> Hint: `processId` is actually the `<definitions-id>` of a BPMN file
 
-- _every time on token change - on `<mqtt-server>/<base-topic>/engine/<engine-id>/process/<process-id>/instance/<instance-id>`:_ the instance data object (see respective wiki page)
+
+- _every time on token change - on `<mqtt-server>/<base-topic>/engine/<engine-id>/process/<definitions-id>/instance/<instance-id>`:_ the instance data object (see respective wiki page)
   - BPMN Configuration: `<mqtt-server>/<bpmn-configured-topic>/instance/<instance-id>`
 
