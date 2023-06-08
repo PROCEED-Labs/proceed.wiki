@@ -35,8 +35,8 @@ For every instance the data is sent to another topic, which is `<mqtt-server>/<b
 
 Every REST path is a topic, the message contains the request method and the response is sent on the same topic
 - Engine needs to subscribe to every topic, i.e. _Networking_ path => based on the configuration it is `<mqtt-server>/<base-topic>/engine/<engine-id>/<Networking-Path>`
-- Engine receives in this topic the request data, e.g. `{type: "request", id: <short-id>, method: POST, headers: ["","",...], body: {...} }`
-- Engine sends response to same topic: `{type: response, id: <short-id>, headers: ["","",...], body: {...} }`
+- Engine receives in this topic the request data, e.g. `{"type": "request", "id": "<short-id>", "method": "POST", "headers": ["","",...], "body": {...} }`
+- Engine sends response to same topic: `{"type": "response", "id": "<short-id>", "headers": ["","",...], "body": {...} }`
 
 => `id` is necessary because of multiple requests at the same time
 
