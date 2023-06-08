@@ -66,7 +66,7 @@ After defining the receiving topic, the following data is sent to it:
 }
 ```
 
-- _one time at the process start - on `<mqtt-server>/<base-topic>/engine/<engine-id>/process/<definitions-id>/version/<version-id>`:_ process meta information and a list of included steps
+- _one time at the deployment of a process version - on `<mqtt-server>/<base-topic>/engine/<engine-id>/process/<definitions-id>/version/<version-id>` (message is retained for new subscriptions):_ process meta information and a list of included steps
   - BPMN Configuration: `<mqtt-server>/<bpmn-configured-topic>`
 
 ```
