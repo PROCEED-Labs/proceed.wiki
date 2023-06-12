@@ -21,10 +21,16 @@ Currently, we provide the interfaces with two technologies: HTTP(S) (REST) and M
 
 ## Enabling the MQTT Interface in the Engine
 
-**TODO**: pic of config file
-- mqtt-server
-- base-topic: ,default = `" "`
-- user/pass
+To enable mqtt messaging in the engine a `serverAddress` has to be set in the engine config
+
+```
+{
+"serverAddress": <String>, // url or ip (and port) of a mqtt broker, this will enable the base mqtt functionality as described here
+"username": <String>, // optional, needed if the mqtt broker requires some kind of user authentication
+"password": <String>, // optional
+"baseTopic": <String>
+}
+```
 
 If MQTT is configured at Engine level, the monitoring _data_ will be sent for all processes that are running in the Engine.
 For every instance the data is sent to another topic, which is `<mqtt-server>/<base-topic>/engine/<engine-id>/<data topics (see later)>`
@@ -35,8 +41,9 @@ For every instance the data is sent to another topic, which is `<mqtt-server>/<b
 
 Every REST path is a topic, the message contains the request method and the response is sent on the same topic
 - Engine needs to subscribe to every topic, i.e. _Networking_ path => based on the configuration it is `<mqtt-server>/<base-topic>/engine/<engine-id>/<Networking-Path>`
-- Engine receives in this topic the request data, e.g. `{"type": "request", "id": "<short-id>", "method": "POST", "headers": ["","",...], "body": {...} }`
-- Engine sends response to same topic: `{"type": "response", "id": "<short-id>", "headers": ["","",...], "body": {...} }`
+- Engine receives in this topic the request data, e.g. `{"type": "request", "id": "<short-id>", "method": "POST", "body": {...}, "statusCode": <number> }`
+- Engine sends response to same topic: `{"type": "response", "id": "<short-id>", "body": {...} }`
+- If there is some error the response differs: `{"type": "response", "id": "<short-id>", error: <string>, "statusCode": <number>}`
 
 => `id` is necessary because of multiple requests at the same time
 
@@ -58,7 +65,7 @@ The base topic for the data is `<mqtt-server>/<bpmn-configured-topic>`.
 After defining the receiving topic, the following data is sent to it:
 
 - _one time at the Engine start - on `<mqtt-server>/<base-topic>/engine/<engine-id>/status`:_ Status that the Engine is alive and able to receive/communicate via MQTT 
-  - has _Last Will Message_ activated: if Engine gets down, then `running`is set to `false`
+  - has _Last Will Message_ activated: if Engine goes down, then `running` is set to `false`
 ```
 {
 "running": <Boolean>,
