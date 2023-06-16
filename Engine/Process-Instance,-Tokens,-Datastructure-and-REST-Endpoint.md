@@ -39,6 +39,7 @@ An Instance in a PROCEED Engine has the following data structure:
       "state": "RUNNING|READY|PAUSED|DEPLOYMENT-WAITING|FORWARDED|ENDED|ABORTED|FAILED|TERMINATED|ERROR-SEMANTIC|ERROR-TECHNICAL|ERROR-CONSTRAINT-UNFULFILLED|SKIPPED|STOPPED",
       "currentFlowElementId": "<flow-element-id>",
       "previousFlowElementId": "<flow-element-id>",
+      "currentFlowNodeIsExternal": <boolean>,
       "currentFlowNodeState": "READY|ACTIVE|EXTERNAL|COMPLETED|FAILED|TERMINATED",  //  <-- cleared after FlowNode
       "currentFlowElementStartTime": <number: date-time in ms since 1.1.1970>,
       "localStartTime": <number: date-time in ms since 1.1.1970>,
@@ -62,6 +63,7 @@ An Instance in a PROCEED Engine has the following data structure:
       "state": "RUNNING|READY|PAUSED|DEPLOYMENT-WAITING|FORWARDED|ENDED|ABORTED|FAILED|TERMINATED|ERROR-SEMANTIC|ERROR-TECHNICAL|ERROR-CONSTRAINT-UNFULFILLED|SKIPPED|STOPPED",
       "currentFlowElementId": "flow-element-id",
       "previousFlowElementId": "<flow-element-id>",
+      "currentFlowNodeIsExternal": <boolean>,
       "currentFlowNodeState": "READY|ACTIVE|EXTERNAL|COMPLETED|FAILED|TERMINATED",  //  <-- cleared after FlowNode
       "currentFlowElementStartTime": <number: date-time in ms since 1.1.1970>,
       "localStartTime": <number: date-time in ms since 1.1.1970>,
@@ -170,6 +172,7 @@ An Instance in a PROCEED Engine has the following data structure:
 | token.state | the current state of a token, see `instanceState` for explanations; does **not** contain _PAUSING_ and _STOPPED_; <br>_DEPLOYMENT-WAITING, FORWARDED, ERROR-CONSTRAINT-UNFULFILLED_ is set by the PROCEED Engine; _READY, RUNNING, PAUSED, FAILED, TERMINATED, ERROR-SEMANTIC, ERROR-TECHNICAL, ENDED_ is set by the BPMN engine; _ABORTED_ is set by both | X | X | X |
 | token. previousFlowElementId | the id of the element the token came from when it reached the current flow element. This can be a FlowNode (Activity, GW, Event) or a SequenceFlow. |  | X | X |
 | token. currentFlowElementId | the id of the element where the token current is. This can be a FlowNode (Activity, GW, Event) or a SequenceFlow. |  | X | X |
+| token. currentFlowNodeIsExternal | At design time, an activity can be configured in the BPMN Editor to be executed externally, i.e. it contains no execution instructions. Instead it is executed by an external program which know how to execute the activity. This is down via the REST API (see below). The token is not automatically moved by the process engine, only by calls to the REST API. | X |  |  |
 | token. currentFlowNodeState | Indicates the state of the currently executed FlowNode, on which the token currently resides. Attention: this is about a FlowNode (Activity, Gateway, or Event) not about a FlowElement (e.g. not a Sequence Flow). <br>_Status:_ Currently, only a simple state diagram for Activities is implemented with the following states: READY, ACTIVE, EXTERNAL, COMPLETED, FAILED, TERMINATED. See the BPMN Spec. 13.3.2 for most state explanations.<br>"READY": an activity is waiting in state READY if it has the `external` attribute set to true in the process model. <br> "EXTERNAL" means that the activity is executed by an external program (see API).  | X | X |  |
 | token. currentFlowElementStartTime | the time when the currently executed FlowElement was started |  | X | X |
 | token. localStartTime | time and date of the token start (on the local Engine). Is not always the same with _globalStartTime_ because a token can be transferred during execution to other Machines. So, multiple parallel tokens of a process can have different _localStartTimes_. If multiple tokens are merged at a GW, the earliest start time of all merged tokens is taken. |  | X | X |
