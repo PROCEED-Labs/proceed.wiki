@@ -4,12 +4,16 @@ Currently, we provide the interfaces with two technologies: HTTP(S) (REST) and M
 
 # REST API
 
-- is provided on the Engine and MS
+- The REST API is provided on the Engine and MS
+- The API interface description is separated content-wise to multiple wiki pages. See:
+  - [Process-Instance,-Tokens,-Datastructure-and-REST-Endpoint](Process-Instance,-Tokens,-Datastructure-and-REST-Endpoint)
+  - [Interface-and-Structure-of-the-Process-File-and-its-related-Artifacts]([API]-Interface-and-Structure-of-the-Process-File-and-its-related-Artifacts)
+  - [Common-Functionality]([API]-Common-Functionality)
 - MS uses it mainly for the Frontend to receive the data
 
 ## Authentification
 
-- Currently, only the Management System requires in the production version a (user) authentification
+- Currently, only the Management System requires in the production version a (user) authentification for REST API calls
 
 **TODO:** beschreiben der Auth bei Aufrufen
 
@@ -17,7 +21,7 @@ Currently, we provide the interfaces with two technologies: HTTP(S) (REST) and M
 
 # MQTT
 
-- Currently, only provides on the Engine
+- Currently, MQTT is only provided on the Engine. There is has two purposes
 
 ## Enabling the MQTT Interface in the Engine
 
