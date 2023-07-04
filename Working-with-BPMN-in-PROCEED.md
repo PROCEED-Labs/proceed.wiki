@@ -71,4 +71,35 @@ Other modules can be found in the core, features and draw directories in [diagra
 
 ## bpmn-moddle
 
-To parse information from BPMN data or even modify BPMN programmatically we use [bpmn-moddle](https://github.com/bpmn-io/bpmn-moddle). This library is also used inside bpmn-js for parsing and serializing the edited BPMN. 
+To parse information from BPMN data or even modify BPMN programmatically we use [bpmn-moddle](https://github.com/bpmn-io/bpmn-moddle). This library is also used inside bpmn-js for parsing and serializing the edited BPMN and to create bpmn elements.
+bpmn-moddle builds on top of [moddle](https://github.com/bpmn-io/moddle) and [moddle-xml](https://github.com/bpmn-io/moddle-xml).
+
+With moddle one can define meta models using json which can then be used to create elements, validate existing models and files.
+
+moddle-xml provides a parser and serializer for xml based models with support through the moddle library.
+
+bpmn-moddle provides a [meta model](https://github.com/bpmn-io/bpmn-moddle/blob/master/resources/bpmn/json/bpmn.json) with all the default bpmn elements. Which is used when parsing and serializing bpmn and when creating bpmn elements.
+
+bpmn-moddle is used both in the Engine and the Management System when bpmn has to be edited or interpreted outside of the modeler.
+
+To support our use cases we also need to make use of BPMNs extensibility by defining custom elements or attributes for existing elements.
+bpmn-moddle allows us to do that by providing a custom model when creating an instance of it (`const bpmnModdle = new BpmnModdle({proceed: customSchema});`). To see some examples of how to define custom elements you can read the [page in the moddle library](https://github.com/bpmn-io/moddle/blob/master/docs/descriptor.md) or take a look at the [bpmn schema](https://github.com/bpmn-io/bpmn-moddle/blob/master/resources/bpmn/json/bpmn.json) or our [custom schema](https://github.com/PROCEED-Labs/proceed/blob/main/src/helper-modules/bpmn-helper/customSchema.json).
+
+We need to provide the extension to the modeler as well.
+
+```
+this.modeler = new BpmnModeler({
+  container: '#canvas',
+  moddleExtensions: {
+    proceed: customSchema,
+  },
+});
+```
+
+## [helper module](https://github.com/PROCEED-Labs/proceed/tree/main/src/helper-modules/bpmn-helper) 
+
+We have created a helper module that provides some functions that wrap bpmn-moddle functionality. It also contains a json file with all [our model extensions](https://github.com/PROCEED-Labs/proceed/blob/main/src/helper-modules/bpmn-helper/customSchema.json).
+
+The most generally useful functionality provided by the helper module can be found in the [util.js file](https://github.com/PROCEED-Labs/proceed/blob/main/src/helper-modules/bpmn-helper/src/util.js).
+
+The other files contain more specialized functions that might be useful in specific situations.
