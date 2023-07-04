@@ -7,7 +7,7 @@ Since PROCEED is all about BPMN model creation and execution it is essential to 
 
 In the Management System we use the Modeler to graphically edit BPMN diagrams and*  Viewers to display BPMN models both of which are provided by the [bpmn.js library](https://github.com/bpmn-io/bpmn-js).
 
-bpmn-js is build on top of [diagram-js](https://github.com/bpmn-io/diagram-js/tree/develop) and [bpmn-moddle](https://github.com/bpmn-io/bpmn-moddle) which will be explained later on this page.
+bpmn-js is build on top of [diagram-js](https://github.com/bpmn-io/diagram-js/tree/develop) and [bpmn-moddle](https://github.com/bpmn-io/bpmn-moddle).
 
 ## diagram.js
 
