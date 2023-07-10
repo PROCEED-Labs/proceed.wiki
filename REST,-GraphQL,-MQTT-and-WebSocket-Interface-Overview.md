@@ -1,6 +1,6 @@
-The Management System and the Engine have APIs to access and modify the data on the respective system. Our goal is to provide the same interfaces for both systems where the same data is handled (e.g. both systems store the processes definitions, so the API path and usage is the same). For the specific endpoints, please have a look onto the main wiki page.
+The Management System and the Engine have APIs to access and modify the data on the respective system. Our goal is to provide the same interfaces for both systems where useful (because both systems handle the same process data). For the specific endpoints, please have a look onto the linked pages of the main wiki page.
 
-Currently, we provide the interfaces with two technologies: HTTP(S) (REST) and MQTT. The interfaces are mapped in a consistent way between all technologies, i.e. there is a concept between mapping the HTTP verbs (GET, POST, PUT, Delete) to MQTT.
+Currently, we provide the interfaces with two technologies: HTTP(S) (REST), self-implemented GraphQL and MQTT. The interfaces are mapped in a consistent way between all technologies, i.e. there is a concept between mapping the HTTP verbs (GET, POST, PUT, Delete) to MQTT.
 
 # REST API
 
@@ -13,39 +13,35 @@ Currently, we provide the interfaces with two technologies: HTTP(S) (REST) and M
 
 ## Authentification
 
-- Currently, only the Management System requires in the production version a (user) authentification for REST API calls
+- Currently, only the Management System in the production version requires a (user) authentification for REST API calls
 
-**TODO:** beschreiben der Auth bei Aufrufen
+**TODO: Descibe the Auth System for REST API calls** 
 
 
 
 # MQTT
 
-- Currently, MQTT is only provided on the Engine. There is has two purposes
+- On the Engine, an MQTT interface is provided. If configured, an Engine sends _monitoring data_ to topics and enables the_ usage of the REST API_ via MQTT
+- The Management System _receives monitoring_ data via MQTT. Currently it does not send data to MQTT.
 
 ## Enabling the MQTT Interface in the Engine
 
-To enable mqtt messaging in the engine a `serverAddress` has to be set in the Engine config file
+To enable MQTT messaging in the engine a `serverAddress` has to be set in the Engine config file
 
 ```
 {
 ...
 "messaging": {
-  "serverAddress": <String>, // url or ip (and port) of a mqtt broker, this will enable the base mqtt functionality as described here
-  "username": <String>, // optional, needed if the mqtt broker requires some kind of user authentication
+  "serverAddress": <String>, // url or ip (and port) of a mqtt broker, this will enable the base MQTT functionality on the Engine
+  "username": <String>, // optional, needed if the MQTT broker requires some kind of user authentication
   "password": <String>, // optional
-  "baseTopic": <String>
+  "baseTopic": <String>, // optional, possible topic-name which is prepended to the usual topics
 }
 ...
 }
 ```
 
-## Monitoring data via MQTT
-
-If MQTT is configured at Engine level, the monitoring _data_ will be sent for all processes that are running in the Engine.
-For every instance, the data is sent to another topic, which is `<mqtt-server>/<base-topic>/engine/<engine-id>/<data topics (see later)>`
-
-## Mapping of the REST Interface to MQTT
+## REST API on MQTT: Mapping of the HTTP Interface to MQTT
 
 Every REST path is a topic, the message contains the request method and the response is sent on the same topic
 - Engine needs to subscribe to every topic, i.e. _Networking_ path => based on the configuration it is `<mqtt-server>/<base-topic>/engine/<engine-id>/api/<Networking-Path>`
@@ -53,27 +49,39 @@ Every REST path is a topic, the message contains the request method and the resp
 - Engine sends response to same topic: `{"type": "response", "id": "<short-id>", "statusCode": <number>, "body": {...}, "page": <number>, "pageCount": <number>, "statusCode": <number> }`
 - If there is some error the response differs: `{"type": "response", "id": "<short-id>", error: <string>, "statusCode": <number>}`
 
-=> `id` is necessary because of multiple requests at the same time
+=> `id` is necessary and makes the request unique, because multiple requests at the same time are possible and without an `id` the response could not be mapped to a request
 
 
-## Publish of Runtime/Instance Data on the Engine (and Subscription)
+## Monitoring data: publishing of Runtime Data
 
-The Engine can continuously publish data about the process executions to an MQTT topic for monitoring purposes. There are two options to configure this: at the Engine configuration level and inside one process definition.
+The Engine can continuously publish data about the process executions to an MQTT topic for monitoring purposes. There are two options to configure this: at the Engine configuration level (global for all processes) and inside a process definition (only for one process and all its instances).
+
+### Engine Configuration level
+
+If MQTT is configured at Engine level, the monitoring _data_ will be sent for all processes and all instances that are running on the Engine.
+For every instance, the data is sent to another topic. The _starting path_ of the topic is `<mqtt-server>/<base-topic>/engine/<engine-id>/...>`
 
 ### BPMN Configuration Level
 
-**TODO**: show pic of BPMN configuration and XML serialization.
+MQTT can be configured inside the meta-data of a BPMN process:
 
-If MQTT is configured at BPMN level, the monitoring _data_ will be sent for all instances of the BPMN processes.
+![image](https://github.com/PROCEED-Labs/proceed/assets/70608052/14b3ede4-0bc9-4a40-b0ba-efed828214f9)
 
-The base topic for the data is `<mqtt-server>/<bpmn-configured-topic>`.
+In BPMN XML it serializes like this:
+![image](https://github.com/PROCEED-Labs/proceed/assets/70608052/5c446fea-0d6b-44b3-bff0-87ccf634c17c)
+
+The monitoring data will be sent for all instances of the BPMN processes.
+The _starting path_ of the topic for the data is `<BPMN-MQTT-Server-URL>/<BPMN-configured-Topic>/...`.
 
 ### Transmitted Monitoring Data
 
-After defining the receiving topic, the following data is sent to it:
+After configuring MQTT on the Engine or process level, the following data is sent to `<starting path>/<topic...>`:
 
-- _one time at the Engine start - on `<mqtt-server>/<base-topic>/engine/<engine-id>/status`:_ Status that the Engine is alive and able to receive/communicate via MQTT 
+- _one time at the Engine start - on `/status`:_ Status that the Engine is alive and able to receive/communicate via MQTT 
   - has _Last Will Message_ activated: if Engine goes down, then `running` is set to `false`
+  - e.g. on `<mqtt-server>/<base-topic>/engine/<engine-id>/status` (Engine level configuration)
+  - e.g. on `<BPMN-MQTT-Server-URL>/<BPMN-configured-Topic>/status` (Process level configuration)
+
 ```
 {
 "running": <Boolean>,
@@ -81,8 +89,9 @@ After defining the receiving topic, the following data is sent to it:
 }
 ```
 
-- _one time at the deployment of a process version - on `<mqtt-server>/<base-topic>/engine/<engine-id>/process/<definitions-id>/version/<version-id>` (message is retained for new subscriptions):_ process meta information and a list of included steps
-  - BPMN Configuration: `<mqtt-server>/<bpmn-configured-topic>`
+- _one time at the deployment of a process version - on `/process/<definitions-id>/version/<version-id>` (message is retained for new subscriptions):_ process meta information and a list of included steps
+  - e.g. on `<mqtt-server>/<base-topic>/engine/<engine-id>/process/<definitions-id>/version/<version-id>` (Engine level configuration)
+  - e.g. on `<BPMN-MQTT-Server-URL>/<BPMN-configured-Topic>/process/<definitions-id>/version/<version-id>` (Process level configuration)
 
 ```
 {
@@ -122,6 +131,7 @@ bpmnString: <String>
 > Hint: `processId` is actually the `<definitions-id>` of a BPMN file
 
 
-- _every time on token change - on `<mqtt-server>/<base-topic>/engine/<engine-id>/process/<definitions-id>/instance/<instance-id>`:_ the instance data object (see respective wiki page)
-  - BPMN Configuration: `<mqtt-server>/<bpmn-configured-topic>/instance/<instance-id>`
+- _every time on token change - on `/process/<definitions-id>/instance/<instance-id>`:_ the instance data object (see respective wiki page)
+  - e.g. on `<mqtt-server>/<base-topic>/engine/<engine-id>/process/<definitions-id>/instance/<instance-id>` (Engine level configuration)
+  - e.g. on `<BPMN-MQTT-Server-URL>/<BPMN-configured-Topic>/process/<definitions-id>/instance/<instance-id>` (Process level configuration)
 
