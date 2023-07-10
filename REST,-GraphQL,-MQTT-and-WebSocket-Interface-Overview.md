@@ -25,21 +25,25 @@ Currently, we provide the interfaces with two technologies: HTTP(S) (REST) and M
 
 ## Enabling the MQTT Interface in the Engine
 
-To enable mqtt messaging in the engine a `serverAddress` has to be set in the engine config
+To enable mqtt messaging in the engine a `serverAddress` has to be set in the Engine config file
 
 ```
 {
-"serverAddress": <String>, // url or ip (and port) of a mqtt broker, this will enable the base mqtt functionality as described here
-"username": <String>, // optional, needed if the mqtt broker requires some kind of user authentication
-"password": <String>, // optional
-"baseTopic": <String>
+...
+"messaging": {
+  "serverAddress": <String>, // url or ip (and port) of a mqtt broker, this will enable the base mqtt functionality as described here
+  "username": <String>, // optional, needed if the mqtt broker requires some kind of user authentication
+  "password": <String>, // optional
+  "baseTopic": <String>
+}
+...
 }
 ```
 
+## Monitoring data via MQTT
+
 If MQTT is configured at Engine level, the monitoring _data_ will be sent for all processes that are running in the Engine.
-For every instance the data is sent to another topic, which is `<mqtt-server>/<base-topic>/engine/<engine-id>/<data topics (see later)>`
-
-
+For every instance, the data is sent to another topic, which is `<mqtt-server>/<base-topic>/engine/<engine-id>/<data topics (see later)>`
 
 ## Mapping of the REST Interface to MQTT
 
