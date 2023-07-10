@@ -1,6 +1,6 @@
 The Management System and the Engine have APIs to access and modify the data on the respective system. Our goal is to provide the same interfaces for both systems where useful (because both systems handle the same process data). For the specific endpoints, please have a look onto the linked pages of the main wiki page.
 
-Currently, we provide the interfaces with two technologies: HTTP(S) (REST), self-implemented GraphQL and MQTT. The interfaces are mapped in a consistent way between all technologies, i.e. there is a concept between mapping the HTTP verbs (GET, POST, PUT, Delete) to MQTT.
+Currently, we provide the following interfaces: HTTP(S) (REST), self-implemented GraphQL, MQTT, WebSockets. The interfaces are mapped in a consistent way between all technologies.
 
 # REST API
 
@@ -158,10 +158,10 @@ The _starting path_ of the topic for the data is `<BPMN-MQTT-Server-URL>/<BPMN-c
 
 After configuring MQTT on the Engine or process level, the following data is sent to `<starting path>/<topic...>`:
 
-- _one time at the Engine start - on `/status`:_ Status that the Engine is alive and able to receive/communicate via MQTT 
+- _one time at the Engine/Instance start - on `/status`:_ Status that the Engine is alive and able to receive/communicate via MQTT 
   - has _Last Will Message_ activated: if Engine goes down, then `running` is set to `false`
   - e.g. on `<mqtt-server>/<base-topic>/engine/<engine-id>/status` (Engine level configuration)
-  - e.g. on `<BPMN-MQTT-Server-URL>/<BPMN-configured-Topic>/status` (Process level configuration)
+  - e.g. on `<BPMN-MQTT-Server-URL>/<BPMN-configured-Topic>/status` (Process level configuration - indicates that the Engine and instance are running)
 
 ```
 {
