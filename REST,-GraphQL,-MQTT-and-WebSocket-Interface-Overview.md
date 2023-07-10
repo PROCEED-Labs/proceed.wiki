@@ -19,6 +19,79 @@ Currently, we provide the interfaces with two technologies: HTTP(S) (REST), self
 
 
 
+# GraphQL
+
+The Engine enables an self-implemented version of an GraphQL interface on all of our REST APIs. 
+
+Requests to the Engine pass through a middleware that allows for response objects to be filtered on the Engine before they are sent back to the requesting client - resulting in kind of an GraphQL API. 
+The attributes that are to be sent back are specified using the `entries` query parameter.
+
+If the complete response would look like the following: 
+```js
+{
+  "processId": "<process-id>",
+  "processVersion": <number: date-time in ms since 1.1.1970>,
+  "processInstanceId": "<random uuid>",
+  "globalStartTime": <number: date-time in ms since 1.1.1970>,
+  ...
+  "tokens": [{
+      "tokenId": "<random 7 char ID with numbers and letters>",
+      "currentFlowElementId": "<flow-element-id>",
+      "currentFlowElementStartTime": <number: date-time in ms since 1.1.1970>,
+      "localStartTime": <number: date-time in ms since 1.1.1970>,
+      "localExecutionTime": <number: time in ms>,
+      "currentFlowNodeProgress": <number: 0-100>,
+      ...
+    }
+  ],
+  "variables": {},
+  "log": [
+      {
+        "tokenId": "_safdss...",
+        "flowElementId": "<flow-node-id>",
+        "machine": { "id": "<machine-id>", "ip": "<ip>", "name": "<machine-name>"},
+        "startTime": <number: date-time in ms since 1.1.1970>,
+        "endTime": <number: date-time in ms since 1.1.1970>,
+        ...
+      },
+  ],
+  ...
+}
+```
+
+Then adding the query `?entries=processId,processInstanceId,log` to the request URL will return:
+```js
+{
+  "processId": "<process-id>",
+  "processInstanceId": "<random uuid>",
+  "log": [
+      {
+        "tokenId": "_safdss...",
+        "flowElementId": "<flow-node-id>",
+        "machine": { "id": "<machine-id>", "ip": "<ip>", "name": "<machine-name>"},
+        "startTime": <number: date-time in ms since 1.1.1970>,
+        "endTime": <number: date-time in ms since 1.1.1970>,
+        ...
+      },
+  ],
+}
+```
+
+It is also possible to filter nested objects or objects inside arrays by defining the required attributes for the nested object in parentheses following the name of the nested object. For example: `?entries=processId,processInstanceId,tokens(tokenId,currentFlowElementId)`.
+```js
+{
+  "processId": "<process-id>",
+  "processInstanceId": "<random uuid>",
+  "tokens": [{
+      "tokenId": "<random 7 char ID with numbers and letters>",
+      "currentFlowElementId": "<flow-element-id>",
+    }
+  ],
+}
+```
+
+
+
 # MQTT
 
 - If configured, an Engine sends _monitoring data_ to topics and enables the _usage of the REST API_ via MQTT
