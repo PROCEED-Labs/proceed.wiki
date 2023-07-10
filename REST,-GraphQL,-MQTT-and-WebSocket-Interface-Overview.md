@@ -4,6 +4,8 @@ Currently, we provide the interfaces with two technologies: HTTP(S) (REST), self
 
 # REST API
 
+> Available on the following Systems: Engine, Management System
+
 - The REST API is provided on the Engine and MS
 - The API interface description is separated content-wise to multiple wiki pages. See:
   - [Process-Instance,-Tokens,-Datastructure-and-REST-Endpoint](Process-Instance,-Tokens,-Datastructure-and-REST-Endpoint)
@@ -20,6 +22,8 @@ Currently, we provide the interfaces with two technologies: HTTP(S) (REST), self
 
 
 # GraphQL
+
+> Available on the following Systems: Engine
 
 The Engine enables an self-implemented version of an GraphQL interface on all of our REST APIs. 
 
@@ -93,6 +97,8 @@ It is also possible to filter nested objects or objects inside arrays by definin
 
 
 # MQTT
+
+> Available on the following Systems: Engine, Management System
 
 - If configured, an Engine sends _monitoring data_ to topics and enables the _usage of the REST API_ via MQTT
 - The Management System _receives monitoring_ data via MQTT. Currently it does not send data to MQTT.
@@ -210,3 +216,15 @@ bpmnString: <String>
   - e.g. on `<mqtt-server>/<base-topic>/engine/<engine-id>/process/<definitions-id>/instance/<instance-id>` (Engine level configuration)
   - e.g. on `<BPMN-MQTT-Server-URL>/<BPMN-configured-Topic>/process/<definitions-id>/instance/<instance-id>` (Process level configuration)
 
+
+
+
+# WebSockets
+
+> Available on the following Systems: Management System
+
+A WebSocket API is available on the Management System. This is used for editing and changing process diagrams collaboratively. 
+
+For editing a process, the BPMN is loaded normally via the REST interface. Afterwards, every change a sent as event from the client to the server via WebSockets. On the server, the change is distributed to all other clients that has the process loaded, so that every client can built a correct version of the current process diagram.
+
+**_%%TODO: explain WebSocket interface (see source code)_**
