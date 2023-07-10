@@ -1,4 +1,4 @@
-The Management System and the Engine have an interface to access and modify the data on the respective system. Our goal is to provide the same interfaces for both systems where the same data is handled (e.g. both systems store the processes definitions, so the API path and usage is the same). For the specific endpoints, please have a look onto the main wiki page.
+The Management System and the Engine have APIs to access and modify the data on the respective system. Our goal is to provide the same interfaces for both systems where the same data is handled (e.g. both systems store the processes definitions, so the API path and usage is the same). For the specific endpoints, please have a look onto the main wiki page.
 
 Currently, we provide the interfaces with two technologies: HTTP(S) (REST) and MQTT. The interfaces are mapped in a consistent way between all technologies, i.e. there is a concept between mapping the HTTP verbs (GET, POST, PUT, Delete) to MQTT.
 
