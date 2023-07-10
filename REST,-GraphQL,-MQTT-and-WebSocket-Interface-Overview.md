@@ -52,6 +52,7 @@ Every REST path is a topic, the message contains the request method and the resp
 
 => `id` is necessary and makes the request unique, because multiple requests at the same time are possible and without an `id` the response could not be mapped to a request
 
+_Hint: the REST API is only available for MQTT Engine configuration and not for process level configuration._
 
 ## Monitoring data: publishing of Runtime Data
 
