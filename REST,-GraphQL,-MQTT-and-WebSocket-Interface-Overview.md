@@ -21,7 +21,7 @@ Currently, we provide the interfaces with two technologies: HTTP(S) (REST), self
 
 # MQTT
 
-- On the Engine, an MQTT interface is provided. If configured, an Engine sends _monitoring data_ to topics and enables the_ usage of the REST API_ via MQTT
+- If configured, an Engine sends _monitoring data_ to topics and enables the _usage of the REST API_ via MQTT
 - The Management System _receives monitoring_ data via MQTT. Currently it does not send data to MQTT.
 
 ## Enabling the MQTT Interface in the Engine
@@ -43,7 +43,8 @@ To enable MQTT messaging in the engine a `serverAddress` has to be set in the En
 
 ## REST API on MQTT: Mapping of the HTTP Interface to MQTT
 
-Every REST path is a topic, the message contains the request method and the response is sent on the same topic
+We support the same REST API also via MQTT.
+Every REST path is a topic, the message contains the request method and the response is sent on the same topic:
 - Engine needs to subscribe to every topic, i.e. _Networking_ path => based on the configuration it is `<mqtt-server>/<base-topic>/engine/<engine-id>/api/<Networking-Path>`
 - Engine receives in this topic the request data, e.g. `{"type": "request", "id": "<short-id>", "method": "POST", "body": {...}, "query": {<query-object>}, "page": <number>  }`
 - Engine sends response to same topic: `{"type": "response", "id": "<short-id>", "statusCode": <number>, "body": {...}, "page": <number>, "pageCount": <number>, "statusCode": <number> }`
