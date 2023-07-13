@@ -140,7 +140,6 @@ The Engine can continuously publish data about the process executions to an MQTT
 ### Engine Configuration level
 
 If MQTT is configured at Engine level, the monitoring _data_ will be sent for all processes and all instances that are running on the Engine.
-For every instance, the data is sent to another topic. The _starting path_ of the topic is `<mqtt-server>/<base-topic>/engine/<engine-id>/...>`
 
 ### BPMN Configuration Level
 
@@ -151,17 +150,17 @@ MQTT can be configured inside the meta-data of a BPMN process:
 In BPMN XML it serializes like this:
 ![image](https://github.com/PROCEED-Labs/proceed/assets/70608052/5c446fea-0d6b-44b3-bff0-87ccf634c17c)
 
-The monitoring data will be sent for all instances of the BPMN processes.
-The _starting path_ of the topic for the data is `<BPMN-MQTT-Server-URL>/<BPMN-configured-Topic>/...`.
+The monitoring data will be sent for all instances of the specific BPMN process and not for any other processes. The data is only valid for the runtime of the process instance. 
 
-### Transmitted Monitoring Data
 
-After configuring MQTT on the Engine or process level, the following data is sent to `<starting path>/<topic...>`:
+### Transmitted Monitoring Data and their Topics
 
-- _one time at the Engine/Instance start - on `/status`:_ Status that the Engine is alive and able to receive/communicate via MQTT 
+After configuring MQTT on the Engine or process level, the following monitoring data is sent to the configured `<mqtt-server>` or `<BPMN-MQTT-Server-URL>` server:
+
+- _Engine Status on `.../status`:_ the Status of the PROCEED Engine that it is alive
   - has _Last Will Message_ activated: if Engine goes down, then `running` is set to `false`
-  - e.g. on `<mqtt-server>/<base-topic>/engine/<engine-id>/status` (Engine level configuration)
-  - e.g. on `<BPMN-MQTT-Server-URL>/<BPMN-configured-Topic>/status` (Process level configuration - indicates that the Engine and instance are running)
+  - For Engine Level Configuration on topic:  `<base-topic>/proceed-pms/engine/<engine-id>/status`
+  - For Process Level Configuration on topic: `<BPMN-configured-Topic>/proceed-pms/process/<definitions-id>/instance/<instance-id>/engine/<engine-id>/status`
 
 ```
 {
@@ -170,9 +169,13 @@ After configuring MQTT on the Engine or process level, the following data is sen
 }
 ```
 
-- _one time at the deployment of a process version - on `/process/<definitions-id>/version/<version-id>` (message is retained for new subscriptions):_ process meta information and a list of included steps
-  - e.g. on `<mqtt-server>/<base-topic>/engine/<engine-id>/process/<definitions-id>/version/<version-id>` (Engine level configuration)
-  - e.g. on `<BPMN-MQTT-Server-URL>/<BPMN-configured-Topic>/process/<definitions-id>/version/<version-id>` (Process level configuration)
+
+- _Process definition:_ the process specification, its meta information and a list of included steps
+  - the message is retained for new subscriptions
+  - For Engine Level Configuration on two topics:
+    - `<base-topic>/proceed-pms/engine/<engine-id>/process/<definitions-id>/version/<version-id>`
+    - `<base-topic>/proceed-pms/process/<definitions-id>/version/<version-id>` -> last updated by any engine (decentralized approach) 
+  - For Process Level Configuration on topic: `<BPMN-configured-Topic>/proceed-pms/process/<definitions-id>/version/<version-id>`
 
 ```
 {
@@ -212,9 +215,16 @@ bpmnString: <String>
 > Hint: `processId` is actually the `<definitions-id>` of a BPMN file
 
 
-- _every time on token change - on `/process/<definitions-id>/instance/<instance-id>`:_ the instance data object (see respective wiki page)
-  - e.g. on `<mqtt-server>/<base-topic>/engine/<engine-id>/process/<definitions-id>/instance/<instance-id>` (Engine level configuration)
-  - e.g. on `<BPMN-MQTT-Server-URL>/<BPMN-configured-Topic>/process/<definitions-id>/instance/<instance-id>` (Process level configuration)
+
+- _Instance data:_ the instance and token object of the running process (see respective wiki page)
+  - is send every time on token change 
+  - For Engine Level Configuration on two topics:
+    - `<base-topic>/proceed-pms/engine/<engine-id>/process/<definitions-id>/instance/<instance-id>` 
+    - `<base-topic>/proceed-pms/process/<definitions-id>/instance/<instance-id>` -> last updated by any engine (decentralized approach) 
+  - For Process Level Configuration on two topics: 
+    - `<BPMN-configured-Topic>/proceed-pms/process/<definitions-id>/instance/<instance-id>/engine/<engine-id>/instance/<instance-id>`
+    - `<BPMN-configured-Topic>/proceed-pms/process/<definitions-id>/instance/<instance-id>` -> last updated by any engine (decentralized approach) 
+
 
 
 
