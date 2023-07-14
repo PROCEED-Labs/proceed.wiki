@@ -124,7 +124,7 @@ To enable MQTT messaging in the engine a `serverAddress` has to be set in the En
 
 We support the same REST API also via MQTT.
 Every REST path is a topic, the message contains the request method and the response is sent on the same topic:
-- Engine needs to subscribe to every topic, i.e. _Networking_ path => based on the configuration it is `<mqtt-server>/<base-topic>/engine/<engine-id>/api/<Networking-Path>`
+- Engine needs to subscribe to every topic, i.e. _Networking_ path => based on the configuration it is `<mqtt-server>/<base-topic>/proceed-pms/engine/<engine-id>/api/<Networking-Path>`
 - Engine receives in this topic the request data, e.g. `{"type": "request", "id": "<short-id>", "method": "POST", "body": {...}, "query": {<query-object>}, "page": <number>  }`
 - Engine sends response to same topic: `{"type": "response", "id": "<short-id>", "statusCode": <number>, "body": {...}, "page": <number>, "pageCount": <number>, "statusCode": <number> }`
 - If there is some error the response differs: `{"type": "response", "id": "<short-id>", error: <string>, "statusCode": <number>}`
