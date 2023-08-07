@@ -19,7 +19,7 @@ This wiki documents important information about the internal structures and impl
 - [Git Repository Organisation](Git-Repo-Organisation)
 - [CI/CD: Environments, Servers, MS Systems and Deployment Pipeline](Environments,-Servers,-MS-Systems-and-Deployment-Pipeline)
 - [BPMN process serialization to XML: Working with XML and XSD files](PROCEED-working-with-xsd-files) 
-- [Working with BPMN in PROCEED: bpmn‐js, diagram‐js, bpmn‐moddle](Working-with-BPMN-in-PROCEED:-bpmn‐js,-diagram‐js,-bpmn‐moddle)
+- [Working with BPMN in PROCEED: bpmn‐js, diagram‐js, bpmn‐moddle](Working-with-BPMN-in-PROCEED-‐-bpmn‐js,-diagram‐js,-bpmn‐moddle)
 - [How the processes are versioned](https://docs.proceed-labs.org/concepts/versioning/)
 ---
 - [Origin and History of the PROCEED System](History-of-PROCEED)
