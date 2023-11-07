@@ -11,7 +11,8 @@ Currently, we provide the following interfaces: HTTP(S) (REST), self-implemented
   - [Process-Instance,-Tokens,-Datastructure-and-REST-Endpoint](Process-Instance,-Tokens,-Datastructure-and-REST-Endpoint)
   - [Interface-and-Structure-of-the-Process-File-and-its-related-Artifacts]([API]-Interface-and-Structure-of-the-Process-File-and-its-related-Artifacts)
   - [Common-Functionality]([API]-Common-Functionality)
-- MS uses it mainly for the Frontend to receive the data
+- The MS uses it mainly for the Frontend to receive the data
+- The MS has an OpenAPI documentation published on the website about the API: https://docs.proceed-labs.org/msapi.html
 
 ## Authentification
 
