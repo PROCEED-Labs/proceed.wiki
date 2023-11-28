@@ -10,8 +10,6 @@ Responsive design aims to maximize a user's experience by scaling the layout and
 
 #### Scalable Units:
 
-[Source](https://codedamn.com/news/frontend/difference-between-em-rem-px-and-percentage-units-in-css)
-
 | Unit | Description | Use Cases | Limitations
 | ----------- | ----------- | ----------- | ----------- | 
 | px, pt | Corresponds directly to pixels on the screen | Precision, fixed dimensions, base for media queries | Not fluid, accessibility issues |
@@ -20,7 +18,7 @@ Responsive design aims to maximize a user's experience by scaling the layout and
 | % | Percentage value relative to the parent element | Creating scalable containers, when elements need to adapt based on parent's size | Parent's dimensions need to be known, deep nesting can become complex | 
 | vh, vw | Percentage value relative to the viewport height / width | When elements need to adapt based on the viewport's size | Not suitable for fonts, rather for container sizes | 
 
---> use rem, vh / vw and %?
+[Source](https://codedamn.com/news/frontend/difference-between-em-rem-px-and-percentage-units-in-css)
 
 ### Media queries
 
