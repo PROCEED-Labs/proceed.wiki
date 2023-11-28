@@ -7,10 +7,10 @@ Responsive design aims to maximize a user's experience by scaling the layout and
 - Usage of a grid consisting of rows with a variable number of cols depending on the screen size
 - Usage of [CSS flexbox](https://css-tricks.com/snippets/css/a-guide-to-flexbox/) to implement responsive spacing e.g. inside a column
 - Usage of scalable units (to decide!)
-https://codedamn.com/news/frontend/difference-between-em-rem-px-and-percentage-units-in-css
 
 #### Scalable Units:
 
+[Source](https://codedamn.com/news/frontend/difference-between-em-rem-px-and-percentage-units-in-css)
 
 | Unit | Description | Use Cases | Limitations
 | ----------- | ----------- | ----------- | ----------- | 
