@@ -2,12 +2,16 @@ This page summarizes how to implement a responsive design for PROCEED using Ant 
 
 ## Fundamentals
 
+- Fluid Design
+- Media Queries
 
 ## Best practices
 
+- 
+
 ## Specifics in Ant Design
 
-Breakpoints
+Below you can find a table of Ant Design's breakpoints.
 
 | breakpoint | screen size |
 | ----------- | ----------- |
@@ -18,7 +22,25 @@ Breakpoints
 | xl | ≥ 1200px |
 | xxl | ≥ 1600px |
 
-The Grid component provided by Ant Design offers the function Grid.useBreakpoint(). It allows you to extract the breakpoint the browser is currently using. 
+- The Grid component
+
+- 24 sections
+- Outside frame: 1 row with several cols (columns) (recommended: 1 - 4)
+- for example 3 equally big cols:
+
+
+```js
+
+//JSX
+<row>
+<col span={8}></col>
+<col span={8}></col>
+<col span={8}></col>
+</row>
+
+```
+
+provided by Ant Design offers the function Grid.useBreakpoint(). It allows you to extract the breakpoint the browser is currently using. 
 
 ```js
 
@@ -28,3 +50,4 @@ const breakpoint = Grid.useBreakpoint();
 {breakpoint.sm ? ... : ...}
 
 ```
+
