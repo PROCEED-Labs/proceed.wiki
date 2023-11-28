@@ -48,7 +48,7 @@ const breakpoint = Grid.useBreakpoint();
 ```
 
 ### The Grid component
-The grid component provides a fluid layout for content using 24 sections. It is used by inserting columns (recommended: 1 - 4) into one row. This example shows one row with three equally big columns:
+The grid component provides a fluid layout for content using 24 sections. It is used by inserting columns into one row. Ant Design recommends to use 1 - 4 columns per row. This example shows one row with three equally big columns:
 
 ```js
 
