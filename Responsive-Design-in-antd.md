@@ -35,7 +35,7 @@ Responsive design aims to maximize a website's user experience by scaling the la
 | xxl | ≥ 1600px |
 
 
-In order to extract a window's current breakpoint-size, use the Grid.useBreakpoint() function provided by Ant Design's grid component:
+In order to extract the breakpoint of the user's window, use the Grid.useBreakpoint() function provided by Ant Design's grid component:
 
 ```js
 
