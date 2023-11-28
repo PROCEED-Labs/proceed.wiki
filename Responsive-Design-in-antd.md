@@ -82,12 +82,16 @@ Similarly to bootstrap classes, the size of each column can be set responsively 
 
 ```
 
+### Space
+
+### Flex
+
+
 ### Further components
 
 The following components have a property that allows for direct sizing using the breakpoints:
 * Avatar
 * Description
-* Grid
 * Layout
 * List
 * Table
