@@ -43,6 +43,7 @@ import Grid from 'antd';
 const breakpoint = Grid.useBreakpoint();
 
 //JSX
+
 {breakpoint.sm ? ... : ...}
 
 ```
@@ -55,6 +56,7 @@ The grid component provides a fluid layout for content using 24 sections. It is 
 import { Row, Col } from 'antd';
 
 //JSX
+
 <row>
 <col span={8}></col>
 <col span={8}></col>
@@ -68,6 +70,7 @@ Similarly to bootstrap classes, the size of each column can be set responsively 
 ```js
 
 //JSX
+
   <Row>
     <Col xs={2} sm={4} md={6} lg={8} xl={10}>
       Col
