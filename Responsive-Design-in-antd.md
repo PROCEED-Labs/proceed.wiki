@@ -36,6 +36,16 @@ const breakpoint = Grid.useBreakpoint();
 
 ```
 
+The following components have a property that allow for direct sizing using the breakpoints:
+* Avatar
+* Description
+* Grid
+* Layout
+* List
+* Table
+* Steps
+* more to be added
+
 ### Grid component
 - provides fluid grid with 24 sections
 - Outside frame: 1 row with several cols (columns) (recommended: 1 - 4)
@@ -74,13 +84,3 @@ const breakpoint = Grid.useBreakpoint();
   </Row>
 
 ```
-
-The following components have a property that allow for direct sizing using the breakpoints:
-* Avatar
-* Description
-* Grid
-* Layout
-* List
-* Table
-* Steps
-* more to be added
