@@ -10,7 +10,6 @@ Responsive design aims to maximize a website's user experience by scaling the la
 - Usage of scalable units according to use case
 
 #### Scalable Units:
-
 | Unit | Description | Use Cases | Limitations
 | ----------- | ----------- | ----------- | ----------- | 
 | px, pt | Corresponds directly to pixels on the screen | Precision, fixed dimensions, base for media queries | Not fluid, accessibility issues |
@@ -20,6 +19,16 @@ Responsive design aims to maximize a website's user experience by scaling the la
 | vh, vw | Percentage value relative to the viewport height / width | When elements need to adapt based on the viewport's size | Not suitable for fonts, rather for container sizes | 
 
 [Source](https://codedamn.com/news/frontend/difference-between-em-rem-px-and-percentage-units-in-css)
+
+### Common breakpoints for devices
+
+| Device | Screen Size |
+| ----------- | ----------- |
+| Mobile devices  | 320px - 480px |
+| Tablets | 481px - 768px |
+| Small screens, laptops | 769px - 1024px |
+| Desktops, large screens | 1025px - 1200px |
+| Extra large screens, TV | ≥ 1201px |
 
 ## Implementation in Ant Design
 
