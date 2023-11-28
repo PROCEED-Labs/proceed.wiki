@@ -20,4 +20,11 @@ Breakpoints
 
 The Grid component provided by Ant Design offers the function Grid.useBreakpoint(). It allows you to extract the breakpoint the browser is currently using. 
 
-```  const breakpoint = Grid.useBreakpoint(); ```
+```js
+
+const breakpoint = Grid.useBreakpoint();
+
+//JSX
+{breakpoint.sm ? ... : ...}
+
+```
