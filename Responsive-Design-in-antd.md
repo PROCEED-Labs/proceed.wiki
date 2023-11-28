@@ -2,8 +2,10 @@ This page summarizes how to implement a responsive design for PROCEED using Ant 
 
 ## Fundamentals and Best Practices
 
-- Fluid Design
-- Media Queries
+- Relative font sizes using rem or calc()
+- Fluid layouts
+- Flexbox layouts
+- Media queries
 
 ## Specifics in Ant Design
 
@@ -18,8 +20,8 @@ This page summarizes how to implement a responsive design for PROCEED using Ant 
 | xl | ≥ 1200px |
 | xxl | ≥ 1600px |
 
-### The Grid component:
-- 24 sections
+### Grid component
+- provides fluid grid with 24 sections
 - Outside frame: 1 row with several cols (columns) (recommended: 1 - 4)
 - for example 3 equally big cols:
 
@@ -57,7 +59,7 @@ This page summarizes how to implement a responsive design for PROCEED using Ant 
 ```
 
 
-provided by Ant Design offers the function Grid.useBreakpoint(). It allows you to extract the breakpoint the browser is currently using. 
+In order to extract the browser's current size, use the Grid.useBreakpoint() function provided by Ant Design's grid component:
 
 ```js
 
@@ -67,4 +69,3 @@ const breakpoint = Grid.useBreakpoint();
 {breakpoint.sm ? ... : ...}
 
 ```
-
