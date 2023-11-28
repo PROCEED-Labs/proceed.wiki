@@ -36,7 +36,7 @@ const breakpoint = Grid.useBreakpoint();
 
 ```
 
-The following components have a property that allow for direct sizing using the breakpoints:
+The following components have a property that allows for direct sizing using the breakpoints:
 * Avatar
 * Description
 * Grid
@@ -46,13 +46,11 @@ The following components have a property that allow for direct sizing using the 
 * Steps
 * more to be added
 
-### Grid component
-- provides fluid grid with 24 sections
-- Outside frame: 1 row with several cols (columns) (recommended: 1 - 4)
-- for example 3 equally big cols:
+### Example: Grid component
+The grid component provides a fluid layout for content using 24 sections. It is used by inserting columns (recommended: 1 - 4) into one row. This example shows one row with three equally big columns:
 
-
-```js
+```js4
+import { Row, Col } from 'antd';
 
 //JSX
 <row>
@@ -63,10 +61,7 @@ The following components have a property that allow for direct sizing using the 
 
 ```
 
-### Setting responsive size 
-- Like bootstrap classes
-- Depending on component (TODO: search for available components): can adjust size just easily using the breakpoints
-- Example for col (TODO: insert picture):
+Similarly to bootstrap classes, the size of each column can be set responsively using the breakpoints as properties:
 
 ```js
 
