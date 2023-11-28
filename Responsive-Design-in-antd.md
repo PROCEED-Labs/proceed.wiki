@@ -15,10 +15,10 @@ https://codedamn.com/news/frontend/difference-between-em-rem-px-and-percentage-u
 | Unit | Description | Use Cases | Limitations
 | ----------- | ----------- | ----------- | ----------- | 
 | px / pt | Corresponds directly to pixels on the screen | Precision, fixed dimensions, base for media queries | Not fluid, accessibility issues |
-| em | Size is calculated based on the current font size of its parent element. If parent element's font size is 16px then 1em equals 16px | | Scalable typography, nested elements, adaptive spacings for margins and paddings | Complexity in nested situations, requires careful management |
-| rem | Size is calculated based on the root (html) element's font size | Same as em with focus on consistency across website | Changing root element can change whole layout |
-| % | Size represents percentage value relative to the parent element | Creating scalable containers, when elements need to adapt based on parent's size | Parent's dimensions need to be known, deep nesting can become complex | 
-| vh / vw | ----------- | ----------- | ----------- | 
+| em | Size calculated based on the current font size of its parent element. If parent element's font size is 16px then 1em equals 16px | | Scalable typography, nested elements, adaptive spacings for margins and paddings | Complexity in nested situations, requires careful management |
+| rem | Size calculated based on the root (html) element's font size | Same as em with focus on consistency across website | Changing root element can change whole layout |
+| % | Percentage value relative to the parent element | Creating scalable containers, when elements need to adapt based on parent's size | Parent's dimensions need to be known, deep nesting can become complex | 
+| vh / vw | Percentage value relative to the viewport height / width | When elements need to adapt based on the viewport's size | Not suitable for fonts, rather for container sizes | 
 
 --> use rem, vh / vw and %?
 
