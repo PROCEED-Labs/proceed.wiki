@@ -12,30 +12,16 @@ https://codedamn.com/news/frontend/difference-between-em-rem-px-and-percentage-u
 #### Scalable Units:
 
 
-| Unit | Description | Use Cases | Advantages | Disadvantages
-| ----------- | ----------- | ----------- | ----------- | ----------- |
-| px / pt | Corresponds directly to pixels on the screen | 1. Precision 2. Fixed Dimensions 3. Base for Media Queries  | ----------- | ----------- |
-| em | ----------- | ----------- | ----------- | ----------- |
-| rem | ----------- | ----------- | ----------- | ----------- |
-| % | ----------- | ----------- | ----------- | ----------- |
-| vh / vw | ----------- | ----------- | ----------- | ----------- |
+| Unit | Description | Use Cases | Limitations
+| ----------- | ----------- | ----------- | ----------- | 
+| px / pt | Corresponds directly to pixels on the screen | Precision, fixed dimensions, base for media queries | Not fluid, accessibility issues |
+| em | Size is calculated based on the current font size of its parent element
+If parent element's font size is 16px then 1em equals 16px | | Scalable typography, nested elements, adaptive spacings for margins and paddings | Complexity in nested situations, requires careful management |
+| rem | Size is calculated based on the root (html) element's font size | Same as em with focus on consistency across website | Changing root element can change whole layout |
+| % | Size represents percentage value relative to the parent element | Creating scalable containers, when elements need to adapt based on parent's size | Parent's dimensions need to be known, deep nesting can become complex | 
+| vh / vw | ----------- | ----------- | ----------- | 
 
-
-
-em
-- The size is calculated based on the parent element's font size
-- Example: 
-- Advantages:
-- Disadvantages: 
-
-rem
-- The size is calculated based on the root (html) element's font size
-
-%
-- The size is the percentage relative to its parent element
-
-vh / vw
-
+--> use rem, vh / vw and %?
 
 ### Media queries
 
