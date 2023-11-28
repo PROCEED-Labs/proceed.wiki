@@ -24,7 +24,7 @@ Best practice:
 | xxl | ≥ 1600px |
 
 
-In order to extract the browser's current size, use the Grid.useBreakpoint() function provided by Ant Design's grid component:
+In order to extract the browser's currently used breakpoint-size, use the Grid.useBreakpoint() function provided by Ant Design's grid component:
 
 ```js
 
