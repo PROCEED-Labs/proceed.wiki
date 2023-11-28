@@ -6,7 +6,7 @@ Responsive design aims to maximize a website's user experience by scaling the la
 ### Fluid layouts
 - Usage of media queries and breakpoints to specify certain layouts for certain screen sizes
 - Usage of a grid consisting of rows with a variable number of cols for each media query
-- Usage of [CSS flexbox](https://css-tricks.com/snippets/css/a-guide-to-flexbox/) to implement responsive spacing e.g. inside a column
+- Usage of [CSS flexbox](https://css-tricks.com/snippets/css/a-guide-to-flexbox/) to set spacing between and alignment for elements
 - Usage of scalable units according to use case
 
 #### Scalable Units:
