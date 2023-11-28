@@ -85,7 +85,7 @@ Similarly to bootstrap classes, the size of each column can be set responsively 
 
 ```
 
-### Spacing for elements
+### Components for element spacing
 
 Space:
 > Space is used to set the spacing between inline elements. It will add a wrapper element for each child element for inline alignment. Suitable for equidistant arrangement of multiple child elements in rows and columns. [Use when wanting to] avoid components clinging together and set a unified space.
