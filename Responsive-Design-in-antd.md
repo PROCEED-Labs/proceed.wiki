@@ -1,10 +1,12 @@
-Responsive design aims to maximize a user's experience by scaling the layout and content of a website according to the device's screen resolution that is being used. 
 This page summarizes how to implement responsive design for PROCEED using Ant Design.
 
 ## Fundamentals and Best Practices
+Responsive design aims to maximize a user's experience by scaling the layout and content of a website according to the device's screen resolution that is being used. Several tools can help us to achieve this goal:
 
 ### Fluid layouts
-- Grids, font & margin sizes
+- Grids:
+
+- Sizes (font, margin, ...):
 
 ### Flexbox layouts
 
