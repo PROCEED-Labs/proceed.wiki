@@ -12,7 +12,7 @@ Best practice:
 
 ## Specifics in Ant Design
 
-### Breakpoints in Ant Design
+### Breakpoints
 
 | breakpoint | screen size |
 | ----------- | ----------- |
