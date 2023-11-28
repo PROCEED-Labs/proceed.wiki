@@ -49,7 +49,8 @@ The following components have a property that allows for direct sizing using the
 ### Example: Grid component
 The grid component provides a fluid layout for content using 24 sections. It is used by inserting columns (recommended: 1 - 4) into one row. This example shows one row with three equally big columns:
 
-```js4
+```js
+
 import { Row, Col } from 'antd';
 
 //JSX
