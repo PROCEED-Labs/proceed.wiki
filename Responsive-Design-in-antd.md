@@ -10,16 +10,6 @@ Responsive design aims to maximize a website's user experience by scaling the la
 - Usage of [CSS flexbox](https://css-tricks.com/snippets/css/a-guide-to-flexbox/) to set spacing between and alignment for elements
 - Usage of scalable units according to use case
 
-### Common breakpoints for devices
-
-| Device | Screen Size |
-| ----------- | ----------- |
-| Mobile devices  | 320px - 480px |
-| Tablets | 481px - 768px |
-| Small screens, laptops | 769px - 1024px |
-| Desktops, large screens | 1025px - 1200px |
-| Extra large screens, TV | ≥ 1201px |
-
 #### Scalable Units:
 
 | Unit | Description | Use Cases | Limitations
@@ -32,7 +22,17 @@ Responsive design aims to maximize a website's user experience by scaling the la
 
 [Source](https://codedamn.com/news/frontend/difference-between-em-rem-px-and-percentage-units-in-css)
 
-## Implementation in Ant Design
+### Common breakpoints for devices
+
+| Device | Screen Size |
+| ----------- | ----------- |
+| Mobile devices  | 320px - 480px |
+| Tablets | 481px - 768px |
+| Small screens, laptops | 769px - 1024px |
+| Desktops, large screens | 1025px - 1200px |
+| Extra large screens, TV | ≥ 1201px |
+
+## Implementation using Ant Design
 
 ### Breakpoints
 
