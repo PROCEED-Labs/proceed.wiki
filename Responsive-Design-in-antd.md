@@ -5,9 +5,25 @@ Responsive design aims to maximize a user's experience by scaling the layout and
 
 ### Fluid layouts
 - Usage of a grid consisting of rows with a variable number of cols depending on the screen size
-- 
+- Usage of % or vh and vw for heights, widths, margins and paddings
+- Usage of em or rem for font sizes
+https://codedamn.com/news/frontend/difference-between-em-rem-px-and-percentage-units-in-css
 
-### Flexbox layouts
+#### Scalable Units:
+em
+- The size is calculated based on the parent element's font size.
+- Example: 
+
+| Unit | Usage |
+| ----------- | ----------- |
+| em  | size is calculated based on the parent element's font size.  |
+| rem | ≥ 576px |
+| % | ≥ 992px |
+| vh / vw | ≥ 1200px |
+| xxl | ≥ 1600px |
+
+### Flexbox 
+- Usage of [CSS flexbox](https://css-tricks.com/snippets/css/a-guide-to-flexbox/) to have responsive spacings
 
 ### Media queries
 
@@ -15,7 +31,7 @@ Responsive design aims to maximize a user's experience by scaling the layout and
 
 ### Breakpoints
 
-| breakpoint | screen size |
+| Breakpoint | Screen Size |
 | ----------- | ----------- |
 | xs  | < 576px |
 | sm | ≥ 576px |
