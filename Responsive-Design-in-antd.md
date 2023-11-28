@@ -10,7 +10,7 @@ This page summarizes how to implement a responsive design for PROCEED using Ant 
 Breakpoints
 
 | breakpoint | screen size |
-| --- | --- |
+| ----------- | ----------- |
 | xs  | < 576px |
 | sm | ≥ 576px |
 | md | ≥ 768px |
