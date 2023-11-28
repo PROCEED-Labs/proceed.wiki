@@ -18,4 +18,6 @@ Breakpoints
 | xl | ≥ 1200px |
 | xxl | ≥ 1600px |
 
-The Grid component provided by Ant Design offers the function Grid.useBreakpoint(). It allows you to extract the breakpoint the browser is currently using.
+The Grid component provided by Ant Design offers the function Grid.useBreakpoint(). It allows you to extract the breakpoint the browser is currently using. 
+
+```  const breakpoint = Grid.useBreakpoint(); ```
