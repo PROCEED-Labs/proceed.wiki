@@ -117,3 +117,7 @@ The following components have a property that allows for direct sizing using the
 * List
 * Table
 * Steps
+
+todo
+- rem in maxwidth for content that should not scale too much
+- examples: when to use grid / flex / ...
