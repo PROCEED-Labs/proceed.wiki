@@ -120,7 +120,7 @@ The following components have a property that allows for direct sizing using the
 
 -----
 for components with less content:
-- center & max-width [size to be decided]
+- center & max-width [40rem - 50rem] --> try max-width size for different components and generalize after testing out different sizes?
 
 todo
 - rem in maxwidth for content that should not scale too much
