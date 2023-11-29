@@ -10,15 +10,21 @@ Responsive design aims to maximize a website's user experience by scaling the la
 
 #### Scalable Units:
 
-| Unit | Description | Use Cases | Limitations
+| Unit | Description | Use Cases in the MS | Limitations
 | ----------- | ----------- | ----------- | ----------- | 
-| px, pt | Corresponds directly to pixels on the screen | Precision, fixed dimensions, base for media queries | Not fluid, accessibility issues |
-| em | Size calculated based on the current font size of its parent element. If parent element's font size is 16px then 1em equals 16px | Scalable typography, nested elements, adaptive spacings for margins and paddings | Complexity in nested situations, requires careful management |
-| rem | Size calculated based on the root (html) element's font size | Same as em with focus on consistency across website | Changing root element can change whole layout |
-| % | Percentage value relative to the parent element | Creating scalable containers, when elements need to adapt based on parent's size | Parent's dimensions need to be known, deep nesting can become complex | 
-| vh, vw | Percentage value relative to the viewport height / width | When elements need to adapt based on the viewport's size | Not suitable for fonts, rather for container sizes | 
+| rem | Size calculated based on the root (html) element's font size | font-size, margin, padding | Changing root element can change whole layout |
+| % | Percentage value relative to the parent element | dimensions (width, height), not for font size | Parent's dimensions need to be known, deep nesting can become complex | 
+| ch | Unit representing the width of the character "0" in the current font, of particular use in combination with monospace fonts. | if we want to set a width for a specific number of characters | |
+| vh, vw | Percentage value relative to the viewport height / width | ? | Not suitable for fonts, rather for container sizes | 
+| ----------- | ----------- | ----------- | ----------- | 
+| em | Size calculated based on the current font size of its parent element. If parent element's font size is 16px then 1em equals 16px | not really used in the MS | Complexity in nested situations, requires careful management |
+| px, pt | Corresponds directly to pixels on the screen | not often used: box shadows, blur;  | Not fluid, accessibility issues |
 
 [Source](https://codedamn.com/news/frontend/difference-between-em-rem-px-and-percentage-units-in-css)
+
+**TODO:** 
+- 1. Config-Provider zum Text-Size anpassen, 2. verwendung von ant.design komponenten anstatt HTML-Elemente
+- DVH, SVH, lvh units - when top use?
 
 ### Common breakpoints for devices
 
