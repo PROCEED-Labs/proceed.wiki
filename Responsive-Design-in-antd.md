@@ -121,6 +121,7 @@ The following components have a property that allows for direct sizing using the
 -----
 for components with less content:
 - center & max-width [40rem - 50rem] --> try max-width size for different components and generalize after testing out different sizes?
+- rem --> changing for the whole site seems to be problematic --> possibly read font size out of html during run time and change it to rem afterwards? --> ask Kai
 
 todo
 - rem in maxwidth for content that should not scale too much
