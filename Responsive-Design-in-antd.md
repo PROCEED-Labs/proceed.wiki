@@ -113,4 +113,3 @@ The following components have a property that allows for direct sizing using the
 * List
 * Table
 * Steps
-* more to be added
