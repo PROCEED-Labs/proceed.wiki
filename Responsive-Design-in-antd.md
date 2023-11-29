@@ -1,9 +1,7 @@
 This page summarizes how to implement responsive design for PROCEED using Ant Design.
 
 ## Fundamentals and Best Practices
-Responsive design aims to maximize a website's user experience by scaling the layout and content of a website according to the device's screen resolution that is being used without creating new versions of the website. Several tools can help us to achieve this goal:
-
-### Fluid layouts
+Responsive design aims to maximize a website's user experience by scaling the layout and content of a website according to the device's screen resolution that is being used without creating new versions of the website. Several tools can help us to create a fluid layout:
 
 - Usage of media queries and breakpoints to specify certain layouts for certain screen sizes
 - Usage of a grid consisting of rows with a variable number of cols for each media query
