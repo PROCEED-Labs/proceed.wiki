@@ -23,6 +23,7 @@ This wiki documents important information about the internal structures and impl
 - [How the processes are versioned](https://docs.proceed-labs.org/concepts/versioning/)
 ---
 - [Origin and History of the PROCEED System](History-of-PROCEED)
+- [Meeting Notes from our Weekly Meetings](Meeting-Notes)
 
 
 ## Documentation concerning _MS_ and _Engine_
