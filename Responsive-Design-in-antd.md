@@ -46,11 +46,11 @@ Responsive design aims to maximize a website's user experience by scaling the la
 
 | Breakpoint | Screen Size | Targeted Device |
 | ----------- | ----------- | ----------- |
-| xs  | < 576px | Mobile phones |
-| sm | ≥ 576px | Tablets |
-| md | ≥ 768px | |
-| lg | ≥ 992px | |
-| xl | ≥ 1200px | Laptops, desktops |
+| xs  | < 576px | Mobile phones (Portrait) |
+| sm | ≥ 576px | Mobile phones (Landscape) |
+| md | ≥ 768px | Tablets (Portrait) |
+| lg | ≥ 992px | Tablets (Landscape) |
+| xl | ≥ 1200px | Laptops, Desktops |
 | xxl | ≥ 1600px | |
 
 In order to extract the breakpoint of the user's window, use the Grid.useBreakpoint() function provided by Ant Design's grid component:
