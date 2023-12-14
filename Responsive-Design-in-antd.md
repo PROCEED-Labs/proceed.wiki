@@ -30,16 +30,6 @@ Responsive design aims to maximize a website's user experience by scaling the la
 - DVH, SVH, lvh units - when top use?
 --> use DVH & DVW bc it's able to adjust to the current viewport size e.g. when scrolling on a phone and the top bar disappears, dvh/dvw is able to adjust to the current viewport size dynamically
 
-### Common breakpoints for devices
-
-| Device | Screen Size |
-| ----------- | ----------- |
-| Mobile devices  | 320px - 480px |
-| Tablets | 481px - 768px |
-| Small screens, laptops | 769px - 1024px |
-| Desktops, large screens | 1025px - 1200px |
-| Extra large screens, TV | ≥ 1201px |
-
 ## Implementation using Ant Design
 
 ### Breakpoints
