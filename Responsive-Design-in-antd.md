@@ -23,8 +23,12 @@ Responsive design aims to maximize a website's user experience by scaling the la
 [Source](https://codedamn.com/news/frontend/difference-between-em-rem-px-and-percentage-units-in-css)
 
 **TODO:** 
-- 1. Config-Provider zum Text-Size anpassen, 2. verwendung von ant.design komponenten anstatt HTML-Elemente
+- 1. Config-Provider zum Text-Size anpassen
+--> tba
+- 2. verwendung von ant.design komponenten anstatt HTML-Elemente
+--> no need for <Typography> ?
 - DVH, SVH, lvh units - when top use?
+--> use DVH & DVW bc it's able to adjust to the current viewport size e.g. when scrolling on a phone and the top bar disappears, dvh/dvw is able to adjust to the current viewport size dynamically
 
 ### Common breakpoints for devices
 
@@ -40,14 +44,14 @@ Responsive design aims to maximize a website's user experience by scaling the la
 
 ### Breakpoints
 
-| Breakpoint | Screen Size |
-| ----------- | ----------- |
-| xs  | < 576px |
-| sm | ≥ 576px |
-| md | ≥ 768px |
-| lg | ≥ 992px |
-| xl | ≥ 1200px |
-| xxl | ≥ 1600px |
+| Breakpoint | Screen Size | Targeted Device |
+| ----------- | ----------- | ----------- |
+| xs  | < 576px | Mobile phones |
+| sm | ≥ 576px | Tablets |
+| md | ≥ 768px | |
+| lg | ≥ 992px | |
+| xl | ≥ 1200px | Laptops, desktops |
+| xxl | ≥ 1600px | |
 
 In order to extract the breakpoint of the user's window, use the Grid.useBreakpoint() function provided by Ant Design's grid component:
 
