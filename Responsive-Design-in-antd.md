@@ -26,7 +26,7 @@ Responsive design aims to maximize a website's user experience by scaling the la
 - 1. Config-Provider zum Text-Size anpassen
 --> tba
 - 2. verwendung von ant.design komponenten anstatt HTML-Elemente
---> no need for <Typography> ?
+--> no need for Typography component ?
 - DVH, SVH, lvh units - when top use?
 --> use DVH & DVW bc it's able to adjust to the current viewport size e.g. when scrolling on a phone and the top bar disappears, dvh/dvw is able to adjust to the current viewport size dynamically
 
