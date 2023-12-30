@@ -10,15 +10,14 @@ Responsive design aims to maximize a website's user experience by scaling the la
 
 #### Scalable Units:
 
-| Unit | Description | Use Cases in the MS | Limitations
-| ----------- | ----------- | ----------- | ----------- | 
-| rem | Size calculated based on the root (html) element's font size | font-size, margin, padding | Changing root element can change whole layout |
-| % | Percentage value relative to the parent element | dimensions (width, height), not for font size | Parent's dimensions need to be known, deep nesting can become complex | 
-| ch | Unit representing the width of the character "0" in the current font, of particular use in combination with monospace fonts. | if we want to set a width for a specific number of characters | |
-| vh, vw | Percentage value relative to the viewport height / width | ? | Not suitable for fonts, rather for container sizes | 
-| ----------- | ----------- | ----------- | ----------- | 
-| em | Size calculated based on the current font size of its parent element. If parent element's font size is 16px then 1em equals 16px | not really used in the MS | Complexity in nested situations, requires careful management |
-| px, pt | Corresponds directly to pixels on the screen | not often used: box shadows, blur;  | Not fluid, accessibility issues |
+| Unit | Description | Use Cases in the MS | 
+| ----------- | ----------- | ----------- |
+| px | Static pixel size | Use inside antd components since we are using antd's px2remTransformer |
+| rem | Size calculated based on the root (html) element's font size | Use outside of antd components, e.g. for margins and paddings |
+| % | Percentage value relative to the parent element | Use for dimensions of containers, not for font size |
+| dvh, dvw | Percentage value relative to the dynamic viewport height / width | Use for things such as containers that should take up a certain percentage of the whole screen | 
+| ch | Unit representing the width of the character "0" in the current font, of particular use in combination with monospace fonts. | if we want to set a width for a specific number of characters |
+| ----------- | ----------- | ----------- |
 
 [Source](https://codedamn.com/news/frontend/difference-between-em-rem-px-and-percentage-units-in-css)
 
