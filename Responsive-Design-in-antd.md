@@ -113,7 +113,5 @@ In order to ensure an aesthetically pleasing layout, components with little cont
 
 ---
 **TODO:** 
-- 1. Config-Provider zum Text-Size anpassen
---> define attributes for Typography in CofigProvider
-- 2. verwendung von ant.design komponenten anstatt HTML-Elemente
+- Verwendung von ant.design komponenten anstatt HTML-Elemente
 --> use Typography component in order to ensure consistency throughout different design sections
