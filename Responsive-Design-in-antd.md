@@ -18,8 +18,6 @@ Responsive design aims to maximize a website's user experience by scaling the la
 | dvh, dvw | Percentage value relative to the dynamic viewport height / width | Use for things such as containers that should take up a certain percentage of the whole screen | 
 | ch | Unit representing the width of the character "0" in the current font, of particular use in combination with monospace fonts | Use for elements with a width of a certain character count |
 
-[Source](https://codedamn.com/news/frontend/difference-between-em-rem-px-and-percentage-units-in-css)
-
 ## Implementation using Ant Design
 
 ### Breakpoints
