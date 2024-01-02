@@ -85,7 +85,7 @@ Similarly to bootstrap classes, the size of each column can be set responsively 
 
 ### Components for element spacing
 
-todo: add more use cases
+todo: add more use cases / specific examples
 | Component | Use Cases in the MS | 
 | ----------- | ----------- |
 | Space | Use for equidistant inline-elements (e.g. for tables or lists), also useful for button groups |
@@ -104,6 +104,7 @@ The following components have a property that allows for direct sizing using the
 * Steps
 
 ### ConfigProvider
+todo: add examples, add content of [this](https://ant.design/docs/react/customize-theme) page
 Antd's ConfigProvider allows for uniform configuration for antd components. 
 Use cases: global configuration, localization such as languages and theming
 
