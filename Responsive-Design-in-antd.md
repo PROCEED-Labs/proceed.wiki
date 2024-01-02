@@ -16,15 +16,9 @@ Responsive design aims to maximize a website's user experience by scaling the la
 | rem | Size calculated based on the root (html) element's font size | Use outside of antd components, e.g. for margins and paddings |
 | % | Percentage value relative to the parent element | Use for dimensions of containers, not for font size |
 | dvh, dvw | Percentage value relative to the dynamic viewport height / width | Use for things such as containers that should take up a certain percentage of the whole screen | 
-| ch | Unit representing the width of the character "0" in the current font, of particular use in combination with monospace fonts | Use for things such as widths that should take up a certain amount of characters |
+| ch | Unit representing the width of the character "0" in the current font, of particular use in combination with monospace fonts | Use for elements with a width of a certain character count |
 
 [Source](https://codedamn.com/news/frontend/difference-between-em-rem-px-and-percentage-units-in-css)
-
-**TODO:** 
-- 1. Config-Provider zum Text-Size anpassen
---> define attributes for Typography in CofigProvider
-- 2. verwendung von ant.design komponenten anstatt HTML-Elemente
---> use Typography component in order to ensure consistency throughout different design sections
 
 ## Implementation using Ant Design
 
@@ -109,7 +103,17 @@ The following components have a property that allows for direct sizing using the
 * Table
 * Steps
 
------
+### ConfigProvider
+Antd's ConfigProvider allows for uniform configuration for antd components. 
+Use cases: global configuration, localization such as languages and theming
+
 ### Other guidelines
 ## Components with little content:
 In order to ensure an aesthetically pleasing layout, components with little content should not scale more than necessary. For this, center the content and set the max-width to a value between 40rem and 50rem depending on the content's size.
+
+---
+**TODO:** 
+- 1. Config-Provider zum Text-Size anpassen
+--> define attributes for Typography in CofigProvider
+- 2. verwendung von ant.design komponenten anstatt HTML-Elemente
+--> use Typography component in order to ensure consistency throughout different design sections
