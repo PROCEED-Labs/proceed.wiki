@@ -108,9 +108,9 @@ todo: add examples, add content of [this](https://ant.design/docs/react/customiz
 Antd's ConfigProvider allows for uniform configuration for antd components. 
 Use cases: global configuration, localization such as languages and theming
 
-## Other guidelines
+## PROCEED specific guidelines
 ### Components with little content:
-In order to ensure an aesthetically pleasing layout, components with little content should not scale more than necessary. For this, center the content and set the max-width to a value between 40rem and 50rem depending on the content's size.
+- In order to ensure an aesthetically pleasing layout, components with little content should not scale more than necessary. For this, center the content and set the max-width to a value between 40rem and 50rem depending on the content's size.
 
 ---
 **TODO:** 
