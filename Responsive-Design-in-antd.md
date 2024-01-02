@@ -8,7 +8,7 @@ Responsive design aims to maximize a website's user experience by scaling the la
 - Usage of [CSS flexbox](https://css-tricks.com/snippets/css/a-guide-to-flexbox/) to set spacing between and alignment for elements
 - Usage of scalable units according to use case
 
-#### Scalable Units:
+### Scalable Units:
 
 | Unit | Description | Use Cases in the MS | 
 | ----------- | ----------- | ----------- |
