@@ -89,7 +89,7 @@ Similarly to bootstrap classes, the size of each column can be set responsively 
 
 ```
 
-### Antd Components for element spacing
+### Components for element spacing
 
 todo: add more use cases
 | Component | Use Cases in the MS | 
