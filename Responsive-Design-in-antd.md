@@ -89,12 +89,15 @@ Similarly to bootstrap classes, the size of each column can be set responsively 
 
 ```
 
-### Components for element spacing
+### Antd Components for element spacing
 
+todo: add more use cases
 | Component | Use Cases in the MS | 
 | ----------- | ----------- |
-| Space | Use for equidistant inline-elements (e.g. for multiple child elements in rows and columns) |
+| Space | Use for equidistant inline-elements (e.g. for tables or lists), also useful for button groups |
 | Flex | Use for flexible control of block-elements to create responsive layouts, antd's customized implementation of flexbox | 
+
+As an alternative for more complex responsive layouts, use CSS's flexbox.
 
 ### Further components
 
@@ -107,10 +110,6 @@ The following components have a property that allows for direct sizing using the
 * Steps
 
 -----
-for components with less content:
-- center & max-width [40rem - 50rem] --> try max-width size for different components and generalize after testing out different sizes?
-- rem --> changing for the whole site seems to be problematic --> possibly read font size out of html during run time and change it to rem afterwards? --> ask Kai
-
-todo
-- rem in maxwidth for content that should not scale too much
-- examples: when to use grid / flex / ...
+### Other guidelines
+## Components with little content:
+In order to ensure an aesthetically pleasing layout, components with little content should not scale more than necessary. For this, center the content and set the max-width to a value between 40rem and 50rem depending on the content's size.
