@@ -16,8 +16,7 @@ Responsive design aims to maximize a website's user experience by scaling the la
 | rem | Size calculated based on the root (html) element's font size | Use outside of antd components, e.g. for margins and paddings |
 | % | Percentage value relative to the parent element | Use for dimensions of containers, not for font size |
 | dvh, dvw | Percentage value relative to the dynamic viewport height / width | Use for things such as containers that should take up a certain percentage of the whole screen | 
-| ch | Unit representing the width of the character "0" in the current font, of particular use in combination with monospace fonts. | if we want to set a width for a specific number of characters |
-| ----------- | ----------- | ----------- |
+| ch | Unit representing the width of the character "0" in the current font, of particular use in combination with monospace fonts | Use for things such as widths that should take up a certain amount of characters |
 
 [Source](https://codedamn.com/news/frontend/difference-between-em-rem-px-and-percentage-units-in-css)
 
@@ -26,8 +25,6 @@ Responsive design aims to maximize a website's user experience by scaling the la
 --> define attributes for Typography in CofigProvider
 - 2. verwendung von ant.design komponenten anstatt HTML-Elemente
 --> use Typography component in order to ensure consistency throughout different design sections
-- DVH, SVH, lvh units - when top use?
---> use DVH & DVW bc it's able to adjust to the current viewport size e.g. when scrolling on a phone and the top bar disappears, dvh/dvw is able to adjust to the current viewport size dynamically
 
 ## Implementation using Ant Design
 
@@ -94,12 +91,10 @@ Similarly to bootstrap classes, the size of each column can be set responsively 
 
 ### Components for element spacing
 
-Space:
-> Space is used to set the spacing between inline elements. It will add a wrapper element for each child element for inline alignment. Suitable for equidistant arrangement of multiple child elements in rows and columns. [Use when wanting to] avoid components clinging together and set a unified space.
-
-Flex:
-> Flex is used to set the layout of block-level elements. It does not add a wrapper element. Suitable for layout of child elements in vertical or horizontal direction, and provides more flexibility and control. Good for setting spacing between elements. Suitable for setting various horizontal and vertical alignments.
-
+| Component | Use Cases in the MS | 
+| ----------- | ----------- |
+| Space | Use for equidistant inline-elements (e.g. for multiple child elements in rows and columns) |
+| Flex | Use for flexible control of block-elements to create responsive layouts, antd's customized implementation of flexbox | 
 
 ### Further components
 
