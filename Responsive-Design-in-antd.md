@@ -12,7 +12,7 @@ Responsive design aims to maximize a website's user experience by scaling the la
 
 | Unit | Description | Use Cases in the MS | 
 | ----------- | ----------- | ----------- |
-| px | Static pixel size | Use inside antd components since we are using antd's px2remTransformer |
+| px | Static pixel size | Use inside antd components - they will get transformed to rem automatically since we are using antd's px2remTransformer |
 | rem | Size calculated based on the root (html) element's font size | Use outside of antd components, e.g. for margins and paddings |
 | % | Percentage value relative to the parent element | Use for dimensions of containers, not for font size |
 | dvh, dvw | Percentage value relative to the dynamic viewport height / width | Use for things such as containers that should take up a certain percentage of the whole screen | 
