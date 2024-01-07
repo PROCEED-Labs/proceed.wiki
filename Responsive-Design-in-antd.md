@@ -109,8 +109,7 @@ The ConfigProvider has two big use cases: Global configurations and localization
 The ConfigProvider allows for global, uniform configurations of every antd component. In order to achieve this, add the props that you want to set globally for a specific component.
 In the following example, the all button components within this ConfigProvider would have the classname "exampleClass" as well as a red background color:
 
-```
-js
+```js
 
 import { ConfigProvider } from 'antd';
 
