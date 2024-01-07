@@ -107,7 +107,7 @@ The ConfigProvider has two big use cases: Global configurations and localization
 
 #### Gloabl Configuration
 The ConfigProvider allows for global, uniform configurations of every antd component. In order to achieve this, add the props that you want to set globally for a specific component.
-In the following example, the all button components within this ConfigProvider would have the classname "exampleClass" as well as a red background color:
+In the following example, the all button components within this ConfigProvider would have the class name "exampleClass" as well as a red background color:
 
 ```js
 
@@ -125,18 +125,16 @@ const App = () => {
 
 export default App;
 ```
-While you can add custom classnames and styles for every component, specific components have more available props. For further information, please refer to the [ConfigProvider API](https://ant.design/components/config-provider/#api).
+While you can add custom class names and styles for every component, specific components have more available props (please refer to the [Component Config documentation](https://ant.design/components/config-provider/#component-config)). There are also a few more general props available such as componentSize and componentDisabled (please refer to the [ConfigProvider API](https://ant.design/components/config-provider/#api)).
 
 #### Localization: Date
-Furthermore, the ConfigProvider allows for localization such as languages, dates and theming.
-
-todo: add examples, add content of [this](https://ant.design/docs/react/customize-theme) page
-Antd's ConfigProvider allows for uniform configuration for antd components. 
-Use cases: global configuration, localization such as languages and theming
+tba
 
 #### Localization: Language
+tba
 
 #### Localization: Theme
+todo: add examples, add content of [this](https://ant.design/docs/react/customize-theme) page
 
 ## PROCEED specific guidelines
 ### Components with little content:
