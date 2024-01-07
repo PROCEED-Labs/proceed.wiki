@@ -84,6 +84,7 @@ Similarly to bootstrap classes, the size of each column can be set responsively 
 ### Components for element spacing
 
 todo: add more use cases / specific examples
+
 | Component | Use Cases in the MS | 
 | ----------- | ----------- |
 | Space | Use for equidistant inline-elements (e.g. for tables or lists), also useful for button groups |
@@ -102,9 +103,41 @@ The following components have a property that allows for direct sizing using the
 * Steps
 
 ### ConfigProvider
+The ConfigProvider has two big use cases: Global configurations and localizations for the date, the language and the theme.
+
+#### Gloabl Configuration
+The ConfigProvider allows for global, uniform configurations of every antd component. In order to achieve this, add the props that you want to set globally for a specific component.
+In the following example, the all button components within this ConfigProvider would have the classname "exampleClass" as well as a red background color:
+
+```
+js
+
+import { ConfigProvider } from 'antd';
+
+const App = () => {
+  return (
+    <ConfigProvider
+      componentSize="large"
+      button={{ className: 'exampleClass', style: { backgroundColor: 'red' } }}
+    >
+    </ConfigProvider>
+  );
+};
+
+export default App;
+```
+While you can add custom classnames and styles for every component, specific components have more available props. For further information, please refer to the [ConfigProvider API](https://ant.design/components/config-provider/#api).
+
+#### Localization: Date
+Furthermore, the ConfigProvider allows for localization such as languages, dates and theming.
+
 todo: add examples, add content of [this](https://ant.design/docs/react/customize-theme) page
 Antd's ConfigProvider allows for uniform configuration for antd components. 
 Use cases: global configuration, localization such as languages and theming
+
+#### Localization: Language
+
+#### Localization: Theme
 
 ## PROCEED specific guidelines
 ### Components with little content:
