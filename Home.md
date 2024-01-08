@@ -71,7 +71,7 @@ This wiki documents important information about the internal structures and impl
 - [MS-Server: Development, Ports and Build](MS-Server;-Development,-Ports-and-Build)
 - [Source Code Structure, Components and Software Libs](PROCEED-MS-Code-Structure) 
 - [Configuration Values](PROCEED-MS-Configuration)
-- [Responsive Design in PROCEED](Responsive-Design-in-antd)
+- [Responsive Design in PROCEED](Responsive-Design-in-PROCEED)
 
 #### MS Components
 
