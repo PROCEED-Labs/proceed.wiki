@@ -20,15 +20,31 @@ Responsive design aims to maximize a website's user experience by scaling the la
 
 ## Implementation using Ant Design
 
+We have defined 3 different responsive Views for which every PROCEED UI should have a fitting Layout:
+
+**Smartphone View: < 576px** 
+  - This for mobile phone. 
+  - It usually has a restricted set of possibilities, because not every functionality is usable.
+
+**Tablet View: ≥ 576px, < 1200px** 
+  - This for tablets.
+
+**Desktop View: ≥ 1200px** 
+  - This for big screens and desktop PCs. 
+
+We design some scaffolds before we implement the UI. You can find the design file here: YYY
+
 ### Breakpoints
+
+Ant Design has a list of predefined breakpoints. We use the highlighted once:
 
 | Breakpoint | Screen Size | Targeted Device |
 | ----------- | ----------- | ----------- |
-| xs  | < 576px | Mobile phones (Portrait) |
-| sm | ≥ 576px | Mobile phones (Landscape) |
-| md | ≥ 768px | Tablets (Portrait) |
-| lg | ≥ 992px | Tablets (Landscape) |
-| xl | ≥ 1200px | Laptops, Desktops |
+| **xs** | < 576px | Smartphone View |
+| **sm** | ≥ 576px | Tablet View |
+| md | ≥ 768px | |
+| lg | ≥ 992px | |
+| **xl** | ≥ 1200px | Desktop View |
 | xxl | ≥ 1600px | |
 
 In order to extract the breakpoint of the user's window, use the Grid.useBreakpoint() function provided by Ant Design's grid component:
