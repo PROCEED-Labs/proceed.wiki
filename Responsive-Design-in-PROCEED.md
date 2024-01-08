@@ -20,7 +20,7 @@ Responsive design aims to maximize a website's user experience by scaling the la
 
 ## Implementation using Ant Design
 
-We have defined 3 different responsive Views for which every PROCEED UI should have a fitting Layout:
+We have defined 3 different responsive Views for which every PROCEED UI should have a layout:
 
 **Smartphone View: < 576px** 
   - This for mobile phone. 
@@ -32,7 +32,7 @@ We have defined 3 different responsive Views for which every PROCEED UI should h
 **Desktop View: ≥ 1200px** 
   - This for big screens and desktop PCs. 
 
-We design some scaffolds before we implement the UI. You can find the design file here: YYY
+We design some scaffolds before we implement the UI. You can find the design file [here](https://drive.google.com/file/d/18EyZZXNRIfYrTUqoXMCQBjxZ51n7BGIP/view?usp=sharing).
 
 ### Breakpoints
 
