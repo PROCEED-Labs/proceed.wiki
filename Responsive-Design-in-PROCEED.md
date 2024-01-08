@@ -36,7 +36,7 @@ We design some scaffolds before we implement the UI. You can find the design fil
 
 ### Breakpoints
 
-Ant Design has a list of predefined breakpoints. We use the highlighted once:
+Ant Design has a list of predefined breakpoints. We usually use the highlighted ones:
 
 | Breakpoint | Screen Size | Targeted Device |
 | ----------- | ----------- | ----------- |
