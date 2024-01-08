@@ -1,3 +1,11 @@
+## 08.01.2024
+- Status of every Board Card discussed
+- Kai R. presented the new BPMN-Modeler and Viewer code/concept
+- Kai R. presented the new Backend Arch with Server Actions and no REST interface
+- Extra Meeting with Lucas for Design of Property Panel
+- Extra Meeting with Kai R. and Felipe for Process Storage of Guests
+- Extra Meeting with Maxi for integration of AI
+- Winnie should send a process list mockup
 
 ## 11.12.2023
 
