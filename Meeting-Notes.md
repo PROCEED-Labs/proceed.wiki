@@ -1,3 +1,33 @@
+## 15.01.2024
+- Winnie
+- Student wird doch nicht anfangen
+- Neue Studentin
+- neuer HiWi
+- neuer WiMi
+- GUI-Layout Vorstellung: drei Geräte
+
+- Winnie: Vorstellung neuer GUIs
+- Winnie: Einfachklick auf Prozess 
+
+- Janis: Libs angeschaut für Umwandlung
+- Janis: Dokumentationsseite erstellen pro Prozess
+- Lucas: Tabelle immer bis Rand, maximale Breite festlegen
+
+- Lucas: verschiedene Ansichten für Property Panel
+- Lucas: Absetzen der Frabe von Description Feld
+
+- Anish: ngrok und errors mit CORS -> main reinmergen
+
+- Maxi: MS zum Laufen zu bekommen, Config löschen
+- Maxi: API von OpenAI eingearbeitet
+
+- Felipe: Personal Environments erstellt
+- Felipe: Finale Struktur der Daten schon festlegen oder erst Anish?
+
+
+
+
+
 ## 08.01.2024
 - Status of every Board Card discussed
 - Kai R. presented the new BPMN-Modeler and Viewer code/concept
