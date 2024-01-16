@@ -122,7 +122,7 @@ The following components have a property that allows for direct sizing using the
 The ConfigProvider has two big use cases: Global configurations and localizations for the date, the language and the theme.
 
 #### Gloabl Configuration
-The ConfigProvider allows for global, uniform configurations of every antd component. In order to achieve this, add the props that you want to set globally for a specific component.
+The ConfigProvider allows for global, uniform configurations of every antd component. In order to achieve this, add the props that you want to set globally for a specific component. Global props are called Design Tokens, whereas componenent props are called Component Tokens.
 In the following example, the all button components within this ConfigProvider would have the class name "exampleClass" as well as a red background color:
 
 ```js
@@ -143,9 +143,26 @@ export default App;
 ```
 While you can add custom class names and styles for every component, specific components have more available props (please refer to the [Component Config documentation](https://ant.design/components/config-provider/#component-config)). There are also a few more general props available such as componentSize and componentDisabled (please refer to the [ConfigProvider API](https://ant.design/components/config-provider/#api)).
 
-
 #### Localization: Theme
-todo: add examples, add content of [this](https://ant.design/docs/react/customize-theme) page
+Customizations to the theme are mainly achieved through Design Tokens. In order to use a Design Token, simply add your desired configurations into the token prop of ConfigProvider's theme prop:
+
+```js
+
+import { ConfigProvider } from 'antd';
+import React from 'react';
+
+const App: React.FC = () => (
+  <ConfigProvider
+    theme={{
+      token: {
+        ...
+      },
+    }}
+  >
+
+```
+
+An in-depth explanation regarding themeing can be found [here](https://ant.design/docs/react/customize-theme), whereas a list of possible tokens can be found in [this API](https://ant.design/docs/react/customize-theme#api).
 
 
 #### Localization: Language
