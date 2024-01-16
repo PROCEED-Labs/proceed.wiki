@@ -17,6 +17,7 @@
 - Lucas: Absetzen der Frabe von Description Feld
 
 - Anish: ngrok und errors mit CORS -> main reinmergen
+- Ansih: Storage Besprechung
 
 - Maxi: MS zum Laufen zu bekommen, Config löschen
 - Maxi: API von OpenAI eingearbeitet
