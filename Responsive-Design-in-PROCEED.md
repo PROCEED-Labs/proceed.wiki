@@ -143,14 +143,30 @@ export default App;
 ```
 While you can add custom class names and styles for every component, specific components have more available props (please refer to the [Component Config documentation](https://ant.design/components/config-provider/#component-config)). There are also a few more general props available such as componentSize and componentDisabled (please refer to the [ConfigProvider API](https://ant.design/components/config-provider/#api)).
 
-#### Localization: Date
-tba
-
-#### Localization: Language
-tba
 
 #### Localization: Theme
 todo: add examples, add content of [this](https://ant.design/docs/react/customize-theme) page
+
+
+#### Localization: Language
+In order to configure locale text globally, simply add this code with the adjusted language:
+
+```js
+import { ConfigProvider } from 'antd';
+import frFR from 'antd/locale/fr_FR';
+
+return (
+  <ConfigProvider locale={frFR}>
+    <App />
+  </ConfigProvider>
+);
+```
+
+[Here](https://ant.design/docs/react/i18n#adding-newplanguage) is the full documentation including the list of available languages.
+
+#### Localization: Date
+Similarly to the language, you can set a locale date using the library dayjs. For further informtaion, please refer to the [this](https://ant.design/components/config-provider#examples) example code in antd's documentation.
+
 
 ## PROCEED specific guidelines
 ### Components with little content:
