@@ -144,7 +144,7 @@ export default App;
 While you can add custom class names and styles for every component, specific components have more available props (please refer to the [Component Config documentation](https://ant.design/components/config-provider/#component-config)). There are also a few more general props available such as componentSize and componentDisabled (please refer to the [ConfigProvider API](https://ant.design/components/config-provider/#api)).
 
 #### Localization: Theme
-Customizations to the theme are mainly achieved through Design Tokens. In order to use a Design Token, simply add your desired configurations into the token prop of ConfigProvider's theme prop:
+Customizations to themes are mainly achieved through Design Tokens. In order to use a Design Token, simply add your desired configurations into the token prop of ConfigProvider's theme prop:
 
 ```js
 
