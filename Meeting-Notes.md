@@ -21,6 +21,7 @@
 
 - Maxi: MS zum Laufen zu bekommen, Config löschen
 - Maxi: API von OpenAI eingearbeitet
+- Maxi: Tour implementation
 
 - Felipe: Personal Environments erstellt
 - Felipe: Finale Struktur der Daten schon festlegen oder erst Anish?
