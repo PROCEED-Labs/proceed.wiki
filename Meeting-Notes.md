@@ -12,6 +12,29 @@
 
 **Work:**
 
+- Anish: deactivate sharing possible 
+- Anish: Android Share not for BPMN and XML
+- Anish: PDF share test on Android
+
+- Felipe: Personal Environments implemented
+- Felipe: Config Files for Views and Deployment
+
+- Lucas: property panel table until border
+- Lucas: date duration
+
+- Janis: Documentation page with page breaks
+
+- Kai: Bug Fixes, Merge Requests
+- Kai: Ant Design version set higher, BPMN JS was not possible to set higher -> Janis
+- Kai: backend finished
+- Kai: worked on deployment with fewer containers
+- Kai: include components from other libs
+- Kai: useMemo() only for compute intensive tasks
+
+- Winnie: Process List Responsive update
+
+- Maxi: worked with Winnie on the Meta Panel
+
 
 ## 15.01.2024
 **Orga:**
