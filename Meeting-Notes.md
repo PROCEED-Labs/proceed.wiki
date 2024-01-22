@@ -1,4 +1,5 @@
 ## 22.01.
+**Orga:**
 - Moritz Plugin Presentation
 - HTA 2 Status Presentation on Thursday
 - Werk 4.0: Tech-Data-Server
@@ -7,6 +8,10 @@
 - New BA Student Sanskrithi: Table and Gantt View of BPMN-Process?
 - BA Student Marten: Maxi joins?
 - Trello Board: Maxi Tasks open?
+- Tuesday Meeting with Anish: Storage System
+
+**Work:**
+
 
 ## 15.01.2024
 **Orga:**
@@ -24,19 +29,20 @@
 - Janis: PDF libs analyzed
 - Janis New: Documentation Page about whole Process for Sharing and Printing
 
-- Lucas: verschiedene Ansichten für Property Panel
-- Lucas New: Tabelle immer bis Rand, maximale Breite festlegen
-- Lucas New: Absetzen der Farbe von Description Feld
+- Lucas: showed different View for Property Panel for different responsive Layouts
+- Lucas New: Markdown editor with table until the Border, with max width 
+- Lucas New: set color of Description field differently
 
-- Anish: ngrok und errors mit CORS -> main reinmergen
-- Ansih: Storage Besprechung
+- Anish: showed ngrok and errors with CORS 
+- Anish New: merge Main into branch
+- Ansih: Tuesday Storage meeting
 
-- Maxi: MS zum Laufen zu bekommen, Config löschen
-- Maxi: API von OpenAI eingearbeitet
-- Maxi: Tour implementation
+- Maxi: not possible to run the MS
+- Maxi: looked into the APIs from OpenAI 
+- Maxi New: Tour implementation
 
-- Felipe: Personal Environments erstellt
-- Felipe: Finale Struktur der Daten schon festlegen oder erst Anish?
+- Felipe: Personal Environments created
+- Felipe: set Final structure of data, Ansih does implementation
 
 
 
