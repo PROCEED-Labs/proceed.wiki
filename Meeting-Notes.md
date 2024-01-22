@@ -1,20 +1,32 @@
+## 22.01.
+- Moritz Plugin Presentation
+- HTA 2 Status Presentation on Thursday
+- Werk 4.0: Tech-Data-Server
+- New WiMi Interview last Friday
+- Wolf MA Student about AI: more about Evaluation
+- New BA Student Sanskrithi: Table and Gantt View of BPMN-Process?
+- BA Student Marten: Maxi joins?
+- Trello Board: Maxi Tasks open?
+
 ## 15.01.2024
-- Winnie
-- Student wird doch nicht anfangen
-- Neue Studentin
-- neuer HiWi
-- neuer WiMi
-- GUI-Layout Vorstellung: drei Geräte
+**Orga:**
+- Winnie leaves
+- BA Student Marten will not join
+- New Ba Student Sanskrithi
+- New HiWi Interview next Friday (26.01.)
+- New WiMi Interview his Friday (19.01.)   
 
-- Winnie: Vorstellung neuer GUIs
-- Winnie: Einfachklick auf Prozess 
+**Work:**
+- 3 GUI-Layouts for all MS View: Smartphone, Tablet, and Desktop
+- Winnie: New GUI Layouts for Process List
+- Winnie New: Single Click on Process Row
 
-- Janis: Libs angeschaut für Umwandlung
-- Janis: Dokumentationsseite erstellen pro Prozess
-- Lucas: Tabelle immer bis Rand, maximale Breite festlegen
+- Janis: PDF libs analyzed
+- Janis New: Documentation Page about whole Process for Sharing and Printing
 
 - Lucas: verschiedene Ansichten für Property Panel
-- Lucas: Absetzen der Frabe von Description Feld
+- Lucas New: Tabelle immer bis Rand, maximale Breite festlegen
+- Lucas New: Absetzen der Farbe von Description Feld
 
 - Anish: ngrok und errors mit CORS -> main reinmergen
 - Ansih: Storage Besprechung
