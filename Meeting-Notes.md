@@ -1,3 +1,9 @@
+## 29.01.
+**Orga:**
+
+**Work:**
+- don't always extend Pull Requests endlessly -> new branch for new developments
+
 ## 22.01.
 **Orga:**
 - Moritz Plugin Presentation
