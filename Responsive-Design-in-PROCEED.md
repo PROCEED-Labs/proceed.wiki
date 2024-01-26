@@ -144,52 +144,35 @@ export default App;
 While you can add custom class names and styles for every component, specific components have more available props (please refer to the [Component Config documentation](https://ant.design/components/config-provider/#component-config)). There are also a few more general props available such as componentSize and componentDisabled (please refer to the [ConfigProvider API](https://ant.design/components/config-provider/#api)).
 
 #### Localization: Theme
-Customizations to themes are mainly achieved through Design Tokens. In order to use a Design Token, simply add your desired configurations into the token prop of ConfigProvider's theme prop:
+Customizations to themes are mainly achieved through Design Tokens. In order to use a Design Token, simply add your desired configurations into the token prop of ConfigProvider's theme prop. In PROCEED, we have implemented the ConfigProvider in components/theme.tsx: 
 
 ```js
-
-import { ConfigProvider } from 'antd';
-import React from 'react';
-
-const App: React.FC = () => (
-  <ConfigProvider
-    theme={{
-      token: {
-        ...
-      },
-    }}
-  >
+const Theme: FC<PropsWithChildren> = ({ children }) => {
+  return (
+    <ConfigProvider
+      componentSize="middle"
+      theme={{
+        token: {
+          //Add your global design tokens here
+        },
+        components: {
+          //Add your tokens for specific components here
+          },
+        },
+      }}
+    >
+      {children}
+    </ConfigProvider>
+  );
+};
 
 ```
 
 An in-depth explanation regarding themeing can be found [here](https://ant.design/docs/react/customize-theme), whereas a list of possible tokens can be found in [this API](https://ant.design/docs/react/customize-theme#api).
 
-
-#### Localization: Language
-In order to configure locale text globally, simply add this code with the adjusted language:
-
-```js
-import { ConfigProvider } from 'antd';
-import frFR from 'antd/locale/fr_FR';
-
-return (
-  <ConfigProvider locale={frFR}>
-    <App />
-  </ConfigProvider>
-);
-```
-
-[Here](https://ant.design/docs/react/i18n#adding-newplanguage) is the full documentation including the list of available languages.
-
-#### Localization: Date
-Similarly to the language, you can set a locale date using the library dayjs. For further informtaion, please refer to the [this](https://ant.design/components/config-provider#examples) example code in antd's documentation.
+Furthermore, settings for [languages](https://ant.design/docs/react/i18n#adding-newplanguage) and [dates](https://ant.design/components/config-provider#examples) are available. Please check the respective documentation for more details.
 
 
 ## PROCEED specific guidelines
 ### Components with little content:
 - In order to ensure an aesthetically pleasing layout, components with little content should not scale more than necessary. For this, center the content and set its max-width to a value between 40rem and 50rem depending on the content's size.
-
----
-**TODO:** 
-- Verwendung von ant.design komponenten anstatt HTML-Elemente
---> use Typography component in order to ensure consistency throughout different design sections
