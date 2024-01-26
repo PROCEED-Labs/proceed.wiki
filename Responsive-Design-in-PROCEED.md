@@ -27,10 +27,10 @@ Ant Design has a list of predefined breakpoints. We only use the highlighted one
 | Breakpoint | Screen Size | Targeted Device | Special Features |
 | ----------- | ----------- | ----------- | ----------- |
 | **xs** | < 576px | Smartphone View | Restricted functionality |
-| **sm** | ≥ 576px | Tablet View | |
+| **sm** | ≥ 576px | Tablet View | - |
 | md | ≥ 768px | | |
 | lg | ≥ 992px | | |
-| **xl** | ≥ 1200px | Desktop View | |
+| **xl** | ≥ 1200px | Desktop View | - |
 | xxl | ≥ 1600px | | |
 
 Every PROCEED UI layout should be adjust to them accordingly.
