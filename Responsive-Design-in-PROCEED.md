@@ -26,8 +26,8 @@ Ant Design has a list of predefined breakpoints. We only use the highlighted one
 
 | Breakpoint | Screen Size | Targeted Device | Special Features |
 | ----------- | ----------- | ----------- | ----------- |
-| **xs** | < 576px | Smartphone View | Restricted functionality |
-| **sm** | ≥ 576px | Tablet View | - |
+| **xs** | ≤ 600px | Smartphone View | Restricted functionality |
+| **sm** | ≥ 601px | Tablet View | - |
 | md | ≥ 768px | | |
 | lg | ≥ 992px | | |
 | **xl** | ≥ 1200px | Desktop View | - |
