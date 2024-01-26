@@ -24,26 +24,16 @@ Responsive design aims to maximize a website's user experience by scaling the la
 
 Ant Design has a list of predefined breakpoints. We only use the highlighted ones:
 
-| Breakpoint | Screen Size | Targeted Device |
-| ----------- | ----------- | ----------- |
-| **xs** | < 576px | Smartphone View |
-| **sm** | ≥ 576px | Tablet View |
-| md | ≥ 768px | |
-| lg | ≥ 992px | |
-| **xl** | ≥ 1200px | Desktop View |
-| xxl | ≥ 1600px | |
+| Breakpoint | Screen Size | Targeted Device | Special Features |
+| ----------- | ----------- | ----------- | ----------- |
+| **xs** | < 576px | Smartphone View | Restricted functionality |
+| **sm** | ≥ 576px | Tablet View | |
+| md | ≥ 768px | | |
+| lg | ≥ 992px | | |
+| **xl** | ≥ 1200px | Desktop View | |
+| xxl | ≥ 1600px | | |
 
-Every PROCEED UI layout should be adjust to them accordingly:
-
-**Smartphone View: < 576px** 
-  - This view is for mobile phones
-  - Usually, it has a restricted set of functionalities
-
-**Tablet View: ≥ 576px, < 1200px** 
-  - This view is for tablets
-
-**Desktop View: ≥ 1200px** 
-  - This for view is for laptops and desktops
+Every PROCEED UI layout should be adjust to them accordingly.
 
 We have designed some scaffolds before implementing the UI. You can find the design file [here](https://drive.google.com/file/d/18EyZZXNRIfYrTUqoXMCQBjxZ51n7BGIP/view?usp=sharing).
 
