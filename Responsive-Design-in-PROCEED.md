@@ -22,7 +22,7 @@ Responsive design aims to maximize a website's user experience by scaling the la
 
 ### Breakpoints
 
-Ant Design has a list of predefined breakpoints. We only use the highlighted ones:
+Ant Design has a list of predefined breakpoints, while we have already adjusted them to our needs. We only use the highlighted ones. Every PROCEED UI layout should be adjust to them accordingly:
 
 | Breakpoint | Screen Size | Targeted Device | Special Features |
 | ----------- | ----------- | ----------- | ----------- |
@@ -32,8 +32,6 @@ Ant Design has a list of predefined breakpoints. We only use the highlighted one
 | lg | ≥ 992px | | |
 | **xl** | ≥ 1200px | Desktop View | - |
 | xxl | ≥ 1600px | | |
-
-Every PROCEED UI layout should be adjust to them accordingly.
 
 We have designed some scaffolds before implementing the UI. You can find the design file [here](https://drive.google.com/file/d/18EyZZXNRIfYrTUqoXMCQBjxZ51n7BGIP/view?usp=sharing).
 
