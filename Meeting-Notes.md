@@ -1,8 +1,33 @@
 ## 29.01.
 **Orga:**
+- Thursday Presentation
 
 **Work:**
 - don't always extend Pull Requests endlessly -> new branch for new developments
+
+Felipe:
+- Environments work in a pre-stage
+- Kai can held with mail registrations
+
+Kai:
+- Deployment: new docker 
+- Deployment: which cloud service to use? problems with storage system, because there are problems with concurrency with bucket
+
+Anish:
+- merged main
+- 4 possibilities for tenant -> write it down
+- test the database types with our use cases
+
+Maxi:
+- tour started to implement
+
+Lucas:
+- end-2-end
+
+Janis:
+- Process Export
+
+
 
 ## 22.01.
 **Orga:**
