@@ -18,26 +18,28 @@ import { test, expect } from '@playwright/test';
 test('allows to add a new process', async ({ page }) => {
   // Add a new process.
   await page.goto('https://localhost:33083/#/process');
+  await page.getByTestId('directions').click(); // HTML element needs a data-testid="directions" attribute
   await page.getByRole('button', { name: 'Add' }).click();
   await page.getByLabel('Name*').fill('My Process');
   await page.getByLabel('Description').fill('Very important process!');
   await page.getByLabel('Department', { exact: true }).click();
   await page.getByRole('option', { name: 'Marketing' }).locator('i').click();
   await page.getByRole('option', { name: 'Purchasing' }).locator('i').click();
-  await page.locator('div').filter({ hasText: 'Add Process' }).first().click();
+  
+  await page.locator('div').filter({ hasText: 'Add Process' }).first().click(); // just an example, locator() is not recommended to use since it relies on the DOM structure
   await page.getByRole('button', { name: 'Add Process' }).click();
 
   // Check the process editor was opened.
   await expect(page).toHaveURL(/#\/process\/bpmn\/.*/);
   await expect(page.getByText('My Process Latest Version')).toBeVisible();
-  await expect(page.locator('rect').first()).toBeVisible();
+  await expect(page.locator('rect').first()).toBeVisible(); // locator() is not recommended to use since it relies on the DOM structure
 
   // Check the new process is listed.
   await page
     .getByRole('tablist')
     .filter({ hasText: 'My Process Clear tab bar' })
     .getByRole('button')
-    .nth(1)
+    .nth(1) // nth() is not recommended to use since it relies on the DOM structure
     .click();
   await expect(page.getByText('My Process')).toBeVisible();
   await expect(page.getByRole('cell', { name: 'Marketing Purchasing' })).toBeVisible();
