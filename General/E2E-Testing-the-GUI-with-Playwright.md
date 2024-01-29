@@ -45,7 +45,9 @@ test('allows to add a new process', async ({ page }) => {
 ```
 # Some Best Practices for Selecting Elements
 
-From: https://playwright.dev/docs/locators
+From: 
+- https://playwright.dev/docs/locators
+- https://playwright.dev/docs/best-practices#best-practices
 
 > ...which element to use when multiple elements match, through locator.first(), locator.last(), and locator.nth(). These methods are not recommended because when your page changes, Playwright may click on an element you did not intend. Instead, follow best practices above to create a locator that uniquely identifies the target element.
 
