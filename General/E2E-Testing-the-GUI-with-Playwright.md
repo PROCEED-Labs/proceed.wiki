@@ -50,7 +50,8 @@ From: https://playwright.dev/docs/locators
 > ...which element to use when multiple elements match, through locator.first(), locator.last(), and locator.nth(). These methods are not recommended because when your page changes, Playwright may click on an element you did not intend. Instead, follow best practices above to create a locator that uniquely identifies the target element.
 
 > Testing by test ids is the most resilient way of testing as even if your text or role of the attribute changes the test will still pass. QA's and developers should define explicit test ids and query them with page.getByTestId(). However testing by test ids is not user facing. If the role or text value is important to you then consider using user facing locators such as getByRole() and getByText() locators.
-- Therefore: tests with explicit IDs (`data-testid=""`) should be prefered
+- it is good to use explicit IDs (`data-testid=""`) on the highest level
+  - it is difficult to use IDs on reusable components
 - `getByRole()` und `getByText()` should be used if we want to explicitly test the UI - it should have a reason (don't test every text on your page - test the functionality 
 
 > When to use testid locators:
