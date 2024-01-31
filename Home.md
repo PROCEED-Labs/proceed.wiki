@@ -24,6 +24,7 @@ This wiki documents important information about the internal structures and impl
 ---
 - [Origin and History of the PROCEED System](History-of-PROCEED)
 - [Meeting Notes from our Weekly Meetings](Meeting-Notes)
+- [Research Projects, Experiments, First Tests for new Features](Feature-Experiments-in-PROCEED)
 
 
 ## Documentation concerning _MS_ and _Engine_
