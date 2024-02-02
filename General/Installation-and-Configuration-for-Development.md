@@ -12,7 +12,7 @@ For source code versioning.
 
 
 ### Node and npm
-_Install_ the current [Node.js version](https://nodejs.org/). At least: **> 12.18.3**, Max: 16.20 (LTS)
+_Install_ the current [Node.js version](https://nodejs.org/). At least: **> 20.11.0**
 
 For **Linux and MacOS** there is the [node version manager](https://github.com/nvm-sh/nvm#installing-and-updating), which gives you a really easy way of installing Node and updating it. There is also a similar [project for **Windows**](https://github.com/coreybutler/nvm-windows)
 
@@ -118,7 +118,7 @@ Host github.com
 ## Installation und Start of the PROCEED Systems
 
 Install and run all software how it is described in the [README](https://github.com/PROCEED-Labs/proceed) file of the project. Usually this involves:
-- `yarn` (abbr. for `yarn install`): installs the dependencies, you need an internet connection for this
+- `yarn global add node-gyp && yarn install --ignore-engines`: installs the dependencies, you need an internet connection for this
 - `yarn dev`: start of the PROCEED Engine in dev mode
 - `yarn dev-ms-server`: start of the PROCEED Management System in dev mode
 
