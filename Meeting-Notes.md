@@ -1,3 +1,35 @@
+## 05.02.
+- Moritz MA Presi
+- Error, Warning, info messages
+
+Felipe:
+- Bug fixes
+- Environments are possible to delete
+- Start of Interface for Environment
+
+Anish:
+- Feedback by Felipe -> Code improved
+- mongo + postgres-connection tested with python
+
+Kai: 
+- deployment within Google Cloud Run with max. instances 1 for staging
+
+Janis:
+- export of process with css tricks
+
+Maxi:
+- tour implementation not yet solved
+- chatbot interface started, scrollbar
+
+Winnie:
+- responsive Design improved
+
+Lucas:
+- Property Panel
+- a little discussion about e2e tests
+
+
+
 ## 29.01.
 **Orga:**
 - Thursday Presentation
