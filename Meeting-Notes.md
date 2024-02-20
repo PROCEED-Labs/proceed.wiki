@@ -1,3 +1,45 @@
+## 19.02.
+
+- general diagramming tool
+
+Janis:
+- showed Sharing and PDF export
+- TODO: Export Dialog: PDF export only for one process in process list
+- TODO: PDF Export with opens from sharing page and open in new tab
+- TODO: Sharing to Export Dialog Bug
+- TODO: Sharing Page with Call Activities
+- TODO: Margin Left
+- TODO: PROCEED Logo smaller
+
+Anish:
+- bug: sharing is not stored
+- db evaluation
+
+Maxi:
+- chatbot and AI
+- TODO: treffen und connection mit Kant
+
+Lucas:
+- pictures are possible
+- E2E-Tests
+
+Felipe:
+- google auth noch nicht - mit Kai lösen
+- gast nutzer
+
+Kai:
+- new Views as Feature Flags
+- into Staging and Production -> over process.env-files
+- later: into Corporate-Environment 
+- types are part of the pull request pipeline
+
+Winnie:
+- Bug Fix: Columns
+- User View: Icon list
+- Resonsive in Roles
+- Maxi: 
+
+
 ## 05.02.
 - Moritz MA Presi
 - Error, Warning, info messages
