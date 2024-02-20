@@ -1,6 +1,6 @@
 ## 19.02.
 
-- general diagramming tool
+- Idea introduce: general diagramming tool
 
 Janis:
 - showed Sharing and PDF export
@@ -17,15 +17,15 @@ Anish:
 
 Maxi:
 - chatbot and AI
-- TODO: treffen und connection mit Kant
+- TODO: meeting to speak about future way -> paper, AI architecture and programming
 
 Lucas:
 - pictures are possible
 - E2E-Tests
 
 Felipe:
-- google auth noch nicht - mit Kai lösen
-- gast nutzer
+- google auth was not yet possible
+- worked on Guest users
 
 Kai:
 - new Views as Feature Flags
@@ -36,8 +36,8 @@ Kai:
 Winnie:
 - Bug Fix: Columns
 - User View: Icon list
-- Resonsive in Roles
-- Maxi: 
+- Responsive in Roles
+- Maxi takes over
 
 
 ## 05.02.
