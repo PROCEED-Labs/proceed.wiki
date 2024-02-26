@@ -1,3 +1,38 @@
+## 26.02.
+
+- space instead of environments
+- new Google-Cloud, payment in progress
+- I4.0 Lab
+
+Felipe:
+- Login-Page created
+- React-Mail
+- TODO: Login with GMail
+- Folder Structure in User Interface
+- TODO: Pop-up Screen for Login as Guest
+
+Anish:
+- storing of shared files
+- evaluation of data access on mongo and postgres
+
+Janis:
+- Printing Page: Headings on one site, smaller Logo, call activities, PDF export option conforms to settings
+- TODO: Header within PDF, Problem: either Links are not correct, or Header overlaps with text
+
+Lucas:
+- Pictures are smaller (<1500px)
+- TODO/Problem: file size check not working
+- showed Miro integration
+
+Maxi:
+- new three tasks
+- trello tasks organized
+- header divider, footer year update and smaller, no description required
+- user preferences: changes are easily possible
+
+
+
+
 ## 19.02.
 
 - Idea introduce: general diagramming tool
