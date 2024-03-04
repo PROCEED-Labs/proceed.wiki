@@ -1,6 +1,32 @@
+## 04.03.
+Maxi:
+- staring of processes: problem with fetching the data
+  - _Question_: when to get all the data for Client Components? possible with cache via react-query so that every client component?
+- merge request not yet finished
+- Event handling for Key Strokes not yet finished
+- versioning introduced for user preferences
+
+Janis:
+- documentation page: from top to bottom
+- pdf: links deactivated because of problem
+- e2e-test for exports
+
+Lucas:
+- uploading of pictures stopped at 2MB, used one Endpoint for it
+- Property Panel: deletion of pictures
+- TODO: openAPI-Spec for this one endpoint
+- webP possible but only in Backend
+- MA: collaborative work is possible in confluence
+
+Felipe:
+- worked on folders
+- Login screen
+
+
+
 ## 26.02.
 
-- space instead of environments
+- "space" instead of environments
 - new Google-Cloud, payment in progress
 - I4.0 Lab
 
