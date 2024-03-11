@@ -1,3 +1,27 @@
+## 11.03.
+
+Felipe:
+- Login Screen with Login per Guest, mail, dev user
+- Folder structure, TODOs:
+  - new folder button
+  - folders on top
+
+Janis:
+- Documentation Page bug fix with headings
+- pull requests:
+  - anish sharing with timestamps
+
+Maxi:
+- favorites implemented with react query
+- TODO: winnie pull request still open 
+- TODO: key event listener 
+
+Lucas:
+- E2E-Tests
+- TODO: open subprocess button
+
+  
+
 ## 04.03.
 Maxi:
 - staring of processes: problem with fetching the data
