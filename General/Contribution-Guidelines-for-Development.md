@@ -36,7 +36,15 @@ You should create Branches/Pull Requests very often for every little achievement
 
 ## Feature Flags
 
-In order to enable Trunk Based Development, we make use of Feature Flags. They are simple booleans collected in a file, that enable/disable certain features for a variety of reasons. Compared to long-lasting feature branches (where a feature is enabled by merging and disabled by a roll-back), they allow to quickly change which combination of features is enabled without complex changes to the source files themselves.
+In order to enable Trunk Based Development, we make use of Feature Flags. They are simple booleans collected in a file, that enable/disable certain features for a variety of reasons. Compared to long-lasting feature branches (where a feature is enabled by merging and disabled by a roll-back), they allow to quickly change which combination of features is enabled without complex changes to the source files themselves, a key aspect to enable merging of WIP branches in Trunk Based Development.
+
+The pipeline of a new feature should generally look like this:
+1. A new feature flag is added to the `/FeatureFlags.js` file in the root directory. This feature flag is always `false` in git and only gets switched on in the local dev environment of any dev wanting to work on this new feature but never pushed. Any new, unstable or unfinished code should be excluded with this flag from executing when the flag is `false`. Any existing features should be untouched and continue working as if the changes weren't present ([see this for strategies](https://trunkbaseddevelopment.com/branch-by-abstraction/)). The work can and should be merged at any time without affecting production.
+2. If the feature reaches enough maturity to be tested in controlled environments (like staging), the feature flag is converted to a run-time process environment variable. For this, move the feature flag from the previous file into the desired `.env` file (e.g. `.env.research` or the cloud config (GCP environment variables)). Now, the flag is checked with `process.env.FEATURE_FLAG`.
+3. Now, after sufficient testing of the new feature, the flag can be removed.
+> If the feature is of general purpose, like a refactor or switching to a different logging system, the feature flag can be completely removed from all `.env` files and configs. Every conditional can be removed and the new code becomes a regular, permanent part of the codebase.
+
+> If the feature should be selectively enabled, like a paid feature or something that is only available in certain environments, the feature flag is converted to a resource in our IAM CASL abilities management. Now the check is a normal permission check like all other features with our `<AuthCan>` component etc., than can incorporate different layers like user/space/environment permissions. This gives us more fine-grained control (only enable for certain users/orgs) and is shorter through composition, compared to checking `process.env` _AND_ the user/space abilities. But it moves the feature to the DB (for abilities) and involves more initial setup for CASL types, so it shouldn't be done too early, only when the feature was tested enough in step 2.
 
 ## Testing
 
