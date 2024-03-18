@@ -1,3 +1,37 @@
+## 18.03.
+
+- paper feedback
+- sumedh problems with application
+
+Anish:
+- still working on sharing
+  - TODO: review from janis 
+- worked on the database assessment
+
+Maxi:
+- favorites with frontend store added
+- Winnie changes included
+- key combination concept an implementation activated
+  - TODO: wiki entry
+- pull request for chatbot behind feature flag
+
+Janis:
+- pdf export with version possible
+- TODO: pull request after anish
+- e2e tests
+
+Lucas:
+- e2e-tests
+- open of subprocesses with a new button 
+- TODO: multiple buttons
+
+Kai:
+- space URL for sharing URLs clarified
+- preview URL for pull request (preview deployment)
+- Feature Flag wiki update
+ 
+
+
 ## 11.03.
 
 Felipe:
