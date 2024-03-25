@@ -1,3 +1,41 @@
+## 25.03.
+
+Felipe:
+- Guest Sign-in: processes will be transferred into the new account
+- Folder and right-click options in the process list
+  - <Parent Folder>
+  - Folder: editing icons in list
+- Breadcrumps in header row with folder List (Janis breadcrump component used) 
+- mail template for Login with new login
+- Mail-Login: not yet finished because of gmail
+- TODO: copy processes in folder list
+- TODO: Roles and Folders concept
+
+Lucas:
+- bpmn-js update
+- e2e rewritten
+- subprocess open button
+- bug fix: collapsable meta panel
+- TODO: new Design like in Miro, ExcelDraw, Vercel
+
+Janis:
+- pull requests
+- e2e tests
+- research: form editors
+
+Kai:
+- pull requests
+- preview deployment finished
+- gmail api
+
+Anish:
+- Sharing Branch not yet finish because of merge from space ids
+- sharing versus embedding
+- assessment of db latencies
+
+
+
+
 ## 18.03.
 
 - paper feedback
