@@ -53,9 +53,9 @@ We have a `.vscode/settings.json` file in the root of our monorepo that configur
 
 
 
-#### VSCode Extension: _Disable_ EditorConfig
+#### VSCode Extension: _Disable/Do not Install_ EditorConfig
 
-Prettier recognizes the settings in the `.editorconfig`file (which intends to configure styling information for all IDEs). Please **don't install** the separate VSCode extension since it would set the End-of-Line code always to `LF` (-> this is wrong for Windows systems and `git` already takes care of the conversion between `CRLF`and `LF`on Windows)
+Prettier recognizes the settings in the `.editorconfig`file (which intends to configure styling information for all IDEs). Please **don't install or disable** the separate VSCode extension since it would set the End-of-Line code always to `LF` (-> this is wrong for Windows systems and `git` already takes care of the conversion between `CRLF`and `LF`on Windows)
 
 
 #### VSCode Extension: Playwright Test
