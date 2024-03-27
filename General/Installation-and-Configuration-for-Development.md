@@ -1,5 +1,5 @@
 > _Hint Windows:_ in Windows you can use the normal command line, but then the installation of the dependencies need a little bit more time because some dependencies have to be build for Windows with node-gyp. You can also use the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/en-us/windows/wsl/install-win10) with Ubuntu (and the build-essentials toolchain)<br/>
-> _Hint Mac OS with ARM CPUs:_ Chrome (Puppeteer) must be adapted for the new ARM CPUs. Install [new Chrome like here](https://linguinecode.com/post/how-to-fix-m1-mac-puppeteer-chromium-arm64-bug) and manually set the Electron version to 11.0.0 or higher
+
 
 
 
@@ -20,11 +20,10 @@ For **Linux and MacOS** there is the [node version manager](https://github.com/n
 ### Yarn
 _Install_ Yarn **v1** for your OS: https://yarnpkg.com/en/docs/install
 ```
-corepack enable (if Node.js < v16.10, then npm i -g corepack)
-corepack prepare yarn@1.22.19 --activate
+corepack enable
 ```
 
-PROCEED uses `yarn` instead of `npm` for managing the depencies within the Mono-Repo.
+PROCEED uses `yarn` instead of `npm` for managing the dependencies within the Mono-Repo.
 
 
 ### Prettier
@@ -40,37 +39,6 @@ _Install:_ automatically installed with the project dependencies
 Husky provides the ability to utilize `git` hooks and run commands on them. We use husky to automatically apply _prettier_ on the staged changes before every commit, in case the IDE did not do this on save (see below for VS Code) and run the tests before every push.
 
 
-### Deprecated: Electron Build
-
-> 2023: Currently, Electron is not important anymore
-
-For building the Electron apps for multiple plattforms, you need to install further dependencies like Wine. See: https://www.electron.build/multi-platform-build#linux
-
-_Hint for Windows:_ using the WSL can bring challenges (e.g. the graphical electron interface) and is not completely tested
-
-
----
-### Vue
-
-The Management System (MS) uses [Vue.js](https://vuejs.org/v2/guide/) as Frontend Framework. Here are some recommended installations:
-
-#### Vue Libs and Vuetify
-_Install:_ automatically installed with the project dependencies
-
-For the project we use many Vue-specific libraries, e.g. vuex, vue router, vuetify. 
-
-
-#### Vue Cli
-_Install_ the `vue` cli command globally: `yarn global add @vue/cli`.  
-Check afterwards if you have the right version: `vue --version`
-
-The MS is created out of pluggable modules with the [Vue Cli](https://cli.vuejs.org/guide/) 
-
-
-#### Vue Devtools
-_Install_ the development addons for Vue.js for your Browser: https://github.com/vuejs/vue-devtools
-
-
 ---
 ### IDE
 
@@ -83,9 +51,7 @@ _Install:_ [VSCode Link](https://marketplace.visualstudio.com/items?itemName=esb
 We have a `.vscode/settings.json` file in the root of our monorepo that configures VS Code to automatically format on save. VSCode does not use prettier by default for formatting but has to be instructed to do so. In order to get it to use prettier, you have to install the VS Code extension from the link above. Now all JavaScript, Vue, HTML, CSS and Markdown files will automatically be formatted by `prettier` on every save in VS Code.
 
 
-#### VSCode Extension: Vetur
-_Install:_ [VSCode Link](https://marketplace.visualstudio.com/items?itemName=octref.vetur)  
-[Doku](https://vuejs.github.io/vetur/)
+
 
 #### VSCode Extension: _Disable_ EditorConfig
 
@@ -120,6 +86,52 @@ Host github.com
 Install and run all software how it is described in the [README](https://github.com/PROCEED-Labs/proceed) file of the project. Usually this involves:
 - `yarn global add node-gyp && yarn install --ignore-engines`: installs the dependencies, you need an internet connection for this
 - `yarn dev`: start of the PROCEED Engine in dev mode
+- `yarn dev-ms`: start of the PROCEED Management System in dev mode
+
+
+
+
+
+
+
+---
+## Deprecated: Backup for developing with the old MS
+
+> _Hint Mac OS with ARM CPUs:_ Chrome (Puppeteer) must be adapted for the new ARM CPUs. Install [new Chrome like here](https://linguinecode.com/post/how-to-fix-m1-mac-puppeteer-chromium-arm64-bug) and manually set the Electron version to 11.0.0 or higher
+
+
+### Vue
+
+The Management System (MS) uses [Vue.js](https://vuejs.org/v2/guide/) as Frontend Framework. Here are some recommended installations:
+
+#### Vue Libs and Vuetify
+_Install:_ automatically installed with the project dependencies
+
+For the project we use many Vue-specific libraries, e.g. vuex, vue router, vuetify. 
+
+
+#### Vue Cli
+_Install_ the `vue` cli command globally: `yarn global add @vue/cli`.  
+Check afterwards if you have the right version: `vue --version`
+
+The MS is created out of pluggable modules with the [Vue Cli](https://cli.vuejs.org/guide/) 
+
+
+#### Vue Devtools
+_Install_ the development addons for Vue.js for your Browser: https://github.com/vuejs/vue-devtools
+
+
+#### VSCode Extension: Vetur
+_Install:_ [VSCode Link](https://marketplace.visualstudio.com/items?itemName=octref.vetur)  
+[Doku](https://vuejs.github.io/vetur/)
+
+
+
+## Installation und Start of the PROCEED Systems
+
+Install and run all software how it is described in the [README](https://github.com/PROCEED-Labs/proceed) file of the project. Usually this involves:
+- `yarn global add node-gyp && yarn install --ignore-engines`: installs the dependencies, you need an internet connection for this
+- `yarn dev`: start of the PROCEED Engine in dev mode
 - `yarn dev-ms-server`: start of the PROCEED Management System in dev mode
 
 _Beware:_ We are using HTTPS with a self-signed certificate for development. This will most likely lead to your browser warning you upon the first start of the frontend. You have to accept that warning and create an exception to continue to the site. The self-signed certificate will also lead to errors when the frontend tries to connect to the other HTTPS endpoints (API, Webpack-Dev-Server, WebSocket and Puppeteer-Server). The easiest way to solve this, is to open all endpoints directly inside the browser and add an exception for every endpoint-certificate combination. For the development this is:
@@ -130,3 +142,12 @@ _Beware:_ We are using HTTPS with a self-signed certificate for development. Thi
 
 This should allow the Frontend to connect to the other endpoints in subsequent tries.
 
+
+
+### Deprecated: Electron Build
+
+> 2023: Currently, Electron is not important anymore
+
+For building the Electron apps for multiple plattforms, you need to install further dependencies like Wine. See: https://www.electron.build/multi-platform-build#linux
+
+_Hint for Windows:_ using the WSL can bring challenges (e.g. the graphical electron interface) and is not completely tested
