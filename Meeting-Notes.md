@@ -1,3 +1,22 @@
+## 04.04.24
+
+Maxi:
+- paper
+- e2e-tests
+- merge request
+
+Lucas: 
+- new design for editor elements
+- zooming
+
+Anish:
+- Add shared Process to Workspace
+- e2e tests for sharing
+
+Kai:
+- deploy auf research
+
+
 ## 25.03.
 
 Felipe:
