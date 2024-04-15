@@ -1,3 +1,32 @@
+## 15.04.24
+
+Janis:
+- HTML Editoren: problemen
+- Pull Request Anish review
+
+Anish:
+- shared link: add to workspace
+- Bug Fix: delete of process
+- Bug: copy process to workspace, then error on console -> further investigations Kai and Anish
+
+Maxi:
+- bug fix: first part of ui-event-control fixed
+- e2e-tests
+
+Lucas:
+- zoom enabled
+- full screen mode actived
+  - TODO: Escape button to close full screen
+
+Kai:
+- library version update
+- bug fix bei milestones
+- scalable multi-user whiteboard: cloudflare durable objects and Y-PartyKit mit CRDTs
+- E2E-Tests in pipeline for staging (goto only with `/`)
+- bug fix in staging: temporary storage of old values in input fields
+
+
+
 ## 04.04.24
 
 Maxi:
