@@ -80,6 +80,10 @@ Host github.com
   IdentityFile ~/.ssh/id_ed25519_priv_git_key
 ```
 
+## Environment Variables
+
+It is possible to start PROCEED without an `.env` file. In that case hardcoded default values will be used. If you want to change those or add new values, you can add an `.env` file with environment variables. It will be automatically read by NextJS. For examples, take a look in our private environments repo or ask a colleague.
+
 
 ## Installation und Start of the PROCEED Systems
 
