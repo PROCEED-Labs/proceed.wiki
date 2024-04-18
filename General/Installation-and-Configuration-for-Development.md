@@ -91,11 +91,19 @@ Install and run all software how it is described in the [README](https://github.
 
 
 
-
-
+<br/>
+<br/>  
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>  
+<br/>
+<br/>
+<br/>
 
 ---
-## Deprecated: Backup for developing with the old MS
+# Deprecated: Backup for developing with the old MS
 
 > _Hint Mac OS with ARM CPUs:_ Chrome (Puppeteer) must be adapted for the new ARM CPUs. Install [new Chrome like here](https://linguinecode.com/post/how-to-fix-m1-mac-puppeteer-chromium-arm64-bug) and manually set the Electron version to 11.0.0 or higher
 
