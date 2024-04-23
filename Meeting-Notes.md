@@ -1,3 +1,35 @@
+## 23.04.24
+
+Maxi:
+- Key Stroke Bug solved
+- TODO: Documentation in docu repo
+- TODO: Features in Issue for process list
+
+Janis:
+- Sharing Feature after Anish merge
+- TODO: Firefox Bug
+
+Felipe:
+- Issue about Plus-Button
+
+Anish:
+- TODO: Docu `JWT_SHARE_SECRET` in environments repo
+- TODO: BUG analyze about copy PNG to clipboard
+- E2E for copy
+- TODO: recherche storing in cloud and local and docker
+
+Kai:
+- e2e in preview deployments
+- `--turbo` for `yarn dev-ms --turbo` for new webpack alternative turbopack
+- preview deployments with separate storage system 
+
+Lucas:
+- property Branch gemergt for property panel
+- fullscreen escape
+- TODO: Tasklist
+- MA-Status: Auth und Integration in Cloufluence
+
+
 ## 15.04.24
 
 Janis:
