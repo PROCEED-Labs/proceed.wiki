@@ -1,3 +1,43 @@
+## 29.04.24
+- application talks tomorrow
+- iosl group
+
+
+Maxi:
+- Key Strokes pull request update
+- many shortcuts for BPMN Editor
+- Tests for key strokes
+  - TODO: waitforTimeout() not good, rewrite
+
+Felipe:
+- merge conflicts solved
+- e2e test problems
+- tree view components -> TODO: with process table generalization
+
+Janis:
+- documentation page branch
+  - pictures added
+  - bugs found and solved
+- TODO: e2e tests
+
+Anish:
+- bug fix: copy selection to clipboard not working in safari -> no solution -> maybe janis branch helps, else not important
+- big file handling with cloud
+- TODO: DB analysis
+
+Lucas:
+- pull request with design changes
+- next auth for MA
+- tasklist started
+
+Kai:
+- e2e bug fix: tests failed -> be sure to check for the correct URL
+- Draft Pull Requests in Github explained: see who is working on something
+- spaces for ConfigServer
+
+
+
+
 ## 23.04.24
 
 Maxi:
