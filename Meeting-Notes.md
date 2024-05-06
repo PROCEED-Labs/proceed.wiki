@@ -1,3 +1,34 @@
+## 06.05.24
+- sumedh introduction
+- arch meeting
+- can interview was good
+
+Janis:
+- PR for documentation and export
+- some PR reviewed
+- e2e tests for documentation
+
+Felipe:
+- e2e tests written and bugs found
+- refactor process list for reusing: behaviour and responsive
+- spaces
+
+Kai:
+- refactor process list
+
+lucas:
+- tasklist started
+
+anish:
+- max storage for upload to bucket
+- storing binary data locally
+- cpu load assessment corrected for dbs
+
+maxi:
+- shortcut docu
+- e2e-tests problem with unreliability
+ 
+
 ## 29.04.24
 - application talks tomorrow
 - iosl group
