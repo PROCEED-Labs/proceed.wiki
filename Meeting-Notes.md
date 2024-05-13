@@ -1,3 +1,38 @@
+## 13.05.24
+
+Kai:
+- IoSL prepeation
+- PR
+- read about the partykit integration
+
+Felipe:
+- company space registration
+- e2e failed
+- reusable component
+
+Maxi:
+- e2e tests for the shortcuts: failed and discussing a solution 
+- "Name" in process list must be always visible
+- discussion if list component should directly store something in the localstorage or should it be done from outside
+- TODO: discussion about this topic
+- Shift selection does not work -> don't do it anymore
+- opening the process with a tab
+
+Anish:
+- assessment of databases
+
+Lucas:
+- tasklist responsive design
+
+Janis:
+- e2e tests for documentation page (not able to test the export)
+- research about editors
+
+
+
+
+
+
 ## 06.05.24
 - sumedh introduction
 - arch meeting
