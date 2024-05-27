@@ -1,3 +1,40 @@
+## 27.05.24
+
+Kai:
+- PR Review
+- CRDTs explained
+- TODO: Pipeline Fix
+- React Compiler shown
+
+Lucas:
+- Tasklist
+  - TODO: improve Responsive Design
+- TODO: Responsive Design for 
+- Confluence:
+  - in wiki page: add  process diagram and embed process diagram
+  - TODO: sequence diagram for architecture
+  - TODO: Auth-Möglichkeiten zw. Confluence und PROCEED
+
+Janis:
+- Craft.js for HTML editor: changed layouting and positioning
+- TODO: contacting the craft.js maintainer for collaborating for positioning.
+
+Anish:
+- google sdk versus prisma: no goodle sdk
+  - prisma recommended
+- cost for cloud sql: 12$/Monat
+- ... TODO: meeting vereinbaren
+
+Maxi:
+- icon view problem: no lazy loading
+- pr: fixed problems with table column width and selection
+- pr: user controls bugs -> race condition fixed if multiple components register a callback
+- pr: select favorites fixed
+- TODO: ask felipe if we should login as user for tests for favourites -> three user for three browser?
+
+
+
+
 ## 13.05.24
 
 Kai:
