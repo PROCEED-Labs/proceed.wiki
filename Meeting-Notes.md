@@ -1,3 +1,38 @@
+## 03.06.2024
+
+- room moving to BH-N building
+
+Kai:
+- README Docker instructions improved for E2E- and Preview Tests
+- Bug Fix Engine E2E-Tests
+- Main E2E-Tests Fix
+- Collaborative Editing reading docs
+- hints for reviewing pull requests
+
+Anish:
+- questions for storage
+
+Lucas:
+- tasklist multiple
+- Confluence: auth possibilities and spaces/bereich-connection
+
+Janis:
+- craft.js: drag and drop further test
+
+Felipe:
+- button for creating processes and folders
+- creating organizations, active after mail click
+- delete user profiles after no admin anymore
+- TODO: GUI for deleting organization
+- bug fix for process list: sorting, column selection
+
+Maxi:
+- user control tests
+- versioning in user preferences (localstorage)
+- icon view lazy loading and rendering reactivated - not fully fixed
+
+
+
 ## 27.05.24
 
 Kai:
