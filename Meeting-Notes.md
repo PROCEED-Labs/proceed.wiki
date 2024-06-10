@@ -1,3 +1,37 @@
+## 10.06.2024
+
+Janis:
+- Drag and Drop for HTML Editor
+- Playwright E2E Tests for Documentation
+
+Kai:
+- PR Reviews
+- Collaborative Editing: partykid + CRDT + bpmn-js
+
+Felipe:
+- Space Selection into top row
+- e2e tests for sorting
+- System Admins can see all environments
+- Roles scoped for folders
+- SMTP-Server connected
+
+Lucas:
+- Tasklist: scrollbar und pagination
+- Deployment View: started and nearly finished
+- TODO: Machine View
+
+Anish:
+- Locking on file system
+- docker compose up separate command -> second yarn dev-ms
+  - TODO: error in logs
+- began with implementation of persistence layer
+
+Maxi:
+- shortcut keys e2e tests: firefox bug solved
+- Scroll of the Icon View and loading
+- pr reviews from Kai
+
+
 ## 03.06.2024
 
 - room moving to BH-N building
