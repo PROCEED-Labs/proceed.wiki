@@ -1,3 +1,33 @@
+## 17.06.2024
+
+Anish:
+- TODO: pull request with docker-compose file
+- working on transferring all to prisma
+
+Felipe:
+- Admin-Dashboard
+- Scope-Abilities: abilities and permission in folders
+- tests for abilities
+
+Janis:
+- Craft.js Issue opened
+- E2E-Tests analyzed and improved (e.g. modal handling)
+- source code test structure changed a bit
+- Drag and Drop
+
+Maxi:
+- user keyboard shortcuts: PR finished
+- TODO Tests: tests for favourites, copy of processes, Icon view selection
+- Icon list: PR improved
+- loading animation only for screen
+
+Lucas:
+- Confluence: additional interfaces 
+- Machine View Table started
+- TODO: PR for Tasklist
+- Deployments for processes with advanced
+
+
 ## 10.06.2024
 
 Janis:
