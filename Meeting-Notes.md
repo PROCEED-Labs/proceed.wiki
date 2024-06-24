@@ -1,3 +1,39 @@
+## 24.06.24
+
+Anish:
+- Persistenz layer continued 80% finished
+  - todo: images
+  - todo: buckets
+
+Janis:
+- E2E-Tests against flakyness
+- User Task Editor
+- Craft.js: no pull request, first wait for response from repo owner
+
+Felipe:
+- new Member and new Role Button
+- Space Selection
+- Scoped Roles for Folders
+- Sign-In Layout
+  - TODO: new login-screen
+
+Kai:
+- PRs
+- TODO: collaborative working
+
+Lucas:
+- Engines View
+- Confluence 
+
+Maxi:
+- tests for favorites
+  - TODO: test user for e2e tests
+- tests for copying multiple processes
+- animation for loading
+
+
+
+
 ## 17.06.2024
 
 Anish:
