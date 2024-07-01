@@ -1,3 +1,38 @@
+## 01.07.24
+
+Janis:
+- User Task Editor
+- E2E-Tests improvements
+  - new sorting
+  - new fixtures
+
+Anish:
+- weiter mit Persistenzschicht
+- prisma flaky bug: not reproducible
+- db with preview deployments? -> neon db https://neon.tech/pricing
+- TODO: ER diagram for arch board
+
+Felipe:
+- OAuth Provider: Twitter, Discord, Auth0, Google
+- Login-Screen
+- Bugs with Userauth and Space set-up
+
+Kai:
+- PRs
+- Arch Diagram updated
+
+Lucas:
+- Engine Overview Page
+- Master thesis written
+
+Maxi:
+- favourites: hint for not storing as Guest user
+- PR merged
+- column size changeable
+
+ 
+
+
 ## 24.06.24
 
 Anish:
