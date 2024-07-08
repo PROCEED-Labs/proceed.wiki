@@ -1,3 +1,51 @@
+## 08.07.24
+
+- Can is starting in august
+- luisa maybe MA
+- felipe friend BA
+- next week is canceled
+- we  are looking for devices for the laboratory
+
+Maxi:
+- guest users can not star processes
+- tests adapted from Janis changes
+- column width is changeable 
+- action bar in row has fixed size
+- TODO: Resizeable Meta Panel
+- TODO: action bar when entry is selected
+- TODO: login as jane doe
+- TODO: tests
+
+Felipe:
+- env variable tests on server start
+- sign in: if no user and name, then show model for input
+- Changing the Name of the Space
+- Login Screen PR
+- TODO: features buying
+- TODO: guest cleanup
+
+Anish:
+- every data schema is done for postgres
+- TODO: databases for github pipeline and schema changes
+- TODO: presentation (wiki article) about using prisma as a developer
+
+Kai:
+- PR
+- Collaborative Work
+
+Lucas:
+- Confluence: header and Footer, Export with picture, Management Processes, Export and Import
+- Property Panel
+
+Janis:
+- User Task Editor
+- Overflow of Icon in Editor
+- Shown Playwright Test 
+
+
+
+
+
 ## 01.07.24
 
 Janis:
