@@ -11,7 +11,7 @@ _Install_ [Git](https://git-scm.com/) on your system.
 For source code versioning.
 
 
-### Node and npm
+### Node.js
 _Install_ the current [Node.js version](https://nodejs.org/). At least: **> 20.11.0**
 
 For **Linux and MacOS** there is the [node version manager](https://github.com/nvm-sh/nvm#installing-and-updating), which gives you a really easy way of installing Node and updating it. There is also a similar [project for **Windows**](https://github.com/coreybutler/nvm-windows)
