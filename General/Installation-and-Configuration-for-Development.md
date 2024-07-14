@@ -18,10 +18,11 @@ For **Linux and MacOS** there is the [node version manager](https://github.com/n
 
 
 ### Yarn
-_Install_ Yarn **v1** for your OS: https://yarnpkg.com/en/docs/install
+_Install_ Yarn **>v1.22.22** (yarn v2 or higher is not supported) by running this command in the root of the project folder:
 ```
 corepack enable
 ```
+Test if everything works with: `yarn --version`
 
 PROCEED uses `yarn` instead of `npm` for managing the dependencies within the Mono-Repo.
 
