@@ -6,9 +6,9 @@
 ## Configure and Install necessary tools, development environment and extensions
 
 ### Git
-_Install_ [Git](https://git-scm.com/) on your system.
+For source code versioning, _install_ [Git](https://git-scm.com/) on your system.
 
-For source code versioning.
+
 
 
 ### Node.js
@@ -18,13 +18,14 @@ For **Linux and MacOS** there is the [node version manager](https://github.com/n
 
 
 ### Yarn
+
+PROCEED uses `yarn` instead of `npm` for managing the dependencies within the Mono-Repo.
 _Install_ Yarn **>v1.22.22** (yarn v2 or higher is not supported) by running this command in the root of the project folder:
 ```
 corepack enable
 ```
 Test if everything works with: `yarn --version`
 
-PROCEED uses `yarn` instead of `npm` for managing the dependencies within the Mono-Repo.
 
 
 ### Prettier
