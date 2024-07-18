@@ -1,9 +1,11 @@
 > _Hint Windows:_ in Windows you can use the normal command line, but then the installation of the dependencies need a little bit more time because some dependencies have to be build for Windows with node-gyp. You can also use the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/en-us/windows/wsl/install-win10) with Ubuntu (and the build-essentials toolchain)<br/>
 
 
+## Install and Configure tools, development environment and extensions for running and developing PROCEED
 
+### Docker
 
-## Configure and Install necessary tools, development environment and extensions
+Install Docker on your system and make sure that the Docker daemon runs in the background even after rebooting your operating system: https://www.docker.com/get-started/  
 
 ### Git
 For source code versioning, _install_ [Git](https://git-scm.com/) on your system.
