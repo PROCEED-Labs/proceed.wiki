@@ -46,17 +46,33 @@ The pipeline of a new feature should generally look like this:
 
 > If the feature should be selectively enabled, like a paid feature or something that is only available in certain environments, the feature flag is converted to a resource in our IAM CASL abilities management. Now the check is a normal permission check like all other features with our `<AuthCan>` component etc., than can incorporate different layers like user/space/environment permissions. This gives us more fine-grained control (only enable for certain users/orgs) and is shorter through composition, compared to checking `process.env` _AND_ the user/space abilities. But it moves the feature to the DB (for abilities) and involves more initial setup for CASL types, so it shouldn't be done too early, only when the feature was tested enough in step 2.
 
+
+
 ## Testing
 
-- try to write test code before you start writing the actual functionality (TDD)
-  - we are aware that is is not always easy to do (especially if you have a lot of mocking), so it is sometimes okay to not have everything tested
-  - you can find example tests in the project folders
+### Automatic checks
 
-- _Unit Tests:_ we usually use _jest_
-  - before every _push_ to the repo, the tests of the Engine and the MS are automatically executed
-  - start the tests manually: `yarn `
-- _E2E Tests:_
-  - For the graphical interfaces (mainly the MS), we use Playwright. [See here](E2E-Testing-the-GUI-with-Playwright)
+Locally on your computer, before you create a new version in git (also called "commit"), a linting check is automatically done.    
+Before you push the created version from your local computer to the remote Github repository, the Engine and MS unit tests are automatically executed.
+> Hint: both is configured with `husky hooks` inside the root `package.json` file.
+
+After pushing your code to Github, our continuous deployment pipeline runs the E2E-Tests for the MS and the Engine.
+
+
+
+### Writing and running Tests
+
+Please, try to write test code before you start writing the actual functionality (Test-Driven-Development). We are aware that is is not always easy to do (especially if you have a lot of mocking), so it is sometimes okay to not have everything tested. You can find example tests in the project folders. 
+
+- _Unit Tests:_ we usually use _Jest_
+  - Before every _push_ to the repo, the tests of the Engine and the MS are automatically executed
+  - Start the unit tests manually: `yarn test` (Engine) or `yarn test-ms` (MS)
+- _E2E-Tests:_
+  - For the Management System, we mainly test the graphical interfaces using Playwright in our E2E-Tests. [See here for a usage guide.](E2E-Testing-the-GUI-with-Playwright)
+  - For the Engine, we mainly test the API in our E2E-Tests.
+  - Start the E2E-Tests manually: `yarn test-e2e` (Engine) or with the _Playwright VS Code Extension_ (MS)
+
+
 
 ## Libraries
 
@@ -80,4 +96,109 @@ Read how to [Debug the MS and the Engine](Debugging)
 [see the wiki page about how to handle Errors](Error-Handling)
 
 
+## Building 
 
+To build the bundled and minified JavaScript files run the following commands
+
+**Engine:**
+
+```
+// Node.js
+yarn build
+
+// Browser version
+yarn build-engine-web
+```
+
+The results will be generated inside the `/build/engine/` folder.
+
+**Management System:**
+
+```
+// NextJS standalone build
+yarn build-ms
+```
+
+The results will be generated inside the `/src/management-system-v2/.next/*` folder.
+
+
+## Generate JSDoc API
+
+To generate the JSDoc API, use `yarn jsdoc`. Afterwards the generated HTML files can be found in `./jsdoc/output_html`. You can open the `index.html` to see the JSDoc documentation.
+
+To configure JSDoc change the `jsdoc.config.json` file and see here: [JSDoc README](./jsdoc/README.md).
+
+
+
+## Docker
+
+The Engine can also be started from a Docker image.
+To run a Docker container, execute the following (automatically fetched from Docker Hub):
+
+**Engine (only on Linux useful because of the possible `--network host` parameter in Docker):**
+
+```
+yarn docker:run
+```
+
+To stop a running Docker container, execute the following:
+
+```
+yarn docker:stop
+```
+
+**MS Server:**
+
+> Note: To enable our monorepo setup and avoid lengthy install times, we reuse the MS build inside the MS docker image. This means you first have to build the MS with `yarn build-ms` and then run these commands:
+
+```
+yarn docker:build-ms
+```
+
+And to start the server:
+
+```
+yarn docker:run-ms
+```
+
+> That command will use the `.env.development` file inside the MS-v2 folder. You can change the script there to use different environment variables.
+
+For the exact docker commands look into the Dockerfiles for the Engine and the Server.
+There are multiple options and possibilities explained to start and configure the Docker container.
+
+
+
+## Linux Systemd Service
+
+If you want to have the engine automatically started at OS start, you can use a systemd service on most current Linux systems.
+
+You find a template service file inside the build folder (e.g. /build/engine) called `proceed-engine.service`. Copy the file to `/etc/systemd/system/`.
+
+Next, replace the keywords `<user>`, `<dir-where-proceed-engine-is-installed>` and `<path-to-node-binary>` with the respective values (without '<' and '>').
+
+Now, advertise the new file to the system with `sudo systemctl daemon-reload`.
+Afterwards, you can control the PROCEED engine with:
+
+```
+sudo systemctl start|stop|restart proceed-engine.service
+```
+
+Use
+
+```
+systemctl status proceed-engine.service
+```
+
+and
+
+```
+journalctl -ef --unit proceed-engine.service
+```
+
+to see the status and log entries.
+
+If you want to (not) load the PROCEED Engine at startup, just type
+
+```
+sudo systemctl enable|disable proceed-engine.service
+```
