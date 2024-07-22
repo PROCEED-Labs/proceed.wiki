@@ -1,3 +1,47 @@
+## 22.07.24
+
+- laboratory new devices
+- Can starts next week, possible tasks
+- Kai: constants.ts
+
+Anish:
+- new databases for preview deployments
+  - TODO: copy data from current staging database (Google Cloud SQL)
+  - TODO: own PROCEED server for databases
+- TODO: new ER-Diagram directly in Miro
+- implementation of file manager started and helping functions
+  - TODO: new functions for storing specific artifacts
+- TODO: init script which creates necessary tables and copes default values 
+- TODO: wiki article for prisma usage and dev workshop
+
+Felipe:
+- user login from guest: request if processes should be transferred to user
+- profile: changing the mail-adress
+- TODO: delete old code
+- TODO: Guest removal after 30 days
+- new way of handling errors and success for server action calls (`wrapServerCall`)
+  - TODO: rewrite the frontend code to use the new function
+
+Janis:
+- User Task Editor: icons in middle, text size bigger, cancel
+- TODO: font size changes
+
+Maxi:
+- test repaired
+- guest user account cannot star
+- process list: selection bug
+- new util function for unique list
+- problems with trace viewer of playwright
+- cleanup problems
+- TODO: Login as JaneDoe
+
+Lucas:
+- PR from Tasklist
+- description bug solved
+- "Add"s the same in property panel
+- Engine Dashboard continued
+
+
 ## 08.07.24
 
 - Can is starting in august
