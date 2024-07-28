@@ -96,4 +96,4 @@ This wiki documents important information about the internal structures and impl
 - [5thIndustry Applications](5thIndustry)
 
 ### Prisma
-- [Prisma starter](prisma-guide)
+- [Prisma Guide](prisma-guide)
