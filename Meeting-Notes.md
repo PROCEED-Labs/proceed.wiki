@@ -1,3 +1,30 @@
+## 29.07.24
+
+- new TUB room
+
+Janis:
+- a lot of PR requests
+- User Tasks Editor: text editing
+
+Maxi:
+- PR: select and search fixed
+- TODO: copy if already deleted
+- TODO PR column width: column testing not possible
+
+Kai:
+- collaborative work
+
+Anish:
+- wiki page for prisma devs
+
+Felipe:
+- old code deleted
+- error message popup in front end
+- systems settings in dashboard
+- user flow in diagram
+- pr review from lucas
+
+
 ## 22.07.24
 
 - laboratory new devices
