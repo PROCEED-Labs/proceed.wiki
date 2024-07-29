@@ -50,13 +50,7 @@ yarn add @prisma/client
    ```
    This creates a new migration based on your schema changes and applies it to your database.
 
-4. Apply migrations in production:
-   ```bash
-   npx prisma migrate deploy
-   ```
-   Use this in your production environment to apply pending migrations.
-
-5. Open Prisma Studio (GUI to view and edit data):
+4. Open Prisma Studio (GUI to view and edit data):
    ```bash
    npx prisma studio
    ```
