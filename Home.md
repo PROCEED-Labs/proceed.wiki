@@ -14,6 +14,7 @@ This wiki documents important information about the internal structures and impl
 - [Debugging](Debugging)
 - [JSDoc commenting and documentation](PROCEED-JSDoc-Documentation)
 - [E2E Testing the GUI with Playwright](E2E-Testing-the-GUI-with-Playwright)
+  - [E2E Tests: Not implemented Edge-Cases](E2E-Testing-Edge-Cases)
 - [Error Handling and Crashing](Error-Handling)
 ---
 - [Git Repository Organisation](Git-Repo-Organisation)
