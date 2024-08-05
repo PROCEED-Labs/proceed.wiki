@@ -1,3 +1,28 @@
+## 05.08.2024
+
+- Can intro
+- Lab Architecture
+
+
+Kai:
+- Bug fix on main
+
+Anish:
+- Bucket handling local and in cloud
+- custom hook for frontend
+
+Janis:
+- User Task Editor preparation for pull request
+
+Felipe:
+- main bug fix for e2e test: for initializing a module
+- Back button
+- wiki page
+- e2e-test
+
+
+
+
 ## 29.07.24
 
 - new TUB room
