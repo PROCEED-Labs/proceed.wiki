@@ -1,3 +1,24 @@
+## 19.08.2024
+
+Kai:
+- Merge Config Server into Main
+- PR from Felipe and Anish
+
+Felipe:
+- scoped Roles for Folders
+- Logos for Spaces
+- Permissions for Deployment: env variable to set the allowed ressources for a deployment
+
+Anish:
+- deletion of process artefacts
+- TODO: process artefacts in process folder
+- TODO: Update Miroboard
+
+Can:
+- Tech-Data-Server corrections
+
+
+
 ## 05.08.2024
 
 - Can intro
