@@ -1,0 +1,5 @@
+While complete test coverage of functionality from user's perspective is desired, there are still some edge-cases, which - as of for now - cannot or only with a disproportionate additional amount of work be tested with the current test-framework.
+
+| Component / Page  |  Functionality | Desired Test  |  Reason for current unattainability |  Additional info |
+|---|---|---|---|---|
+| Process List (List-View)  | Resizing the column width via handles (edge of header of each column)  |  - client resizes different columns<br>- client resize is device-persistent (localstorage) | Playwrights methods for dragging do not work:<br><pre><code> await somecolumnHandle.dragTo(anotherElement_right_or_left_of_it) </code></pre><br><pre><code> await page.mouse.down();<br>  await page.mouse.move(x + 100, y), { steps: 10 };<br>  await page.mouse.up(); </code></pre> |  Test with both tried ways are added as comments, [in case you want to take a look](https://github.com/PROCEED-Labs/proceed/blob/1f69c8ea569c68776f5c77a1585e1c0657d9fabb/tests/ms2/processes/process-list.spec.ts). |
