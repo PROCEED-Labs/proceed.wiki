@@ -1,3 +1,39 @@
+## 16.09.24
+
+Janis:
+- UI Editor
+- TODO: UI Editor Bug 
+- TODO: Bugs
+- TODO: Instanzen
+
+Kai:
+- BPMN Editor: Show Buttons if Elements chnaged
+- Pull Requests
+
+Felipe:
+- Engine: Typescript Types introduced
+  - TODO: when is the best point to build the types for the engine? after yarn install and git pull, with git push, or manual by the dev
+- TODO: Script Task Execution
+
+Lucas:
+- Script Task Editor
+- TODO: Confluence Refraction, Engine, Tasklist
+
+Anish:
+- Database: Comments from Kai, E2E-Tests, File Uploads
+- TODO: Workshop
+- TODO: Duplications of Process: on Sharing page button edit (only if already authorized) and copy process to Workspace+folder; no copy of referenced filed (e.g. images), instead increase the ref-counter; for every upload a new file name, if changing a referenced file decrease the ref counter; if process get deleted, also decrease the ref counter of every referenced file; batch process: if ref counter is 0 then delete after one week
+
+Maxi:
+- TODO: Bug Fixes
+
+Can:
+- Tech-Data-Server: Bug Fixes, Import and Export
+
+
+
+
+
 ## 19.08.2024
 
 Kai:
