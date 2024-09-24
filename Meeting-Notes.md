@@ -1,3 +1,37 @@
+## 23.09.24
+
+Janis:
+- UI Editor: right click context menue, drag and drop
+
+Felipe: 
+- Code Execution: subprocess with isolatedVM, still a lot TODOs
+- TODO: when is the best point to build the types for the engine? after yarn install and git pull, with git push, or manual by the dev
+
+Lucas:
+- Script Editor: Variable get und set
+  - TODO: complete API and Text which ES Version we support
+  - TODO: transpiler to es20, and blockly
+- Confluence Rewrite
+
+Kai:
+- Block Editing if multiple persons edit a program: with time stamp
+  - TODO: Property Panel is editable in View Only mode
+
+Anish:
+- sharing and copying of processes
+- references to artifacts and ref counter
+- TODO: copy of to user tasks 
+- TODO: pipeline reconfigure for dynamic docker builds
+
+Can:
+- Config-Server: Import, some GUI improvements
+- TODOs: Issue
+
+Maxi:
+- open Pull Request for table view and keystrokes E2E
+
+
+
 ## 16.09.24
 
 Janis:
