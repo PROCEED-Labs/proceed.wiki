@@ -1,3 +1,38 @@
+## 30.09.24
+- Workshop Persistence 2: 15.10.
+- dev for presistenace layer
+
+Anish:
+- persistance layer new command 
+- github pipeline
+
+Janis:
+- User Task Editor: settings and right click
+
+Lucas:
+- read documentation blockly
+- presentation for GS
+
+Felipe:
+- Engine: Code execution engine
+- PRs
+
+Maxi:
+- process list: pagination after 40 processes
+- processes
+- ai research
+
+Kai:
+- Next and Ant Design Version update
+- PRs
+
+Can:
+- RDF intro 
+- Config Server
+
+
+
+
 ## 23.09.24
 
 Janis:
