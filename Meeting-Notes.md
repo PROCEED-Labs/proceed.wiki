@@ -1,6 +1,27 @@
+## 07.10.24
+
+Can:
+- Config Server: design, Types
+
+Lucas:
+- Introduced Blockly Editor
+- small refactoring confluence 
+- TODOs:
+  - switch between JS and Blockly Editor
+  - vertical blocks only
+  - own API in Blockly
+
+Anish:
+- persistance: user task and picture, pipeline, google bucket api
+
+Maxi:
+- pull requests
+- research for resources to process tasks
+
+
 ## 30.09.24
 - Workshop Persistence 2: 15.10.
-- dev for presistenace layer
+- dev for presistence layer
 
 Anish:
 - persistance layer new command 
