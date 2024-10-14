@@ -1,3 +1,37 @@
+## 14.10.24
+
+Janis:
+- PR
+- PR Script Execution
+
+Anish:
+- UI Editor Image undo
+- Versioning questions
+- for undo oldproperties is not set for uploading images
+
+Can:
+- AAS
+- refactoring of old schemas
+
+Lucas:
+- Blockly Editor: own lib
+- TODOs:
+  - no switch between JS and Blockly Editor, selection only at the beginning, transfomration from blockly to JS 
+  - vertical blocks only
+  - own API in Blockly
+
+Kai:
+- PR merge
+- playwright tests timeouts problem
+
+Maxi:
+- research for web workers to run LLMs there
+- TODO: process list
+
+
+
+
+
 ## 07.10.24
 
 Can:
