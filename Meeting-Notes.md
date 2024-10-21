@@ -1,3 +1,30 @@
+## 21.10.24
+- no new time slot, only until 3:30 pm for maxi (alternative Thursdays at 4pm)
+
+Anish:
+- within User Task: Undo and Redo for images
+  - introduced new table for ArtefactReference
+
+Janis:
+- Icons for Persons and Machines in Editor
+
+Felipe:
+- Engine Code Executor in native Part with HTTP Calls
+- new Execution page in new MS
+
+Maxi:
+- Marten Code check
+- E2E Tests of the PRs
+
+Can:
+- Config Server Types
+- PR
+
+Kai:
+- Playwright tests improvement concepts: sharding and firefox
+- Playwright new version and update
+
+
 ## 14.10.24
 
 Janis:
