@@ -1,3 +1,35 @@
+## 28.10.24
+
+Felipe:
+- old MS code for Execution
+
+Janis:
+- Performer in Editor
+- Felipe PR
+- TODO: problems with label
+
+Maxi:
+- all PRs are running
+- Marten BA 
+
+Can:
+- two PRs
+- read into AAS
+
+Kai:
+- new Next version
+- PRs
+
+Anish:
+- PR problem with test 
+- dev commands adapted for usage of db
+  - TODO: sh file to js file for OS independence
+- TODO: what happens if nothing is uploaded to the pre-signed ULR? check if something was uploaded
+- table structure for reference and delte objects
+- TODO: versioning
+- TODO: uuid vs ulid
+ 
+
 ## 21.10.24
 - no new time slot, only until 3:30 pm for maxi (alternative Thursdays at 4pm)
 
