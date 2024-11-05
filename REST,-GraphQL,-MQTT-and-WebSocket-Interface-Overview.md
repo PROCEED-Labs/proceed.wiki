@@ -173,7 +173,7 @@ After configuring MQTT on the Engine or process level, the following monitoring 
 
 
 #### Machine Monitoring Information: 
-  - _content:_ the monitoring data of the Machine that the PROCEED Engine is running on (see [Machine Module](Machine-Information))
+  - _content:_ the monitoring data of the Machine that the PROCEED Engine is running on (see [Machine Module](Machine-Information) and [REST API Endpoint]([API]-Common-Functionality))
   - sends the data to the MQTT topic every `engine.loadInterval` seconds (default 10s, see [Configuration Keys](Configuration-Keys-and-Internal-Keys#engine-configuration-keys)) 
   - For Engine Level Configuration on topic: `<base-topic>/proceed-pms/engine/<engine-id>/machine/monitoring`
   - For Process Level Configuration on topic: _unspecified_
