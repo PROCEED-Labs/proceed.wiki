@@ -158,7 +158,8 @@ The monitoring data will be sent for all instances of the specific BPMN process 
 
 After configuring MQTT on the Engine or process level, the following monitoring data is sent to the configured `<mqtt-server>` or `<BPMN-MQTT-Server-URL>` server:
 
-- _Engine Status on `.../status`:_ the Status of the PROCEED Engine that it is alive
+#### Engine Status: 
+  - _content:_ the status of the PROCEED Engine that it is alive
   - has _Last Will Message_ activated: if Engine goes down, then `running` is set to `false`
   - For Engine Level Configuration on topic:  `<base-topic>/proceed-pms/engine/<engine-id>/status`
   - For Process Level Configuration on topic: `<BPMN-configured-Topic>/proceed-pms/process/<definitions-id>/instance/<instance-id>/engine/<engine-id>/status`
@@ -170,9 +171,14 @@ After configuring MQTT on the Engine or process level, the following monitoring 
 }
 ```
 
+#### Machine Monitoring Information: 
+  - _content:_ the monitoring data of the Machine that the PROCEED Engine is running on
+  - sends the data to the MQTT topic every `engine.loadInterval` seconds (default 10s, see https://github.com/PROCEED-Labs/proceed/wiki/Configuration-Keys-and-Internal-Keys#engine-configuration-keys) 
+  - For Engine Level Configuration on topic: `<base-topic>/proceed-pms/engine/<engine-id>/machine/monitoring`
 
-- _Process definition:_ the process specification, its meta information and a list of included steps
-  - the message is retained for new subscriptions
+#### Process definition:
+  - _content:_ the process specification, its meta information and a list of included steps
+  - the message is _retained_ for new subscriptions
   - For Engine Level Configuration on two topics:
     - `<base-topic>/proceed-pms/engine/<engine-id>/process/<definitions-id>/version/<version-id>`
     - `<base-topic>/proceed-pms/process/<definitions-id>/version/<version-id>` -> last updated by any engine (decentralized approach) 
@@ -217,7 +223,8 @@ bpmnString: <String>
 
 
 
-- _Instance data:_ the instance and token object of the running process (see respective wiki page)
+#### Instance data:
+  - _content:_ the instance and token object of the running process (see respective wiki page)
   - is send every time on token change 
   - For Engine Level Configuration on two topics:
     - `<base-topic>/proceed-pms/engine/<engine-id>/process/<definitions-id>/instance/<instance-id>` 
