@@ -20,8 +20,8 @@ see: [Engine: Process Instance Rest Endpoint](Engine/Universal/Process/Process-I
 | All _process_ Logs of a process  | Engine | `GET`<br>`DELETE` | `/logging/process/{file-name}[?entries={100}]` |  | **GET** gets all process logs of a specific process. Optionally it is possible to set the amount of returned entries, <br>_Default:_ the last 100 entries <br>**DELETE** removes all stored standard log entries.  |
 | All _process_ Logs of a process instance | Engine | `GET`<br>`DELETE` | `/logging/process/{file-name}`<br>`/instance/{id}[?entries={100}]` |  | **GET** gets all process logs of a specific process instance. Optionally, it is possible to set the amount of returned entries, <br>_Default:_ the last 100 entries <br>**DELETE** removes all stored standard log entries.  |
 ||
-| Machine Properties  | Engine | `GET` | `/machine` | `{...}` | returns all machine properties. For a list of all available properties, see [here](Engine/Universal/Machine/Machine-Information) | 
-| Machine Properties  | Engine | `GET` | `/machine/{property},{property}` | `{...}` | Returns the specified machine properties. For a list of all available properties, see [here](Engine/Universal/Machine/Machine-Information) | 
+| Machine Properties  | Engine | `GET` | `/machine` | `{...}` | returns all machine properties. For a list of all available properties, see [here](Machine-Information) | 
+| Machine Properties  | Engine | `GET` | `/machine/{property},{property}` | `{...}` | Returns the specified machine properties. For a list of all available properties, see [here](Machine-Information) | 
 ||
 | Machines known to the MS  | MS | `GET` | `/machines` | `[...]` | returns all stored or discovered Machines and their last machine properties |
 | Machine Properties  | MS | `POST` | `/machines` | `{...}` | allows adding a new machine with some meta information |
