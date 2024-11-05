@@ -183,11 +183,10 @@ After configuring MQTT on the Engine or process level, the following monitoring 
 #### Logging Data: 
   - _content:_ the logging data of the PROCEED Engine (see [Logging REST API]([API]-Common-Functionality))
   - For Engine Level Configuration on topic 
-    - standard (engine) and all process logs: `<base-topic>/proceed-pms/engine/<engine-id>/logging/`
+    - standard (engine) and all process logs: `<base-topic>/proceed-pms/engine/<engine-id>/logging`
     - only standard (engine) logs: `<base-topic>/proceed-pms/engine/<engine-id>/logging/standard`
     - only all process logs: `<base-topic>/proceed-pms/engine/<engine-id>/logging/process`
     - logs of a specific process instance: `<base-topic>/proceed-pms/process/<definitions-id>/instance/<instance-id>/logging`
-process/<definitions-id>/instance/<instance-id>
   - For Process Level Configuration on topic: `<BPMN-configured-Topic>/proceed-pms/process/<definitions-id>/instance/<instance-id>/logging`
 
 
