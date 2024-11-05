@@ -27,7 +27,6 @@ _AutoSetByEngine:_ All configuration values marked with _AutoSetByEngine_ are dy
 | `processes.acceptUserTasks` | `false` | String | _AutoSetByEngine_ Indicates, if the Engine is allowed to execute User Tasks. It is automatically assumed to be `true` if  "Screen" is available in `machine.outputs`. Can be manually set to `true` or `false`. E.g. if a server has no own screen, but should serve the user tasks over a HTTP endpoint. Or e.g. if a Screen is detachable, so the Machine should never serve User Tasks. | 
 | `processes` `.deactivateProcessExecution` | `false` | Boolean | Deactivates the acceptance and execution of new processes |
 ||
-||
 | `engine.networkRequestTimeout` | `10` | Number | The maximum time in seconds that the engine waits for an answer to a network request. E.g. if a servers does not answer an _online-checking_ request within 10s, it is considered to not be able to reach the server.  | 
 | `engine.loadInterval` | 10 | Int; Time in Seconds; Min: 1, Max: 60 |  It specifies the interval at which the CPU information are fetched for calculating the average load.  It allows the user to decide on the needed precision.  |
 | `engine.discoveryInterval` | 10000 | Int; Time in Seconds | The interval the discovery of other Engine is "checked". This mainly looks into the mDNS list and tests if every listed Engine is available. This also means, that the maximum time to notice the mDNS registration of an  Engines in the network takes on one Engine additionally at max the `discoveryInterval` time. |
@@ -39,7 +38,11 @@ _AutoSetByEngine:_ All configuration values marked with _AutoSetByEngine_ are dy
 | `machine.outputs` | `[ ]` | Array of Keywords/Strings | _AutoSetByEngine_ Complements the possible output methods of the Machine, if they are not automatically detected. Possible values are: `"Screen"`, `"Speaker"` |
 | `machine` `.onlineCheckingAddresses` | `["clients3.google.com", "1.1.1.1"]` | Array of IP Addresses or domain names | If it is possible to reach one of multiple IP addresses, it is assumed to be `online`. | 
 | `machine` `.currentlyConnectedEnvironments` | `[ ]` | Array of Objects with `[{id: "...", name: "..."}, ...]` | _AutoSetByEngine_ The environments a Machine is currently working in. This list extends the automatically detected environments. Is needed to determine, which env profiles are currently active.   |
-
+||
+| `messaging` `.serverAddress` | `""` | String | see: https://github.com/PROCEED-Labs/proceed/wiki/REST,-GraphQL,-MQTT-and-WebSocket-Interface-Overview#enabling-the-mqtt-interface-in-the-engine |
+| `messaging` `.username` | `""` | String | see: https://github.com/PROCEED-Labs/proceed/wiki/REST,-GraphQL,-MQTT-and-WebSocket-Interface-Overview#enabling-the-mqtt-interface-in-the-engine |
+| `messaging` `.password` | `""` | String | see: https://github.com/PROCEED-Labs/proceed/wiki/REST,-GraphQL,-MQTT-and-WebSocket-Interface-Overview#enabling-the-mqtt-interface-in-the-engine |
+| `messaging` `.baseTopic` | `""` | String | see: https://github.com/PROCEED-Labs/proceed/wiki/REST,-GraphQL,-MQTT-and-WebSocket-Interface-Overview#enabling-the-mqtt-interface-in-the-engine |
 
 <details>
 <summary>Backup: old values</summary>
@@ -75,9 +78,9 @@ Internal Variables hold a state that is important for the Engine and process exe
 | `user.currentlyLoggedInUser` | User-Id (Number) | _Tasklist_ |  |  |
 
 
-Furthermore, there is a whole bunch of Machine-related information automatically detected and accessible via the [machine module](Engine/Universal/Machine/Machine-Information), e.g. the IP address or the CPUs. 
+Furthermore, there is a whole bunch of Machine-related information automatically detected and accessible via the [machine module](Machine-Information), e.g. the IP address or the CPUs. 
 
-
+https://github.com/PROCEED-Labs/proceed/wiki/Machine-Information
 
 
 
