@@ -171,10 +171,26 @@ After configuring MQTT on the Engine or process level, the following monitoring 
 }
 ```
 
+
 #### Machine Monitoring Information: 
-  - _content:_ the monitoring data of the Machine that the PROCEED Engine is running on
-  - sends the data to the MQTT topic every `engine.loadInterval` seconds (default 10s, see https://github.com/PROCEED-Labs/proceed/wiki/Configuration-Keys-and-Internal-Keys#engine-configuration-keys) 
+  - _content:_ the monitoring data of the Machine that the PROCEED Engine is running on (see [Machine Module](Machine-Information))
+  - sends the data to the MQTT topic every `engine.loadInterval` seconds (default 10s, see [Configuration Keys](Configuration-Keys-and-Internal-Keys#engine-configuration-keys)) 
   - For Engine Level Configuration on topic: `<base-topic>/proceed-pms/engine/<engine-id>/machine/monitoring`
+  - For Process Level Configuration on topic: _unspecified_
+
+
+
+#### Logging Data: 
+  - _content:_ the logging data of the PROCEED Engine (see [Logging REST API]([API]-Common-Functionality))
+  - For Engine Level Configuration on topic 
+    - standard (engine) and all process logs: `<base-topic>/proceed-pms/engine/<engine-id>/logging/`
+    - only standard (engine) logs: `<base-topic>/proceed-pms/engine/<engine-id>/logging/standard`
+    - only all process logs: `<base-topic>/proceed-pms/engine/<engine-id>/logging/process`
+    - logs of a specific process instance: `<base-topic>/proceed-pms/process/<definitions-id>/instance/<instance-id>/logging`
+process/<definitions-id>/instance/<instance-id>
+  - For Process Level Configuration on topic: `<BPMN-configured-Topic>/proceed-pms/process/<definitions-id>/instance/<instance-id>/logging`
+
+
 
 #### Process definition:
   - _content:_ the process specification, its meta information and a list of included steps
