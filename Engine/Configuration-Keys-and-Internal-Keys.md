@@ -39,10 +39,10 @@ _AutoSetByEngine:_ All configuration values marked with _AutoSetByEngine_ are dy
 | `machine` `.onlineCheckingAddresses` | `["clients3.google.com", "1.1.1.1"]` | Array of IP Addresses or domain names | If it is possible to reach one of multiple IP addresses, it is assumed to be `online`. | 
 | `machine` `.currentlyConnectedEnvironments` | `[ ]` | Array of Objects with `[{id: "...", name: "..."}, ...]` | _AutoSetByEngine_ The environments a Machine is currently working in. This list extends the automatically detected environments. Is needed to determine, which env profiles are currently active.   |
 ||
-| `messaging` `.serverAddress` | `""` | String | see: https://github.com/PROCEED-Labs/proceed/wiki/REST,-GraphQL,-MQTT-and-WebSocket-Interface-Overview#enabling-the-mqtt-interface-in-the-engine |
-| `messaging` `.username` | `""` | String | see: https://github.com/PROCEED-Labs/proceed/wiki/REST,-GraphQL,-MQTT-and-WebSocket-Interface-Overview#enabling-the-mqtt-interface-in-the-engine |
-| `messaging` `.password` | `""` | String | see: https://github.com/PROCEED-Labs/proceed/wiki/REST,-GraphQL,-MQTT-and-WebSocket-Interface-Overview#enabling-the-mqtt-interface-in-the-engine |
-| `messaging` `.baseTopic` | `""` | String | see: https://github.com/PROCEED-Labs/proceed/wiki/REST,-GraphQL,-MQTT-and-WebSocket-Interface-Overview#enabling-the-mqtt-interface-in-the-engine |
+| `messaging` `.serverAddress` | `""` | String | see [MQTT Configuration](REST,-GraphQL,-MQTT-and-WebSocket-Interface-Overview#enabling-the-mqtt-interface-in-the-engine) |
+| `messaging` `.username` | `""` | String | see [MQTT Configuration](REST,-GraphQL,-MQTT-and-WebSocket-Interface-Overview#enabling-the-mqtt-interface-in-the-engine) |
+| `messaging` `.password` | `""` | String | see [MQTT Configuration](REST,-GraphQL,-MQTT-and-WebSocket-Interface-Overview#enabling-the-mqtt-interface-in-the-engine) |
+| `messaging` `.baseTopic` | `""` | String | see [MQTT Configuration](REST,-GraphQL,-MQTT-and-WebSocket-Interface-Overview#enabling-the-mqtt-interface-in-the-engine)  |
 
 <details>
 <summary>Backup: old values</summary>
@@ -78,9 +78,7 @@ Internal Variables hold a state that is important for the Engine and process exe
 | `user.currentlyLoggedInUser` | User-Id (Number) | _Tasklist_ |  |  |
 
 
-Furthermore, there is a whole bunch of Machine-related information automatically detected and accessible via the [machine module](Machine-Information), e.g. the IP address or the CPUs. 
-
-https://github.com/PROCEED-Labs/proceed/wiki/Machine-Information
+Furthermore, there is a whole bunch of Machine-related information automatically detected and accessible via the [machine module](Machine-Information), e.g. the IP address or the CPUs.
 
 
 
