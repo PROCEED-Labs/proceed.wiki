@@ -1,3 +1,26 @@
+## 07.11
+
+Lucas:
+- Confluence branch improve
+  - TODO: no offline capability
+- Script Editor
+
+Janis:
+- BPMN Editor: Labels for Person- and IT-Ressource
+- TODO: Test for Documentation page
+
+Felipe:
+- Engine: branch for new Code Execution bug fix
+- NeoEngine: error not catched by by anything
+- Instance Execution improved with Panel and Instance List
+- MQTT started, Problem: subcription
+- Dashboard started for Engines
+
+Maxi:
+- sentiment anaylsis
+- Marten BA
+  
+
 ## 28.10.24
 
 Felipe:
