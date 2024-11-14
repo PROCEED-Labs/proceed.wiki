@@ -1,4 +1,41 @@
-## 07.11
+## 14.11.
+
+Lucas:
+- worked on  Script Editor
+  - TODO: Prio with Blocky, Selection at the beginning, convert to JS Editor, no save if blocks are not connected, bugs avoided, filename
+- TODO: Confluence Offline possibilities 
+- TODO: use updateProperties in PropertyPanel for enabling Undo-Redo
+
+Anish:
+- Versioning extended
+- Cron delete job: ENV Variable for API Token, change to POST request
+- Undo-Redo Problem of Property Panel analyzed
+
+Can:
+- Versioning of Configs
+- UI improved
+- PR merged 
+
+Janis:
+- Felipe PR merged
+- Felipe PR Script Execution in Engine
+- UserTask Bug Fix: Drag and Drop too fast
+- Documentation Tests improved, but still a problem
+- UserTasks with HTML
+
+Maxi:
+- User added in Property Panel
+
+Felipe:
+- NeoEngine: Errors are more Semantic
+- MS: storing of Engines
+- logging system pushed to MQTT
+- Machine Dashboard responsive and Tabs for Config
+
+
+
+
+## 07.11.
 
 Lucas:
 - Confluence branch improve
