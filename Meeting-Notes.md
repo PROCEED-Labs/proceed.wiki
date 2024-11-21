@@ -1,3 +1,29 @@
+## 21.11.24
+
+Lucas:
+- Script Editor
+
+Janis:
+- 
+
+Kai:
+
+Anish:
+- react-query
+- db PR
+
+Felipe:
+- Interface for Engine 
+- Network Requests in Script Tasks
+- MQTT Topics
+
+Can:
+- Versionierung
+
+Maxi:
+-Property Panel with responsible and performer
+
+
 ## 14.11.
 
 Lucas:
