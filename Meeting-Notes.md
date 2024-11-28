@@ -1,10 +1,43 @@
+## 28.11.24
+
+Lucas:
+- HTA JSON Transformation: Name parsen: erster Buchstabe groß und Unterstrich weg, in Env-variable zum Deployment auf research
+
+Janis:
+submit buttons in user task editor
+- submit button + problem melden
+- 1 bis n submit buttons, 1 bis n variablen fest setzen
+- Umstellung der engine
+- arrays for check box group
+
+- versions blocking the user task editor
+- PR 
+
+Felipe: 
+- Engines speichern
+- Guests mergen mit normalen Account finished
+- MQTT Queue werden angelegt
+- Welche Daten wo gespeichert: DB, Frontend, Backend
+
+Kai:
+- DB PRs
+  - Problem with E2E-Tests in Engines
+
+Can:
+- Techdata-Server: versions not editable anymore, set as latest
+
+Maxi:
+- worked on adding resources in BPMN via Property Panel
+ 
+
+
 ## 21.11.24
 
 Lucas:
 - Script Editor
 
 Janis:
-- 
+- df
 
 Kai:
 
