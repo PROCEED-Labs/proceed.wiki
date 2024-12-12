@@ -1,3 +1,31 @@
+## 12.12.24
+
+Lucas:
+- new Layout implemented, last changes still to do: clicking instead of hovering for tablet modus
+
+Kai:
+- file manager from anish
+- now behind feature flag
+- Open: Preview deployments, scripts not for windows/linux -> write in node.js, trigger within db not native
+
+Felipe:
+- PRs
+- Engines View added
+
+Can:
+- versioning of config server
+- PR
+
+Janis:
+- PRs and migration
+- eslint problems
+
+Maxi:
+- responsible persons
+
+
+
+
 ## 28.11.24
 
 Lucas:
