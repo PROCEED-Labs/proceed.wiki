@@ -1,3 +1,23 @@
+## 19.12.24
+Lucas:
+- Sider Issue
+- Confluence Update: read about forge apps 
+- ant design icons
+
+Janis:
+- referencing of script tasks
+- TODO: Script only once stored
+
+Kai:
+- PRs
+- TODO: Next Version update
+
+Can:
+- Config Server: worked on PRs 
+
+
+Neuiggkeiten beim UserTk-Editor im Frontend?
+
 ## 12.12.24
 
 Lucas:
