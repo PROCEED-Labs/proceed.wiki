@@ -1,3 +1,26 @@
+## 09.01.24
+
+Lucas:
+- Layout Changes
+- TODO: List View
+
+Maxi:
+- Issue about List Component
+
+Janis:
+- PR for Script Deployment
+- UserTask optimization for storage
+
+Can:
+- config server
+
+Kai & Anish:
+- DB Pipeline PR from Anish
+- Shell Script to Node Script
+- ENV not in Front-End: Kai works on it
+
+
+
 ## 19.12.24
 Lucas:
 - Sider Issue
