@@ -1,3 +1,27 @@
+## 16.01.24
+
+Lucas:
+- worked on List View
+
+Maxi:
+- List components extended
+
+Kai:
+- Env Vars in Frontend
+
+Anish+Kai:
+- Google Cloud Permissions
+- Worked on Pipeline
+
+Can:
+- TD-Server with Catgories
+
+Janis:
+- Script Tasks persistence storage changed
+- PR Reviewed
+- Instance starts 
+
+
 ## 09.01.24
 
 Lucas:
