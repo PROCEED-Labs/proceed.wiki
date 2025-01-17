@@ -12,7 +12,6 @@ For some use cases, we also create specificially compiled versions of the MS.
 
 
 ```
-var a = 1
 // in Backend, e.g. server components
 import env from TODO
 ... env.YYY ...
