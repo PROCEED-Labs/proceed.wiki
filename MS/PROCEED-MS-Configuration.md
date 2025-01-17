@@ -10,6 +10,20 @@ For some use cases, we also create specificially compiled versions of the MS.
 - Env-Variables read at Startup, not stored into the DB
 - the other Settings are stored in the DB (could also be set-up with an initial script within the seeding file)
 
+
+```
+var a = 1
+// in Backend, e.g. server components
+import env from TODO
+... env.YYY ...
+
+
+// in Frontend, e.g. client components
+const env = use(EnvVarsContext);
+
+... env.PROCEED_PUBLIC_YYY ...
+```
+
 ## Environment Variables
 
 See File
@@ -19,6 +33,7 @@ See File
 | PROCEED_PUBLIC_PROCESS_DOCUMENTATION | "TRUE" | String: "TRUE" or "FALSE" |  |
 | PROCEED_PUBLIC_PROCESS_AUTOMATION | "FALSE" | String: "TRUE" or "FALSE" |  |
 | PROCEED_PUBLIC_CONFIG_SERVER | "FALSE" | String: "TRUE" or "FALSE" |  |
+| ONLY_ONE_ORG_SPACE | "" | String: "" (empty: multiple spaces allowed) or "YYY" (name of the space) | TODO, All other Spaces are Hidden in the UI |
 
 
 - MQTT Server
