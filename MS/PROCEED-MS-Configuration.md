@@ -13,14 +13,16 @@ For some use cases, we also create specificially compiled versions of the MS.
 
 ```
 // in Backend, e.g. server components
-import env from TODO
+import { env } from '@/lib/env-vars';
 ... env.YYY ...
 
 
 // in Frontend, e.g. client components
-const env = use(EnvVarsContext);
+const Component = () => {
+  const env = use(EnvVarsContext);
 
-... env.PROCEED_PUBLIC_YYY ...
+  ... env.PROCEED_PUBLIC_YYY ...
+}
 ```
 
 ## Environment Variables
