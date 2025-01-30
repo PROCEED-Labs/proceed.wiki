@@ -1,3 +1,29 @@
+## 30.01.24
+
+Lucas:
+- Script Task Editor: worked on the issue but not finished
+- Process List finished
+- process List
+
+Maxi:
+- Issue separated and Icons adapted
+
+Felipe:
+- Share Dialog: half finished
+- new next, next auth version
+
+Kai und Anish:
+- Github Pipelines for DB
+
+Anish:
+- Transktionen in DBs
+- smaller things in DB
+
+Can:
+- Config Editor Issue
+
+
+
 ## 16.01.24
 
 Lucas:
