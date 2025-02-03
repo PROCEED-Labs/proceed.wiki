@@ -86,6 +86,7 @@ This wiki documents important information about the internal structures and impl
 This section is mainly for backup purposes. It usually links to descriptions of certain aspects of previous versions of the MS or the Engine.
 
 - [Distributed Versioning in the dPMS](Distributed-Versioning-in-the-dPMS)
+- [MSv1: Distributed Monitoring in a dPMS](MSv1:-Distributed-Monitoring-in-a-dPMS)
 - [MSv1: Architecture of the Server and the Desktop Application](Architecture-Server-and-Desktop-App)
 - [MSv1: MS-Server: main Communication Components, Network Ports and Endpoints](MS-Server;-Communication-Components,-Network-Ports-and-Endpoints)
 - [MSv1: MS-Server: Development, Ports and Build](MS-Server;-Development,-Ports-and-Build)
