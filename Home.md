@@ -38,6 +38,40 @@ This wiki documents important information about the internal structures and impl
 - [Configuration Files of the MS and Engine -- not in `config_default.json`](Config-Files)
 
 
+
+## PROCEED Management System
+
+- [Architecture of the Server and the Desktop Application](Architecture-Server-and-Desktop-App)
+- [MS-Server: main Communication Components, Network Ports and Endpoints](MS-Server;-Communication-Components,-Network-Ports-and-Endpoints)
+- [MS-Server: Development, Ports and Build](MS-Server;-Development,-Ports-and-Build)
+- [Source Code Structure, Components and Software Libs](PROCEED-MS-Code-Structure) 
+- [Configuration Values](PROCEED-MS-Configuration)
+- [Responsive Design in PROCEED](Responsive-Design-in-PROCEED)
+
+#### MS Components
+
+- [Storage Structure and Paths](PROCEED-MS-Storage-Structure-and-Data)
+- [BPMN Editor: Generated BPMN, serialized Properties and `processes.json`](BPMN-serialization-and-processes.json)
+- [HTML Editor: generated HTML Code](PROCEED-MS-HTML-Editor)
+- [Source Code Editor: generated JS Code](PROCEED-MS-JS-Editor)
+
+
+#### MS Identity & Access Management
+
+- [IAM Architecture](IAM-Architecture)
+- [Auth0 Setup](Auth0-Setup)
+- [Authorization](Authorization)
+
+### Extensions
+
+- [5thIndustry Applications](5thIndustry)
+
+### Prisma
+- [Prisma Guide](prisma-guide)
+
+
+
+
 ## PROCEED Engine
 
 - [Platform Independence](Cross-Platform-Framework)
@@ -65,36 +99,10 @@ This wiki documents important information about the internal structures and impl
 - [UI Module](PROCEED-Engine-UI-Module)
 
 
+## Backup
 
-## PROCEED Management System
+This section is mainly for backup purposes. It usually links to descriptions of certain aspects of previous versions of the MS or the Engine.
 
-- [Architecture of the Server and the Desktop Application](Architecture-Server-and-Desktop-App)
-- [MS-Server: main Communication Components, Network Ports and Endpoints](MS-Server;-Communication-Components,-Network-Ports-and-Endpoints)
-- [MS-Server: Development, Ports and Build](MS-Server;-Development,-Ports-and-Build)
-- [Source Code Structure, Components and Software Libs](PROCEED-MS-Code-Structure) 
-- [Configuration Values](PROCEED-MS-Configuration)
-- [Responsive Design in PROCEED](Responsive-Design-in-PROCEED)
+- [Distributed Versioning in the dPMS](Distributed-Versioning-in-the-dPMS)
+- [MS - Vue Component: Architecture of the ProcessForm Components](Architecture-of-the-ProcessForm-Components)
 
-#### MS Components
-
-- [Storage Structure and Paths](PROCEED-MS-Storage-Structure-and-Data)
-- [BPMN Editor: Generated BPMN, serialized Properties and `processes.json`](BPMN-serialization-and-processes.json)
-- [HTML Editor: generated HTML Code](PROCEED-MS-HTML-Editor)
-- [Source Code Editor: generated JS Code](PROCEED-MS-JS-Editor)
-
-#### Vue Components
-
-- [Vue Component: Architecture of the ProcessForm Components](Architecture-of-the-ProcessForm-Components)
-
-#### MS Identity & Access Management
-
-- [IAM Architecture](IAM-Architecture)
-- [Auth0 Setup](Auth0-Setup)
-- [Authorization](Authorization)
-
-### Extensions
-
-- [5thIndustry Applications](5thIndustry)
-
-### Prisma
-- [Prisma Guide](prisma-guide)
