@@ -38,33 +38,18 @@ This wiki documents important information about the internal structures and impl
 - [Configuration Files of the MS and Engine -- not in `config_default.json`](Config-Files)
 
 
-
 ## PROCEED Management System
 
 - [Code Structure and Software Libs](PROCEED-MSv2-Code-Structure) 
+- [Database: Prisma Guide](prisma-guide)
 - [Configuration Values](PROCEED-MS-Configuration)
 - [Responsive Design in PROCEED](Responsive-Design-in-PROCEED)
 
-#### MS Components
+#### MS Core and Components
 
-- [Storage Structure and Paths](PROCEED-MS-Storage-Structure-and-Data)
-- [BPMN Editor: Generated BPMN, serialized Properties and `processes.json`](BPMN-serialization-and-processes.json)
 - [HTML Editor: generated HTML Code](PROCEED-MS-HTML-Editor)
-- [Source Code Editor: generated JS Code](PROCEED-MS-JS-Editor)
-
-
-#### MS Identity & Access Management
-
-- [IAM Architecture](IAM-Architecture)
-- [Auth0 Setup](Auth0-Setup)
-- [Authorization](Authorization)
-
-### Extensions
-
-- [5thIndustry Applications](5thIndustry)
-
-### Prisma
-- [Prisma Guide](prisma-guide)
+- [Identity & Access Management: Architecture](IAM-Architecture)
+- [Identity & Access Management: Authorization](Authorization)
 
 
 
@@ -106,4 +91,9 @@ This section is mainly for backup purposes. It usually links to descriptions of 
 - [MSv1: MS-Server: Development, Ports and Build](MS-Server;-Development,-Ports-and-Build)
 - [MSv1: Code Structure, Components and Software Libs](PROCEED-MS-Code-Structure) 
 - [MSv1: Architecture of the ProcessForm Components](Architecture-of-the-ProcessForm-Components)
+- [MSv1: Storage Structure and Paths](PROCEED-MS-Storage-Structure-and-Data)
+- [MSv1: BPMN Editor: Generated BPMN, serialized Properties and `processes.json`](BPMN-serialization-and-processes.json)
+- [MSv1: Source Code Editor: generated JS Code](PROCEED-MS-JS-Editor)
+- [MSv1: Identity & Access Management: Auth0 Setup](Auth0-Setup)
+- [MSv1: 5thIndustry Applications](5thIndustry)
 
