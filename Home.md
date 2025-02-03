@@ -93,6 +93,7 @@ This section is mainly for backup purposes. It usually links to descriptions of 
 - [MSv1: Architecture of the ProcessForm Components](Architecture-of-the-ProcessForm-Components)
 - [MSv1: Storage Structure and Paths](PROCEED-MS-Storage-Structure-and-Data)
 - [MSv1: BPMN Editor: Generated BPMN, serialized Properties and `processes.json`](BPMN-serialization-and-processes.json)
+- [MSv1: Collaborative Editing](MSv1-Collaborative-Editing)
 - [MSv1: Source Code Editor: generated JS Code](PROCEED-MS-JS-Editor)
 - [MSv1: Identity & Access Management: Auth0 Setup](Auth0-Setup)
 - [MSv1: 5thIndustry Applications](5thIndustry)
