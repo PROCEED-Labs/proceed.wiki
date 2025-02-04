@@ -60,6 +60,7 @@ This wiki documents important information about the internal structures and impl
 - [Component Overview](Components-Overview)
 - [Engine usage, import and build structures](Engine-usage,-import-and-build-structures)
 - [NodeJS Native Part Module System](NodeJS-Native-Part-Module-System)
+- [PROCEED Engine Installation and Setup](PROCEED-Engine-Installation-and-Setup)
 
 
 #### Engine Modules:
