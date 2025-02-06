@@ -1,3 +1,27 @@
+## 06.02.24
+
+Can:
+- DB for Config-Server
+
+Janis:
+- BPMN Editor: Notes
+- Execution View: Start-Stop-Pause und Tokens
+
+Maxi:
+- process list: issues worked on
+- width bug width fixed
+
+Felipe:
+- Share Modal
+- next Release of Next.js prepared: ant design problem
+
+Anish/Kai:
+- DB migration
+- deploy to matrix server
+- pagination 
+
+
+
 ## 30.01.24
 
 Lucas:
