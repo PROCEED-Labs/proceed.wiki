@@ -46,6 +46,7 @@ An Instance in a PROCEED Engine has the following data structure:
       "localStartTime": <number: date-time in ms since 1.1.1970>,
       "localExecutionTime": <number: time in ms>,
       "currentFlowNodeProgress": <number: 0-100>,  //  <-- cleared after FlowNode
+      "actualOwner": ["c0923d63-753f-4c12-a41a-7f6a179ccc83", "e6915b75-ac0e-454a-9ad3-3fae08d5576e"],  //  <-- user ids who work on a usertask
       "intermediateVariablesState": {  // cleared after flow node
         "a": 20
       },
@@ -70,6 +71,7 @@ An Instance in a PROCEED Engine has the following data structure:
       "localStartTime": <number: date-time in ms since 1.1.1970>,
       "localExecutionTime": <number: time in ms>,
       "currentFlowNodeProgress": <number: 0-100>,  //  <-- cleared after FlowNode
+      "actualOwner": ["c0923d63-753f-4c12-a41a-7f6a179ccc83", "e6915b75-ac0e-454a-9ad3-3fae08d5576e"],  //  <-- user ids who work on a usertask
       "intermediateVariablesState": {  // cleared after flow node
         "b": 35
       },
