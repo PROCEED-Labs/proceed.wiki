@@ -1,4 +1,36 @@
-## 06.02.24
+## 13.02.25
+
+Philipp:
+- Einarbeitung in Next
+
+Felipe:
+- Share Modal
+- Engine addable in Admin Panel
+
+Can:
+- Config Server Import and DB
+
+Kai:
+- Nextra update
+- Errors muted from `yarn dev-ms`
+- Github self-hosted Runner
+- CloudSQL order problem
+
+Janis:
+- Editor: Performer Elements in Documentation page
+- Editor: Text Elements improved
+- Editor: Tasks resizeable (OPEN)
+- Instances: Execution
+
+Anish:
+- github pipeline deploy schema
+
+Maxi:
+- UserTasks withh Performers
+
+
+
+## 06.02.25
 
 Can:
 - DB for Config-Server
