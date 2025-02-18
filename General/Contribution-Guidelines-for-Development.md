@@ -34,6 +34,19 @@ You should create Branches/Pull Requests very often for every little achievement
 ![image](https://github.com/PROCEED-Labs/proceed/assets/70608052/825f8729-1d42-4a65-ad21-439d41ae8ce9)
 
 
+## Changing the Database Schema for Development
+
+The database must be started and setup before the MS is started. So, `yarn dev-ms-db` should run before `yarn dev-ms`. It starts and sets up a docker-based Postgres database with the [prisma schema of the main branch](https://github.com/PROCEED-Labs/proceed/tree/main/src/management-system-v2/prisma).
+
+>  `yarn dev-ms-db`: 1. starts the docker container with postgres; 2. creates _default db_ "proceed_db" if not existing; 3. applies schema from "main" branch to default db; 4. writes the database URL of the _default db_ (or of the _branch db_ if existing, see later) into the .env file
+
+If you want to develop a new feature that **does not require to change the database schema**, you create a new branch and just use the previous commands. This uses the database schema of _main_ inside the branch: `yarn install --ignore-engines` (if new dependencies), `yarn dev-ms-db`, `yarn dev-ms`
+
+
+If you want to develop a new feature **that requires to change the database schema**, you ...
+
+ 
+
 ## Feature Flags
 
 In order to enable Trunk Based Development, we make use of Feature Flags. They are simple _Booleans_ collected in our `/FeatureFlags.js` file, that enable/disable certain features in our system (with simple `if`-statements). We use these flags to avoid long-lasting feature branches. They allow the developer to push not-yet-finished development code to the `main`-branch, which is not active, since the code is inside a deactivated if-statement for the feature flag. 
