@@ -1,3 +1,24 @@
+## 20.02.25
+
+Felipe:
+- not yet so much, just smaller improvements
+
+Maxi:
+- performer and responsible party nearly finished
+
+Janis:
+- Editor: custom changes
+
+Philipp:
+- favicon for docs
+
+Anish:
+- db pipeline: staging
+- export improved
+- improved started
+- db local deployment Repo?
+
+
 ## 13.02.25
 
 Philipp:
