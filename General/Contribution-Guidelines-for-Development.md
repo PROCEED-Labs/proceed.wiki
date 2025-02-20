@@ -49,7 +49,7 @@ If you want to develop a new feature **that requires to change the database sche
 1. change db schema in [`schema.prisma`](https://github.com/PROCEED-Labs/proceed/blob/main/src/management-system-v2/prisma/schema.prisma) and add default values if you change an existing table (`@default( ... )`)
 1. run `yarn dev-ms-db-new-structure --name "new column name added"` to create a new branch db, [apply the new schema and create a migration history](https://www.prisma.io/docs/orm/prisma-migrate/getting-started)
 
-> `yarn dev-ms-db-new-structure --name "new column name added"`: 1. starts a docker container with a Postgres DB (if not already started); 2. creates new branch-db "proceed_db_\<branch-name\>"  (if not yet existing); 3. applies the changed schema to the branch db and creates a migration history with the string comment; 4. writes the database URL of the branch into the MS `.env` file
+> `yarn dev-ms-db-new-structure < --name "new column name added" >`: 1. starts a docker container with a Postgres DB (if not already started); 2. creates new branch-db "proceed_db_\<branch-name\>"  (if not yet existing); 3. applies the changed schema to the branch db and creates a migration history with the string comment; 4. writes the database URL of the branch into the MS `.env` file
 
 > _Optional_ `yarn dev-ms-db-generate`: for generating the [typescript types](https://www.prisma.io/docs/orm/reference/prisma-cli-reference#generate) (usually auto-executed with `yarn install` or `prisma migrate`)
 
