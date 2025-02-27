@@ -1,3 +1,31 @@
+## 27.02.2025
+
+Anish:
+- Import: started
+- new process with user-defined ID
+- ci pipeline finished, not yet merged
+- db local deployment: build into script
+- dev-ms-db not in branch if not in main
+
+Felipe:
+- share modal e2e tests
+- MS Engines usuable for all spaces
+- PR reviewed
+- network communication with engine simplified 
+
+Philipp:
+- work into the MS automation
+
+
+Janis:
+- Tasklist
+  - TODO: variables do not yet work
+- merge requests: share modal
+- Execution View: Tokens
+- new editor elements (perfomers) in preview with label and color
+
+
+
 ## 20.02.25
 
 Felipe:
