@@ -37,7 +37,21 @@ See File
 | ONLY_ONE_ORG_SPACE | "" | String: "" (empty: multiple spaces allowed) or "YYY" (name of the space) | TODO, All other Spaces are Hidden in the UI |
 
 
+MS_ENABLED_RESOURCES=['Process', 'Folder', 'GanttChart']
+
 - MQTT Server
+
+## System Settings
+
+
+PROCEED_PUBLIC_PROCESS_DOCUMENTATION -> Unter-Einstellungen: 'Process', 'Folder', 'GanttChart'
+- weitere einstellungen
+
+- wie werden Funktionlitäten/Resourcen aktiivert oder deaktiviert?
+- wie handhaben wir unter-einstellungen
+- sollten wir wirklich zw. env- und system-variablen unterscheiden? wieso? -> oder gleich?
+
+ Resourcen src/management-system-v2/lib/ability/caslAbility.ts
 
 
 
