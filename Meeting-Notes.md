@@ -1,3 +1,29 @@
+## 06.03.2025
+
+Janis:
+- Tasklist Bug Fixes
+
+Felipe:
+- deleted Guest if not active anymore
+  - TODO: hint that user does not exist anymore - please log in with a user account to avoid data loss.
+- Script Editor improved
+
+Can:
+- Config-Server
+
+Anish:
+- Import Dialog
+- TODO: deployment pipeline
+
+Kai:
+- Feature Flags
+
+Philipp:
+- Documentation neu angefangen
+- Process List
+
+
+
 ## 27.02.2025
 
 Anish:
