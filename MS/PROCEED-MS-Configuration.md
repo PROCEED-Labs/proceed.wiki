@@ -35,6 +35,8 @@ See File
 | PROCEED_PUBLIC_PROCESS_AUTOMATION | "FALSE" | String: "TRUE" or "FALSE" |  |
 | PROCEED_PUBLIC_CONFIG_SERVER | "FALSE" | String: "TRUE" or "FALSE" |  |
 | ONLY_ONE_ORG_SPACE | "" | String: "" (empty: multiple spaces allowed) or "YYY" (name of the space) | TODO, All other Spaces are Hidden in the UI |
+| --- |
+| SCHEDULER_TIMEOUT | "0 3 * * *" | String with cron values | Sets the time when the [Scheduler](PROCEED-MS-Scheduler) must run. Default: every day at 3am. |
 
 
 MS_ENABLED_RESOURCES=['Process', 'Folder', 'GanttChart']
