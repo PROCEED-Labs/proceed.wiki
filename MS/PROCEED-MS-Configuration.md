@@ -37,6 +37,8 @@ See File
 | ONLY_ONE_ORG_SPACE | "" | String: "" (empty: multiple spaces allowed) or "YYY" (name of the space) | TODO, All other Spaces are Hidden in the UI |
 | --- |
 | SCHEDULER_TIMEOUT | "0 3 * * *" | String with cron values | Sets the time when the [Scheduler](PROCEED-MS-Scheduler) must run. Default: every day at 3am. |
+| SCHEDULER_JOB_DELETE_INACTIVE_GUESTS | 30 | Days as Integer | The timeout for deleting inactive guest accounts. |
+| SCHEDULER_JOB_DELETE_OLD_ARTIFACTS | 7 | Days as Integer | The timeout for deleting artifacts with a ref counter of 0.  |
 
 
 MS_ENABLED_RESOURCES=['Process', 'Folder', 'GanttChart']
