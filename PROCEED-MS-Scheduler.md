@@ -9,4 +9,4 @@ By default, the Scheduler runs once a day at 3am.
   - [ ] create scheduler job for deleting old Aartefacts with ref counter == 0, default value of 7 days after counter gets 0
 
 
-modularitätsproblem
+modularitätsproblem: http endpunkte
