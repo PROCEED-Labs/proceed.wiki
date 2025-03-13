@@ -1,3 +1,33 @@
+## 13.03.2025
+
+Janis:
+- User-Task: rendering of HTML also on MS with helper module
+- User Tasks with Milestones
+- Tasklist with Assignment
+
+Felipe:
+- Script Tasks: Blockly Editor read-only
+  - eventuell keine react-lib, sondern Blockly selbst einbinden
+
+Anish:
+- Import functionality bugs
+- Template started: open questions
+- docker-compose file and deployment reorganized
+
+Philipp:
+- Quick Start Guide
+
+Can:
+- DB for Config Server
+- Categories for Environments
+- smaller things for config server
+
+Kai:
+- PRs
+- TypeScript rewrite
+- old MS to new branch
+
+
 ## 06.03.2025
 
 Janis:
