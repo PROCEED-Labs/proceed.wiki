@@ -21,7 +21,7 @@ This wiki documents important information about the internal structures and impl
 - [CI/CD: Environments, Servers, MS Systems and Deployment Pipeline](Environments,-Servers,-MS-Systems-and-Deployment-Pipeline)
 - [BPMN process serialization to XML: Working with XML and XSD files](PROCEED-working-with-xsd-files) 
 - [Working with BPMN in PROCEED: bpmn‐js, diagram‐js, bpmn‐moddle](Working-with-BPMN-in-PROCEED-‐-bpmn‐js,-diagram‐js,-bpmn‐moddle)
-- [How the processes are versioned](https://docs.proceed-labs.org/concepts/versioning/)
+
 ---
 - [Origin and History of the PROCEED System](History-of-PROCEED)
 - [Meeting Notes from our Weekly Meetings](Meeting-Notes)
@@ -36,13 +36,14 @@ This wiki documents important information about the internal structures and impl
 - [API/Interface: Interface and Structure of the Process File and its related Artifacts]([API]-Interface-and-Structure-of-the-Process-File-and-its-related-Artifacts)
 - [API/Interface: Common Functionality on Engine and MS (Config, Logging, Machine, Evaluation)]([API]-Common-Functionality)
 - [Configuration Files of the MS and Engine -- not in `config_default.json`](Config-Files)
+- [Process Validation Rules (for Import, Style Guide and Deployment)](Process-Validation-Rules-(for-Import,-Style-Guide-and-Deployment))
 
 
 ## PROCEED Management System
 
 - [Code Structure and Software Libs](PROCEED-MSv2-Code-Structure) 
 - [Database: Prisma Guide](prisma-guide)
-- [Configuration Values](PROCEED-MS-Configuration)
+- [Configuration Values](MS:-Configuration)
 - [Responsive Design in PROCEED](Responsive-Design-in-PROCEED)
 
 #### MS Core and Components
@@ -50,7 +51,7 @@ This wiki documents important information about the internal structures and impl
 - [HTML Editor: generated HTML Code](PROCEED-MS-HTML-Editor)
 - [Identity & Access Management: Architecture](IAM-Architecture)
 - [Identity & Access Management: Authorization](Authorization)
-- [Scheduler: Triggering Actions after a Defined Timeout](PROCEED-MS-Scheduler)
+- [Scheduler: Triggering Actions after a Defined Timeout](MS:-Scheduler)
 
 
 
