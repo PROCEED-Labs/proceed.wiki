@@ -41,17 +41,17 @@ This wiki documents important information about the internal structures and impl
 
 ## PROCEED Management System
 
-- [Code Structure and Software Libs](PROCEED-MSv2-Code-Structure) 
-- [Database: Prisma Guide](prisma-guide)
-- [Configuration Values](MS:-Configuration)
-- [Responsive Design in PROCEED](Responsive-Design-in-PROCEED)
+- [Code Structure and Software Libs](MS-Code-Structure) 
+- [Database: Prisma Guide](MS-Prisma-Guide)
+- [Configuration Values](MS-Configuration)
+- [Responsive Design in PROCEED](MS-Responsive-Design-in-PROCEED)
 
 #### MS Core and Components
 
-- [HTML Editor: generated HTML Code](PROCEED-MS-HTML-Editor)
-- [Identity & Access Management: Architecture](IAM-Architecture)
-- [Identity & Access Management: Authorization](Authorization)
-- [Scheduler: Triggering Actions after a Defined Timeout](MS:-Scheduler)
+- [HTML Editor: generated HTML Code](MS-HTML-Editor)
+- [Identity & Access Management: Architecture](MS-IAM-Architecture)
+- [Identity & Access Management: Authorization](MS-Authorization)
+- [Scheduler: Triggering Actions after a Defined Timeout](MS-Scheduler)
 
 
 
