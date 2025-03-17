@@ -19,6 +19,7 @@ In the following, there are multiple validation rules. A process can either comp
 | `only-supported-executable-elements` | Because PROCEED only allows specific BPMN elements for execution, this rule checks whether only supported BPMN elements are used. (**TODO: Link to list of supported executable elements**)  |  |  | X |  |
 | `has-at-least-one-untyped-or-one-other-supported-start-event` | Check if there is at least one supported start event. Process starts without Start Events are not yet supported. There can be multiple _untyped_ Start Events which will all get a token if the process is started. |  |  | X |  |
 | `has-exactly-one-untyped-start-event` | Checks if only one _untyped_ Start Event exists. Other Start Event types can still be present. |  |  |  | X |
+| `end-events` | Checks if all Flow Nodes (Activities, GW, Events) have outgoing sequence flow but End Events. If this rule is not activated, the running tokens are not consumed and go into the PAUSED mode.  |  |  |  | X |
 | `all-activities-are-typed` | Checks if all existing activities have a type. If this rule is not activated, untyped activities are skipped during execution. |  |  |  | X |
 | `all-user-tasks-have-a-ui-descriptions` | Checks if all User Tasks have a UI/HTML that can be shown in the Tasklist.  |  |  | X |  |
 | `all-user-tasks-are-assigned` | Checks if all User Tasks are assigned to at least one User or a Role. If this rule is not activated, all unassigned User Tasks can be viewed  by activating the filter in the Tasklist. |  |  |  | X |
