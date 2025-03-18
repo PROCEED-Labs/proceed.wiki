@@ -12,6 +12,8 @@ In the following, there are multiple validation rules. A process can either comp
 | |
 | |
 | `gateways-either-have-multiple-incoming-or-outgoing-flows` | Gateways can either only have one incoming and multiple outgoing sequence flow <br>OR<br> multiple incoming and one outgoing sequence flow. |  |  |  |  | X |
+| `activities-without-multiple-incoming-sequence-flows` | Activities (Tasks or Subprocesses) are not allowed to have multiple incoming Sequence Flows. |  |  |  |  | X |
+| `activities-without-multiple-outgoing-sequence-flows` | Activities (Tasks or Subprocesses) are not allowed to have multiple outgoing Sequence Flows. |  |  |  |  | X |
 | |
 | |
 | |
