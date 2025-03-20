@@ -1,3 +1,33 @@
+## 20.03.2025
+
+Maxi:
+- many adaption for process list - worked on all issue
+
+Felipe:
+- Blockly: new Blocks
+
+Can:
+- Config-Server with smaller adaptions: categories
+
+Janis:
+- User-Task: Offline usage
+
+Philipp:
+- Docu: Quick Start
+
+Kai:
+- old MS on branch and deleted on main
+- License list
+- github pipeline problem: connecting cloud run to cloud sql
+
+Anish:
+- github pipeline problem: connecting cloud run to cloud sql
+- Template View: same table, some issue points open
+- Import Issues
+
+
+
+
 ## 13.03.2025
 
 Janis:
