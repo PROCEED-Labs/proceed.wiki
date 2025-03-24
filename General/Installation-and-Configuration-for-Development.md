@@ -92,9 +92,9 @@ It is possible to start PROCEED without an `.env` file. In that case hardcoded d
 ## Installation und Start of the PROCEED Systems
 
 Install and run all software how it is described in the [README](https://github.com/PROCEED-Labs/proceed) file of the project. Usually this involves:
-- `yarn global add node-gyp && yarn install --ignore-engines`: installs the dependencies, you need an internet connection for this
+- `yarn global add node-gyp && yarn install`: installs the dependencies, you need an internet connection for this
 - `yarn dev`: start of the PROCEED Engine in dev mode
-- `yarn dev-ms`: start of the PROCEED Management System in dev mode
+- `yarn dev-ms-db`, then `yarn dev-ms`: start of the PROCEED Management System in dev mode
 
 
 
