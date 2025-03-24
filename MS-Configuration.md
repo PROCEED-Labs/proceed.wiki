@@ -41,8 +41,11 @@ See File
 | MAILSERVER_MAILADDRESS_GENERAL | "" | String | The mail address for the general, administrative, user-independent mails of the MS. E.g. "no-reply@proceed-labs.org" for registration mails. |
 | MAILSERVER_MAILPASSWORD_GENERAL | "" | String | The password for the general mail address of the MS.|
 | --- |
-| MAILSERVER_URL | "" | String | The URL of the SMTP server to send mails. |
-| ONLY_ONE_ORG_SPACE | "" | String: "" (empty: multiple spaces allowed) or "YYY" (name of the space) | TODO, All other Spaces are Hidden in the UI |
+| IAM_ACTIVE | "TRUE" | Boolean: "TRUE" or "FALSE" | Activates the identity and access management, so that 1. users can register and login, 2. organizations with multiple users and roles/rights can be created. If deactivated (false), resources like processes are created under the default user "Admin". |
+| IAM_LOGIN_MAIL_ACTIVE | "FALSE" | Boolean: "TRUE" or "FALSE" | Activates that users can login and register via mail. (Mail server settings must be set.) |
+| IAM_LOGIN_USER_PASSWORD_ACTIVE | "TRUE" | Boolean: "TRUE" or "FALSE | Activates that users can login and register via username and password. |
+| IAM_PERSONAL_SPACES_ACTIVE | "TRUE" | Boolean: "TRUE" or "FALSE | Activates that users have their own personal space. (Besides being in multiple organizational spaces.) |
+| IAM_ONLY_ONE_ORGANIZATIONAL_SPACE | "FALSE" | Boolean: "TRUE" or "FALSE" | Only one Organizational Space is allowed in PROCEED MS. (Also no Personal Spaces.) This is useful for local deployment in a company. The organization information is defined in a seed file. It is not possible to switch to another Space. |
 | --- |
 | SCHEDULER_TOKEN |  | String | A unique, secret token that the scheduler uses for triggering the tasks from outside. Main reason: for the cloud deployment, the scheduler is external and needs to trigger the tasks from outside.  |
 | SCHEDULER_INTERVAL | "0 3 * * *" | String with cron values | Sets the time when the [Scheduler](PROCEED-MS-Scheduler) must run. Default: every day at 3am. |
