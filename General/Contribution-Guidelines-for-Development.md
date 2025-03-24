@@ -61,7 +61,7 @@ If you go back from main to you feature branch with the changed schema, just use
 
 After you finished your development, use `yarn dev-ms-db-delete` on the feature branch to delete the development database. 
 
-> `yarn dev-ms-db-delete <--all | --branch <branch-name> >`:  1. starts a docker container with a Postgres DB (if not already started); 2. deleted the development database of he current branch. If option `--all` or `--branch <name>` is given, the command deletes all development databases of all branches or of the specific branch.
+> `yarn dev-ms-db-delete <--all | --branch <branch-name> >`:  1. starts a docker container with a Postgres DB (if not already started); 2. if no options are given, the command deletes the development database of the current branch. If option `--all` _or_ `--branch <name>` is given, the command deletes all development databases of all branches _or_ of the specific branch.
  
 
 ## Feature Flags
