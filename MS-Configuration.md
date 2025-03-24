@@ -43,9 +43,9 @@ See File
 | --- |
 | PROCEED_PUBLIC_IAM_ACTIVE | "FALSE" | Boolean: "TRUE" or "FALSE" | Activates the identity and access management, so that 1. users can register and login, 2. organizations with multiple users and roles/rights can be created. If deactivated (false), resources like processes are created under the default user "Admin". |
 | PROCEED_PUBLIC_IAM_LOGIN_MAIL_ACTIVE | "FALSE" | Boolean: "TRUE" or "FALSE" | Activates that users can login and register via mail. (Mail server settings must be set.) |
-| PROCEED_PUBLIC_IAM_LOGIN_USER_PASSWORD_ACTIVE | "TRUE" | Boolean: "TRUE" or "FALSE | Activates that users can login and register via username and password. |
-| PROCEED_PUBLIC_IAM_PERSONAL_SPACES_ACTIVE | "TRUE" | Boolean: "TRUE" or "FALSE | Activates that users have their own personal space. (Besides being in multiple organizational spaces.) |
-| PROCEED_PUBLIC_IAM_ONLY_ONE_ORGANIZATIONAL_SPACE | "FALSE" | Boolean: "TRUE" or "FALSE" | Only one Organizational Space is allowed in PROCEED MS. (Also no Personal Spaces.) This is useful for local deployment in a company. The organization information is defined in a seed file. It is not possible to switch to another Space. |
+| PROCEED_PUBLIC_ IAM_LOGIN_USER_PASSWORD_ACTIVE | "TRUE" | Boolean: "TRUE" or "FALSE | Activates that users can login and register via username and password. |
+| PROCEED_PUBLIC_ IAM_PERSONAL_SPACES_ACTIVE | "TRUE" | Boolean: "TRUE" or "FALSE | Activates that users have their own personal space. (Besides being in multiple organizational spaces.) |
+| PROCEED_PUBLIC_ IAM_ONLY_ONE_ORGANIZATIONAL_SPACE | "FALSE" | Boolean: "TRUE" or "FALSE" | Only one Organizational Space is allowed in PROCEED MS. (Also no Personal Spaces.) This is useful for local deployment in a company. The organization information is defined in a seed file. It is not possible to switch to another Space. |
 | --- |
 | SCHEDULER_TOKEN |  | String | A unique, secret token that the scheduler uses for triggering the tasks from outside. Main reason: for the cloud deployment, the scheduler is external and needs to trigger the tasks from outside.  |
 | SCHEDULER_INTERVAL | "0 3 * * *" | String with cron values | Sets the time when the [Scheduler](PROCEED-MS-Scheduler) must run. Default: every day at 3am. |
