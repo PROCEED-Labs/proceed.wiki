@@ -40,6 +40,7 @@ You should create Branches/Pull Requests very often for every little achievement
 
 The database must be started and setup before the MS is started. So, `yarn dev-ms-db` should run before `yarn dev-ms`. It starts and sets up a docker-based Postgres database with the [prisma schema of the main branch](https://github.com/PROCEED-Labs/proceed/tree/main/src/management-system-v2/prisma).
 
+> [!NOTE]
 >  `yarn dev-ms-db`: 1. starts a docker container with a Postgres DB (if not already started); 2. creates the _default db_ `proceed_db` (if not already existing); 3. optional: if on _main_, applies [the table schema](https://github.com/PROCEED-Labs/proceed/blob/main/src/management-system-v2/prisma/schema.prisma) from the _main_ branch to the _default db_; 4. writes the database URL of the _default db_ into the MS `.env` file
 
 
@@ -51,8 +52,10 @@ If you want to develop a new feature **that requires to change the database sche
 1. change db schema in [`schema.prisma`](https://github.com/PROCEED-Labs/proceed/blob/main/src/management-system-v2/prisma/schema.prisma) and add default values if you change an existing table (`@default( ... )`)
 1. run `yarn dev-ms-db-new-structure --name "new column name added"` to create a new branch db, [apply the new schema and create a migration history](https://www.prisma.io/docs/orm/prisma-migrate/getting-started)
 
+> [!NOTE]
 > `yarn dev-ms-db-new-structure < --name "new column name added" >`: 1. starts a docker container with a Postgres DB (if not already started); 2. creates new branch-db "proceed_db_\<branch-name\>"  (if not yet existing); 3. applies the changed schema to the branch db and creates a migration history with the string comment; 4. writes the database URL of the branch into the MS `.env` file
 
+> [!NOTE]
 > _Optional_ `yarn dev-ms-db-generate`: for generating the [typescript types](https://www.prisma.io/docs/orm/reference/prisma-cli-reference#generate) (usually auto-executed with `yarn install` or `prisma migrate`)
 
 **Problem**: if we want to go back to the _main_ branch, it does not automatically change the db because the branch db URL is written into the .env file which is not versioned by git. To use the main db again, use `yarn dev-ms-db` which writes the main/default db URL into the MS `.env` file. This works also, if you are still on the feature branch.
@@ -61,6 +64,7 @@ If you go back from main to you feature branch with the changed schema, just use
 
 After you finished your development, use `yarn dev-ms-db-delete` on the feature branch to delete the development database. 
 
+> [!NOTE]
 > `yarn dev-ms-db-delete <--all | --branch <branch-name> >`:  1. starts a docker container with a Postgres DB (if not already started); 2. if no options are given, the command deletes the development database of the current branch. If option `--all` _or_ `--branch <name>` is given, the command deletes all development databases of all branches _or_ of the specific branch.
  
 
