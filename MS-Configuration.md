@@ -31,9 +31,17 @@ See File
 
 | Config Key | Default Value | Type and Values | Explanation|
 | --- | --- | --- | --- |
-| PROCEED_PUBLIC_PROCESS_DOCUMENTATION | "TRUE" | String: "TRUE" or "FALSE" |  |
-| PROCEED_PUBLIC_PROCESS_AUTOMATION | "FALSE" | String: "TRUE" or "FALSE" |  |
-| PROCEED_PUBLIC_CONFIG_SERVER | "FALSE" | String: "TRUE" or "FALSE" |  |
+| PROCEED_PUBLIC_PROCESS_DOCUMENTATION | "TRUE" | Boolean: "TRUE" or "FALSE" |  |
+| PROCEED_PUBLIC_PROCESS_AUTOMATION | "FALSE" | Boolean: "TRUE" or "FALSE" |  |
+| PROCEED_PUBLIC_CONFIG_SERVER | "FALSE" | Boolean: "TRUE" or "FALSE" |  |
+| --- |
+| PROCEED_PUBLIC_MAILSERVER_ACTIVE | "FALSE" | Boolean: "TRUE" or "FALSE" | Activates the possibility for using a mail server in PROCEED (if the connection settings are correct). |
+| MAILSERVER_URL | "" | String | The URL of the SMTP server to send mails. |
+| MAILSERVER_PORT | "465" | Number | The PORT of the SMTP server to send mails. We use SMTP with encryption to connect to the mail server. |
+| MAILSERVER_MAILADDRESS_GENERAL | "" | String | The mail address for the general, administrative, user-independent mails of the MS. E.g. "no-reply@proceed-labs.org" for registration mails. |
+| MAILSERVER_MAILPASSWORD_GENERAL | "" | String | The password for the general mail address of the MS.|
+| --- |
+| MAILSERVER_URL | "" | String | The URL of the SMTP server to send mails. |
 | ONLY_ONE_ORG_SPACE | "" | String: "" (empty: multiple spaces allowed) or "YYY" (name of the space) | TODO, All other Spaces are Hidden in the UI |
 | --- |
 | SCHEDULER_TOKEN |  | String | A unique, secret token that the scheduler uses for triggering the tasks from outside. Main reason: for the cloud deployment, the scheduler is external and needs to trigger the tasks from outside.  |
