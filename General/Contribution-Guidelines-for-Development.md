@@ -34,6 +34,8 @@ You should create Branches/Pull Requests very often for every little achievement
 ![image](https://github.com/PROCEED-Labs/proceed/assets/70608052/825f8729-1d42-4a65-ad21-439d41ae8ce9)
 
 
+
+
 ## Changing the Database Schema for Development
 
 The database must be started and setup before the MS is started. So, `yarn dev-ms-db` should run before `yarn dev-ms`. It starts and sets up a docker-based Postgres database with the [prisma schema of the main branch](https://github.com/PROCEED-Labs/proceed/tree/main/src/management-system-v2/prisma).
@@ -41,7 +43,7 @@ The database must be started and setup before the MS is started. So, `yarn dev-m
 >  `yarn dev-ms-db`: 1. starts a docker container with a Postgres DB (if not already started); 2. creates the _default db_ `proceed_db` (if not already existing); 3. optional: if on _main_, applies [the table schema](https://github.com/PROCEED-Labs/proceed/blob/main/src/management-system-v2/prisma/schema.prisma) from the _main_ branch to the _default db_; 4. writes the database URL of the _default db_ into the MS `.env` file
 
 
-If you want to develop a new feature that **does not require to change the database schema**, you create a new branch and just use the previous commands. This uses the database schema of _main_ inside the new branch: `yarn install --ignore-engines` (if new dependencies), `yarn dev-ms-db`, `yarn dev-ms`
+If you want to develop a new feature that **does not require to change the database schema**, you create a new branch and just use the previous commands. This uses the database schema of _main_ inside the new branch: `yarn install` (if new dependencies), `yarn dev-ms-db`, `yarn dev-ms`
 
 
 If you want to develop a new feature **that requires to change the database schema**, you do not want to change the schema of the _default db_ because this would change the database of the _main_ branch. And this would lead to database inconsistencies if you change back and forth between _main_ and branches with a changed schema. Therefore, after creating a new branch, to change the database structure you have to:
