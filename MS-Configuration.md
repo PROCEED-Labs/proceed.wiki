@@ -1,16 +1,24 @@
 The Management System (MS) can be configured in multiple ways:
-- **Environment Variables:** 
-- **Pre-Defined System Settings:** 
-- **Pre-Defined Personal Space Settings:**
-- **Pre-Defined Organizational Space Settings:**
+- **Environment Variables** and **System Settings**: are used to configure the complete MS system by System Administrators
+- **Personal Space Settings:** are used to configure Personal User Spaces
+- **Organizational Space Settings:** are used to configure Organizational/Company Spaces
 
+## Environment Variables and System Settings
 
-For some use cases, we also create specificially compiled versions of the MS. 
+_Environment Variables_ are given to the MS at Startup. So, they are read in only once at Startup and their value is then transferred/stored into the database.
+_System Settings_ are the **same** settings but in the UI of the admin dashboard. They are read in from the DB (which maybe already have been initially set by the Environment Variables) and can be set by a System Administrator also at runtime.
 
-- Env-Variables read at Startup, not stored into the DB
-- the other Settings are stored in the DB (could also be set-up with an initial script within the seeding file)
+### Set Environment Variables 
 
+Environment Variables can be set in multiple ways:
+- on the command line with the Node.js start
+- in docker with `-e` or in docker compose
+- with `.env` files 
 
+### Read Env/System Settings in the Frontend
+
+There are situation where the frontend changes based on settings of the MS. For example, the execution views will not be shown if it is not activated. To read in the settings in the frontend, us the following code:
+ 
 ```
 // in Backend, e.g. server components
 import { env } from '@/lib/env-vars';
@@ -25,9 +33,7 @@ const Component = () => {
 }
 ```
 
-## Environment Variables
-
-See File
+### Configurable Values of Environment Variables and System Settings
 
 | Config Key | Default Value | Type and Values | Explanation|
 | --- | --- | --- | --- |
@@ -36,16 +42,16 @@ See File
 | PROCEED_PUBLIC_CONFIG_SERVER | "FALSE" | Boolean: "TRUE" or "FALSE" |  |
 | --- |
 | PROCEED_PUBLIC_MAILSERVER_ACTIVE | "FALSE" | Boolean: "TRUE" or "FALSE" | Activates the possibility for using a mail server in PROCEED (if the connection settings are correct). |
-| MAILSERVER_URL | "" | String | The URL of the SMTP server to send mails. |
-| MAILSERVER_PORT | "465" | Number | The PORT of the SMTP server to send mails. We use SMTP with encryption to connect to the mail server. |
-| MAILSERVER_MAILADDRESS_GENERAL | "" | String | The mail address for the general, administrative, user-independent mails of the MS. E.g. "no-reply@proceed-labs.org" for registration mails. |
-| MAILSERVER_MAILPASSWORD_GENERAL | "" | String | The password for the general mail address of the MS.|
+| MAILSERVER_URL | "" | String | The URL of the SMTP server to send mails. <br><br>_Dependencies:_ PROCEED_PUBLIC_MAILSERVER_ACTIVE == true |
+| MAILSERVER_PORT | "465" | Number | The PORT of the SMTP server to send mails. We use SMTP with encryption to connect to the mail server. <br><br>_Dependencies:_ PROCEED_PUBLIC_MAILSERVER_ACTIVE == true |
+| MAILSERVER_MAILADDRESS_GENERAL | "" | String | The mail address for the general, administrative, user-independent mails of the MS. E.g. "no-reply@proceed-labs.org" for registration mails. <br><br>_Dependencies:_ PROCEED_PUBLIC_MAILSERVER_ACTIVE == true |
+| MAILSERVER_MAILPASSWORD_GENERAL | "" | String | The password for the general mail address of the MS. <br><br>_Dependencies:_ PROCEED_PUBLIC_MAILSERVER_ACTIVE == true |
 | --- |
 | PROCEED_PUBLIC_IAM_ACTIVE | "FALSE" | Boolean: "TRUE" or "FALSE" | Activates the identity and access management, so that 1. users can register and login, 2. organizations with multiple users and roles/rights can be created. If deactivated (false), resources like processes are created under the default user "Admin". |
-| PROCEED_PUBLIC_IAM_LOGIN_MAIL_ACTIVE | "FALSE" | Boolean: "TRUE" or "FALSE" | Activates that users can login and register via mail. (Mail server settings must be set.) |
-| PROCEED_PUBLIC_ IAM_LOGIN_USER_PASSWORD_ACTIVE | "TRUE" | Boolean: "TRUE" or "FALSE | Activates that users can login and register via username and password. |
-| PROCEED_PUBLIC_ IAM_PERSONAL_SPACES_ACTIVE | "TRUE" | Boolean: "TRUE" or "FALSE | Activates that users have their own personal space. (Besides being in multiple organizational spaces.) |
-| PROCEED_PUBLIC_ IAM_ONLY_ONE_ORGANIZATIONAL_SPACE | "FALSE" | Boolean: "TRUE" or "FALSE" | Only one Organizational Space is allowed in PROCEED MS. (Also no Personal Spaces.) This is useful for local deployment in a company. The organization information is defined in a seed file. It is not possible to switch to another Space. |
+| PROCEED_PUBLIC_IAM_LOGIN_MAIL_ACTIVE | "FALSE" | Boolean: "TRUE" or "FALSE" | Activates that users can login and register via mail. (Mail server settings must be set.) <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true |
+| PROCEED_PUBLIC_ IAM_LOGIN_USER_PASSWORD_ACTIVE | "TRUE" | Boolean: "TRUE" or "FALSE | Activates that users can login and register via username and password. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true |
+| PROCEED_PUBLIC_ IAM_PERSONAL_SPACES_ACTIVE | "TRUE" | Boolean: "TRUE" or "FALSE | Activates that users have their own personal space. (Besides being in multiple organizational spaces.) <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true |
+| PROCEED_PUBLIC_ IAM_ONLY_ONE_ORGANIZATIONAL_SPACE | "FALSE" | Boolean: "TRUE" or "FALSE" | Only one Organizational Space is allowed in PROCEED MS. (Also no Personal Spaces.) This is useful for local deployment in a company. The organization information is defined in a seed file. It is not possible to switch to another Space. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true |
 | --- |
 | SCHEDULER_TOKEN |  | String | A unique, secret token that the scheduler uses for triggering the tasks from outside. Main reason: for the cloud deployment, the scheduler is external and needs to trigger the tasks from outside.  |
 | SCHEDULER_INTERVAL | "0 3 * * *" | String with cron values | Sets the time when the [Scheduler](PROCEED-MS-Scheduler) must run. Default: every day at 3am. |
