@@ -5,8 +5,10 @@ The Management System (MS) can be configured in multiple ways:
 
 ## Environment Variables and System Settings
 
-_Environment Variables_ are given to the MS at Startup. So, they are read in only once at Startup and their value is then transferred/stored into the database.
-_System Settings_ are the **same** settings but in the UI of the admin dashboard. They are read in from the DB (which maybe already have been initially set by the Environment Variables) and can be set by a System Administrator also at runtime.
+_Environment Variables_ are given to the MS at Startup. So, they are read in only once at Startup and their value is then (usually) transferred/stored into the database.
+_System Settings_ are the **same** settings but in the UI of the admin dashboard. They are read in from the DB (which maybe already have been initially set by the Environment Variables) and can be set by a System Administrator at runtime.
+
+Once set in the UI, the System Settings are stored persistently in the database with a marker that they have been changed via the UI (in a database column). After a MS restart (which can often happen, either automatically or manually), the "new" Environment Variables are not used if a System Administrator has previously set them manually via the UI. (It is still possible that the Environment Variables override existing values for a specific setting in the database if this settings has been set via Environment Variables in a previous MS run.)
 
 ### Set Environment Variables 
 
@@ -16,7 +18,7 @@ Environment Variables can be set in multiple ways:
 - with `.env` files 
 
 > [!IMPORTANT]
-> Because the Environment Variables are read in at start up of the MS and written into the DB, this can override existing settings which may have previously set in the database via the system admin UI.  
+> Because the Environment Variables are read in at start up of the MS and stored persistently in the database, this could cause conflicts if the setting has been set in a previous run of the MS, because the database is not deleted for a restart. Therefore, the value of the setting is not empty. If the setting has been previously set with Environment Variables, the "new" Environment Variables will override the value. If a System Administrator has set a setting in the UI, the "new" Environment Variables will be discarded.
 
 ### Read Env/System Settings in the Frontend
 
