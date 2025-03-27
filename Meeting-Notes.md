@@ -1,3 +1,36 @@
+## 27.03.2025
+
+Can:
+- SSR with PDFs researched
+- TDS with DB and Caching
+
+Felipe:
+- no-iam realized
+- user-pass-signin
+- in progress: mail-login deactived
+- script task editor
+
+Janis:
+- user tasks: caching of intermediate values
+- Maxi branches: assigning user task
+
+Kai:
+- config server merge
+- pipeline for db and PRs repaired
+
+Philipp:
+- List Issue
+- Documentation
+
+Anish:
+- connect to cloud sql
+- create templates
+- import and export
+- user-id for processes
+
+
+
+
 ## 20.03.2025
 
 Maxi:
