@@ -1,4 +1,4 @@
-There are situation, e.g. during import, editing or deployment, when a process has to be validated. This means, it needs to be checked if every expected element/attribute/behaviour is actually available. 
+There are situation, e.g. during import, editing or deployment, when a process has to be validated. This means, it needs to be checked if every expected element/attribute/behavior is actually available. 
 
 In the following, there are multiple validation rules. A process can either comply with a rule or not comply. Some of the rules are mandatory for a specific functionality and some can be activated on the Settings page by users (optional validation rules). Optional validation rules will not be assessed if not activated.
 
@@ -8,6 +8,8 @@ In the following, there are multiple validation rules. A process can either comp
 | --- | --- | :---: | :---: | :---: | :---: | :---: |
 | `is-xml` | if the checked data is valid XML syntax | X |  | X |  |
 | `is-bpmn` | if the checked data is parsable by bpmn-js | X |  | X |  |
+| `all-linked-artifacts-available` | checks if all linked, external artifacts (pictures, execution instructions, etc.) are a available for a given BPMN file. | X |  |  |  |
+| `all-executable-artifacts-available` | checks if all execution artifacts are a available for a given BPMN file. | x |  | x |  |
 | |
 | |
 | |
