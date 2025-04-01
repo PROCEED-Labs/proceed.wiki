@@ -81,4 +81,24 @@ PROCEED_PUBLIC_PROCESS_DOCUMENTATION -> Unter-Einstellungen: 'Process', 'Folder'
  Resourcen src/management-system-v2/lib/ability/caslAbility.ts
 
 
+## Settings in Personal Spaces
+
+
+- enable/disable Views
+- general settings
+- view-specific settings
+  - Gantt Interpreter
+  - Config: rename Config Server to TDS
+- current browser settings
+
+
+## Settings in Organizational Spaces
+
+spaceName: 'M TDS',
+description: 'M Space for Techdaten-Server ',
+phoneNumber: ' ',
+logo: '/seed-files/mercedes-logo.png', // put logo file into folder /public/seed-files/
+owner: 1,
+
+
 
