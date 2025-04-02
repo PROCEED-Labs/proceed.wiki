@@ -84,12 +84,16 @@ PROCEED_PUBLIC_PROCESS_DOCUMENTATION -> Unter-Einstellungen: 'Process', 'Folder'
 ## Settings in Personal Spaces
 
 
-- enable/disable Views
+
 - general settings
+ - enable/disable Views
+ - Validation Rules
 - view-specific settings
   - Gantt Interpreter
   - Config: rename Config Server to TDS
 - current browser settings
+
+
 
 
 ## Settings in Organizational Spaces
@@ -100,5 +104,31 @@ phoneNumber: ' ',
 logo: '/seed-files/mercedes-logo.png', // put logo file into folder /public/seed-files/
 owner: 1,
 
+
+## User-specific Device Settings
+
+Some view-related settings can be very device-specific. For example, users often don't want to have the same wide table view on a wide screen and a small smartphone. For this reason, some settings are stored in the _localstorage_ of the browser:  
+
+_Original:_
+´´´
+{
+    "icon-view-in-process-list":false,
+    "icon-view-in-user-list":false,
+    "icon-view-in-role-list":false,
+    "columns-in-table-view-process-list":[
+        {"name":"Favorites","width":40},
+        {"name":"Name","width":"auto"},
+        {"name":"Description","width":"auto"},
+        {"name":"Last Edited","width":"auto"}],
+    "role-page-side-panel":{"open":false,"width":300},
+    "user-page-side-panel":{"open":false,"width":300},
+    "process-meta-data":{"open":false,"width":300},
+    "tech-data-open-tree-items":[
+        {   "id":"b24a8db4-5497-4743-bfb3-61ad984f048e",
+            "open":["b24a8db4-5497-4743-bfb3-61ad984f048e|config","bb73f6be-c2c0-435f-9fc8-16ae58f195a3|machine-config","5825ff3c-abe9-49ea-a389-39e979bb51a5|target-config"]
+        }],
+    "tech-data-editor":{"siderOpen":true,"siderWidth":300}
+}
+´´´
 
 
