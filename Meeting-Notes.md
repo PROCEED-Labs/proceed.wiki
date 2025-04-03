@@ -1,3 +1,36 @@
+## 03.04.2025
+
+Felipe:
+- no mail server
+- no iam
+
+Janis:
+- Maxi PRs: copy process to other folder, reviewed
+
+Anish:
+- versions attributes consistent, but still execution problems
+- import to folder
+- export deletes artifacts, import show error if no artificats
+
+Philipp:
+- documentation updated
+
+Kai:
+- config server merge to main
+- delete config server code from main
+- new repo of config server and git revert
+  - problem: no private forks from public repos
+
+Can:
+- PRs from Config Server
+- SSR: 
+  - docuseaur: no pdf generation
+  - mkdoc: pdf generation ony for a spcific theme
+
+
+
+
+
 ## 27.03.2025
 
 Can:
