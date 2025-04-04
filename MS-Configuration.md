@@ -88,10 +88,10 @@ PROCEED_PUBLIC_PROCESS_DOCUMENTATION -> Unter-Einstellungen: 'Process', 'Folder'
 
 
 - profile/space settings: 
-  - firstName, lastName, username, email, _phoneNumber_, _profileImage_ (image), _spaceImage_
-  - spaceName, description, phoneNumber, _contactMail_, _spaceImage_ (logo), _owners_ (owner)
+  - firstName, lastName, username, email, _phoneNumber_, _profileImage_ (image), currency format, time format, - user-specific UI settings: current browser settings RESET Button
  
-- general settings: currency, time, 
+- general settings:  
+ - Org Setting: spaceName, description, _contactPhoneNumber_, _contactMail_, _spaceImage_ (logo), _owners_ (owner) 
  - enable/disable Views
  - Validation Rules
 - view-specific settings
@@ -99,11 +99,15 @@ PROCEED_PUBLIC_PROCESS_DOCUMENTATION -> Unter-Einstellungen: 'Process', 'Folder'
   - Gantt Editor
   - Automation
   - Config Server: rename Config Server to TDS
-- user-specific settings: current browser settings
 
-- Wie werden Space-Einstellungen in Orga-Space genannt?
+
+- Wie werden Space-Einstellungen in Orga-Space genannt? -> Setting, sehen aber meistens nur Admins
+  - Settings für den Personal Space:  Zahnrad in der My Spaces Liste und neben dem Spaces-Auswahl-Dialog oben => gleiche Einstellungen wie für Org-Spaces 
 - No-IAM: würde bedeuten nur ein Personal Space, aber Logo sollte verändert werden können?
-- sollten Orga oder Perso Einstellungen die höhere Prio haben?
+  - => alle müssen alles sehen, alle sind der selbe nutzer
+  - => in issue: logo von proceed überschreiben mit mercedes
+  - idee: alle in ein org space als gast-nutzer; jeder ist ein neuer gast -> keine rechte und rollen - alle sehen alles. man sieht allerdings, wer welche dateien angelegt hat
+
 - wie https:hosting bei mercedes? -> nginx mit in docker-compose?
 
 
