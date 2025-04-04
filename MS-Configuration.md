@@ -1,12 +1,11 @@
 The Management System (MS) can be configured in multiple ways:
-- **Environment Variables** and **System Settings**: are used to configure the complete MS system by System Administrators
-- **Personal Space Settings:** are used to configure Personal User Spaces
-- **Organizational Space Settings:** are used to configure Organizational/Company Spaces
+- **Environment Variables** and **System Settings**: are used to configure the _Management System_ by infratsructure and system administrators
+- **Personal** and **Organizational Space Settings:** are used to configure Personal User and Organizational/Company Spaces
 
 ## Environment Variables and System Settings
 
-_Environment Variables_ are given to the MS at Startup. So, they are read in only once at Startup and their value is then (usually) transferred/stored into the database.
-_System Settings_ are the **same** settings but in the UI of the admin dashboard. They are read in from the DB (which maybe already have been initially set by the Environment Variables) and can be set by a System Administrator at runtime.
+_Environment Variables_ are given to the MS at startup. So, they are read in only once at startup and their value is then (usually) transferred/stored into the database.  
+_System Settings_ are the **same** settings but in the UI of the admin dashboard. They are read in from the DB (which maybe already have been initially set by the Environment Variables) and most settings can be set by a system administrator at runtime.
 
 Once set in the UI, the System Settings are stored persistently in the database with a marker that they have been changed via the UI (in a database column). After a MS restart (which can often happen, either automatically or manually), the "new" Environment Variables are not used if a System Administrator has previously set them manually via the UI. (It is still possible that the Environment Variables override existing values for a specific setting in the database if this settings has been set via Environment Variables in a previous MS run.)
 
@@ -18,11 +17,13 @@ Environment Variables can be set in multiple ways:
 - with `.env` files 
 
 > [!IMPORTANT]
-> Because the Environment Variables are read in at start up of the MS and stored persistently in the database, this could cause conflicts if the setting has been set in a previous run of the MS, because the database is not deleted for a restart. Therefore, the value of the setting is not empty. If the setting has been previously set with Environment Variables, the "new" Environment Variables will override the value. If a System Administrator has set a setting in the UI, the "new" Environment Variables will be discarded.
+> Since the Environment Variables are read in at startup of the MS and stored persistently in the database, this could cause conflicts if the same setting has been set in a previous run of the MS. Reason: the database is not deleted for a restart. Therefore, the value of the setting is not empty.   
+If the setting has been previously set with Environment Variables, the "new" Environment Variables will override the value. If a System Administrator has set a setting in the UI, the "new" Environment Variables will be discarded.
 
-### Read Env/System Settings in the Frontend
 
-There are situation where the frontend changes based on settings of the MS. For example, the execution views will not be shown if it is not activated. To read in the settings in the frontend, us the following code:
+### Read Env/System Settings in the Frontend from `PROCEED_PUBLIC_` Variables
+
+There are situation where the frontend changes based on settings of the MS. For example, the execution views will not be shown if it is not activated. These settings available in the frontend begin with `PROCEED_PUBLIC_`.To read in the settings in the frontend, us the following code:
  
 ```
 // in Backend, e.g. server components
@@ -86,25 +87,28 @@ PROCEED_PUBLIC_PROCESS_DOCUMENTATION -> Unter-Einstellungen: 'Process', 'Folder'
 ## Settings in Personal Spaces
 
 
-
-- general settings
+- profile/space settings: 
+  - firstName, lastName, username, email, _phoneNumber_, _profileImage_ (image), _spaceImage_
+  - spaceName, description, phoneNumber, _contactMail_, _spaceImage_ (logo), _owners_ (owner)
+ 
+- general settings: currency, time, 
  - enable/disable Views
  - Validation Rules
 - view-specific settings
-  - Gantt Interpreter
-  - Config: rename Config Server to TDS
-- current browser settings
+  - Process Viewer, Editor
+  - Gantt Editor
+  - Automation
+  - Config Server: rename Config Server to TDS
+- user-specific settings: current browser settings
 
-
+- Wie werden Space-Einstellungen in Orga-Space genannt?
+- No-IAM: würde bedeuten nur ein Personal Space, aber Logo sollte verändert werden können?
+- sollten Orga oder Perso Einstellungen die höhere Prio haben?
+- wie https:hosting bei mercedes? -> nginx mit in docker-compose?
 
 
 ## Settings in Organizational Spaces
 
-spaceName: 'M TDS',
-description: 'M Space for Techdaten-Server ',
-phoneNumber: ' ',
-logo: '/seed-files/mercedes-logo.png', // put logo file into folder /public/seed-files/
-owner: 1,
 
 
 ## User-specific Device Settings
@@ -112,7 +116,7 @@ owner: 1,
 Some view-related settings can be very device-specific. For example, users often don't want to have the same wide table view on a wide screen and a small smartphone. For this reason, some settings are stored in the _localstorage_ of the browser:  
 
 _Original:_
-´´´
+```
 {
     "icon-view-in-process-list":false,
     "icon-view-in-user-list":false,
@@ -131,6 +135,6 @@ _Original:_
         }],
     "tech-data-editor":{"siderOpen":true,"siderWidth":300}
 }
-´´´
+```
 
 
