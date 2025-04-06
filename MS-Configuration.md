@@ -87,8 +87,7 @@ PROCEED_PUBLIC_PROCESS_DOCUMENTATION -> Unter-Einstellungen: 'Process', 'Folder'
 ## Settings in Personal Spaces
 
 
-- profile/space settings: 
-  - firstName, lastName, username, email, _phoneNumber_, _profileImage_ (image), currency format, time format, - user-specific UI settings: current browser settings RESET Button
+
  
 - general settings:  
  - Org Setting: spaceName, description, _contactPhoneNumber_, _contactMail_, _spaceImage_ (logo), _owners_ (owner) 
