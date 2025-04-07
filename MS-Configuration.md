@@ -92,9 +92,9 @@ _Personal_ and _Organizational_ Spaces are usually the same. They can have the s
 
 Every Space has a _Settings_ View, where all Settings can be configured for the Space. For Personal Spaces, you can open this view under _My Spaces_ or via the gear icon within the space drop down menu in the top right. For Organizational Spaces, as an Administrator you can directly click on _Settings_ in the left navigation pane. 
 
-The _Settings_ View has multiple section for each view/functionality, that is activated:  
+The _Settings_ View has multiple section for each view/functionality:  
 
-- Organizational Meta Data: Space Name, Description, Contact Phone Number, Contact Mail, Space Logo, Owners (multiple admins allowed)
+- Organizational Meta Data (only shown in Organization Spaces, not in Personal Space Settings): Space Name, Description, Contact Phone Number, Contact E-Mail, Space Logo, Owners (multiple admins allowed)
 - "Process Documentation": Option to enable/disable. If enabled, the following subcategories are shown:
   - Process List: Option to enable/disable
   - Process Editor: Option to enable/disable
@@ -111,6 +111,8 @@ The _Settings_ View has multiple section for each view/functionality, that is ac
  - "Config Server": Option to enable/disable. If enabled, the following subcategories are shown:
    - Name of Config Sets
  - "Own Navigation Elements": links (with navigation text and icon) to external systems which can be added/shown to the navigation pane    
+
+One main option in each section is to disable the respective view/functionality for the whole Space. For example, in the settings it can be turned off that users of a space can see the Automation functionalities or even more specifically the Machines view. By default, all view are activated. Their access rights are usually controlled by roles, which can be configured more finely.
 
 
 ## User-specific Device Settings
