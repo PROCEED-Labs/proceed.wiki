@@ -112,22 +112,22 @@ Some view-related settings can be very device-specific. For example, users often
 _Original:_
 ```
 {
-    "icon-view-in-process-list":false,
-    "icon-view-in-user-list":false,
-    "icon-view-in-role-list":false,
-    "columns-in-table-view-process-list":[
+    "documentation.editor.list.iconView":false, // currently: "icon-view-in-process-list"
+    "organization.users.list.iconView":false, // currently: "icon-view-in-user-list"
+    "organization.roles.list.iconView":false, // currently:  "icon-view-in-role-list"
+    "documentation.editor.list.table.columns":[ // currently: "columns-in-table-view-process-list"
         {"name":"Favorites","width":40},
         {"name":"Name","width":"auto"},
         {"name":"Description","width":"auto"},
         {"name":"Last Edited","width":"auto"}],
-    "role-page-side-panel":{"open":false,"width":300},
-    "user-page-side-panel":{"open":false,"width":300},
-    "process-meta-data":{"open":false,"width":300},
-    "tech-data-open-tree-items":[
+    "organization.roles.list.metaPanel":{"open":false,"width":300}, // currently: "role-page-side-panel"
+    "organization.users.list.metaPanel":{"open":false,"width":300}, // currently: "user-page-side-panel"
+    "documentation.editor.list.metaPanel":{"open":false,"width":300}, // currently: "process-meta-data"
+    "configServer.configSet.treeView":[ // currently: "tech-data-open-tree-items"
         {   "id":"b24a8db4-5497-4743-bfb3-61ad984f048e",
             "open":["b24a8db4-5497-4743-bfb3-61ad984f048e|config","bb73f6be-c2c0-435f-9fc8-16ae58f195a3|machine-config","5825ff3c-abe9-49ea-a389-39e979bb51a5|target-config"]
         }],
-    "tech-data-editor":{"siderOpen":true,"siderWidth":300}
+    "configServer.list.metaPanel":{"siderOpen":true,"siderWidth":300} // currently: "tech-data-editor"
 }
 ```
 
