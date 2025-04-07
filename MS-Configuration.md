@@ -71,18 +71,6 @@ MS_ENABLED_RESOURCES=['Process', 'Folder', 'GanttChart']
 
 - MQTT Server
 
-## System Settings
-
-
-PROCEED_PUBLIC_PROCESS_DOCUMENTATION -> Unter-Einstellungen: 'Process', 'Folder', 'GanttChart'
-- weitere einstellungen
-
-- wie werden Funktionlitäten/Resourcen aktiivert oder deaktiviert?
-- wie handhaben wir unter-einstellungen
-- sollten wir wirklich zw. env- und system-variablen unterscheiden? wieso? -> oder gleich?
-
- Resourcen src/management-system-v2/lib/ability/caslAbility.ts
-
 
 ## Settings in Personal and Organizational Spaces
 
@@ -112,7 +100,9 @@ The _Settings_ View has multiple section for each view/functionality:
    - Name of Config Sets
  - "Own Navigation Elements": links (with navigation text and icon) to external systems which can be added/shown to the navigation pane    
 
-One main option in each section is to disable the respective view/functionality for the whole Space. For example, in the settings it can be turned off that users of a space can see the Automation functionalities or even more specifically the Machines view. By default, all view are activated. Their access rights are usually controlled by roles, which can be configured more finely.
+As you can see, most settings are separated in sections which are related to the respective environment variables. But they are more fine granular and have multiple sub-sections, usually about every navigational element on the left navigational side. These setting sections and sub-section are not shown, if the respective environment variable is not activated, e.g. if `PROCEED_PUBLIC_PROCESS_DOCUMENTATION` is `false` then the settings sections about documentation and its subsection are not configurable.
+
+One main option in each section is to disable the respective view/functionality for the whole Space. For example, in the settings menu it can be turned off that users of a space can see the _Automation_ view or even more specifically the _Machines_ view. By default, all view are activated. Their access rights are usually better controlled by roles, which can be configured more finely.
 
 
 ## User-specific Device Settings
