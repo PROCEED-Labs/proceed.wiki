@@ -84,34 +84,33 @@ PROCEED_PUBLIC_PROCESS_DOCUMENTATION -> Unter-Einstellungen: 'Process', 'Folder'
  Resourcen src/management-system-v2/lib/ability/caslAbility.ts
 
 
-## Settings in Personal Spaces
+## Settings in Personal and Organizational Spaces
 
+_Personal_ and _Organizational_ Spaces are usually the same. They can have the same views and functionality enabled and disabled. The only difference is that a Personal Space is for one user and an Organizational Space is for multiple users. So, Organizational Space have additionally:
+1. Meta data about the organization:  Space Name, Description, Contact Phone Number, Contact Mail, Space Logo, Owners (multiple admins allowed)
+1. User, Role and Permission Management
 
+Every Space has a _Settings_ View, where all Settings can be configured for the Space. For Personal Spaces, you can open this view under _My Spaces_ or via the gear icon within the space drop down menu in the top right. For Organizational Spaces, as an Administrator you can directly click on _Settings_ in the left navigation pane. 
 
- 
-- general settings:  
- - Org Setting: spaceName, description, _contactPhoneNumber_, _contactMail_, _spaceImage_ (logo), _owners_ (owner) 
- - enable/disable Views
- - Validation Rules
-- view-specific settings
-  - Process Viewer, Editor
-  - Gantt Editor
-  - Automation
-  - Config Server: rename Config Server to TDS
+The _Settings_ View has multiple section for each view/functionality, that is activated:  
 
-
-- Wie werden Space-Einstellungen in Orga-Space genannt? -> Setting, sehen aber meistens nur Admins
-  - Settings für den Personal Space:  Zahnrad in der My Spaces Liste und neben dem Spaces-Auswahl-Dialog oben => gleiche Einstellungen wie für Org-Spaces 
-- No-IAM: würde bedeuten nur ein Personal Space, aber Logo sollte verändert werden können?
-  - => alle müssen alles sehen, alle sind der selbe nutzer
-  - => in issue: logo von proceed überschreiben mit mercedes
-  - idee: alle in ein org space als gast-nutzer; jeder ist ein neuer gast -> keine rechte und rollen - alle sehen alles. man sieht allerdings, wer welche dateien angelegt hat
-
-- wie https:hosting bei mercedes? -> nginx mit in docker-compose?
-
-
-## Settings in Organizational Spaces
-
+- Organizational Meta Data: Space Name, Description, Contact Phone Number, Contact Mail, Space Logo, Owners (multiple admins allowed)
+- "Process Documentation": Option to enable/disable. If enabled, the following subcategories are shown:
+  - Process List: Option to enable/disable
+  - Process Editor: Option to enable/disable
+    - Process Modeling Style Rules
+  - Process Templates: Option to enable/disable
+  - Gantt Viewer and Editor: Option to enable/disable
+  - Import Validation Rules
+- "Process Automation": Option to enable/disable. If enabled, the following subcategories are shown:
+  - Dashboard: Option to enable/disable
+  - Projects: Option to enable/disable
+  - Executions: Option to enable/disable
+  - Machines: Option to enable/disable
+    - Add Execution Machines for a Space
+ - "Config Server": Option to enable/disable. If enabled, the following subcategories are shown:
+   - Name of Config Sets
+ - "Own Navigation Elements": links (with navigation text and icon) to external systems which can be added/shown to the navigation pane    
 
 
 ## User-specific Device Settings
