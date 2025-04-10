@@ -1,3 +1,29 @@
+## 10.04.2025
+
+Anish:
+- E2E-Tests der Engine
+- UI-E2E-Tests
+
+Felipe:
+- Password Registration implemented
+- Legacy DB (JSON files) deleted
+- Env-Variables parser for booleans
+
+Kai:
+- IAM PR
+- docker restart
+
+Philipp:
+- List Viewer
+
+Can:
+- MB Logo
+- TDS issue
+
+Janis:
+- User Tasks with Milestones
+- Task List Styling
+
 ## 03.04.2025
 
 Felipe:
