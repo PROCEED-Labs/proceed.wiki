@@ -4,7 +4,7 @@ The Management System (MS) can be configured in multiple ways:
 
 ## Environment Variables and System Settings
 
-_Environment Variables_ are given to the MS at startup. So, they are read in only once at startup and their value is then transferred/stored into the database. (There is an extra column `setByEnvVars` which marks that a setting was configured by Environment Variables.) 
+_Environment Variables_ are given to the MS at startup.  
 _System Settings_ are the **same** settings but in the UI of the admin dashboard. Most settings can be set by a system administrator at runtime, if these settings have not initially set by Environment Variables at MS startup.
 
 The MS System Admin Dashboard shows all possible settings, but they are not always configurable - sometimes just read-only: either it is a setting which can only be configured at startup with Environment Variables (see the following table) or the setting has been configured at startup by Environment Variables.
@@ -17,8 +17,7 @@ Environment Variables can be set in multiple ways:
 - with `.env` files 
 
 > [!IMPORTANT]
-> Since the Environment Variables are read in at startup of the MS and stored persistently in the database, this could cause conflicts if the same setting has been set in a previous run of the MS in the admin dashboard. Reason: the database is not deleted for a restart. Therefore, the value of the setting is maybe not empty.   
-If a setting has been previously set by a system admin in the UI and is by an Environment Variables after a restart, it will override the settings value and will make the setting read-only. 
+> Since the Environment Variables are read in at startup of the MS, this could cause conflicts if the same setting has been set in a previous run of the MS in the admin dashboard. Reason: the database is not deleted for a restart. If a setting has been previously set by a system admin in the UI and, after restart, is set by an Environment Variable, it will override the settings value and will make the setting read-only. 
 
 
 ### Read Env/System Settings in the Frontend from `PROCEED_PUBLIC_` Variables
