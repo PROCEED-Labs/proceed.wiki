@@ -45,9 +45,9 @@ const Component = () => {
 
 | Config Key | Default Value | Type and Values | Explanation| Read-Only* |
 | --- | --- | --- | --- | --- |
-| `PROCEED_PUBLIC_ PROCESS_DOCUMENTATION` | "TRUE" | Boolean: "TRUE" or "FALSE" | Activates the functionalities for process modelling |  |
-| `PROCEED_PUBLIC_ PROCESS_AUTOMATION` | "FALSE" | Boolean: "TRUE" or "FALSE" | Activates the functionalities for process execution |  |
-| `PROCEED_PUBLIC_ CONFIG_SERVER` | "FALSE" | Boolean: "TRUE" or "FALSE" | Activates the functionalities for the production machine configuration server |  |
+| `PROCEED_PUBLIC_ PROCESS_DOCUMENTATION_ ACTIVE` | "TRUE" | Boolean: "TRUE" or "FALSE" | Activates the functionalities for process modelling |  |
+| `PROCEED_PUBLIC_ PROCESS_AUTOMATION_ ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE" | Activates the functionalities for process execution |  |
+| `PROCEED_PUBLIC_ CONFIG_SERVER_ ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE" | Activates the functionalities for the production machine configuration server |  |
 | --- |
 | `PROCEED_PUBLIC_ MAILSERVER_ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE" | Activates the possibility for using a mail server in PROCEED (if the connection settings are correct). |  |
 | `MAILSERVER_URL` | "" | String | The URL of the SMTP server to send mails. <br><br>_Dependencies:_ PROCEED_PUBLIC_MAILSERVER_ACTIVE == true |
