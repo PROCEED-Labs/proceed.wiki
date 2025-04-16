@@ -19,17 +19,20 @@ Environment Variables can be set in multiple ways:
 > [!IMPORTANT]
 > Since the Environment Variables are read in at startup of the MS, this could cause conflicts if the same setting has been set in a previous run of the MS in the admin dashboard. Reason: the database is not deleted for a restart. If a setting has been previously set by a system admin in the UI and, after restart, is set by an Environment Variable, it will override the settings value and will make the setting read-only. 
 
+### Read Env/System Variables in Backend
+
+```
+// in Backend, e.g. server components
+import { env } from '@/lib/env-vars';
+...
+... env.YYY ...
+```
 
 ### Read Env/System Settings in the Frontend from `PROCEED_PUBLIC_` Variables
 
 There are situation where the frontend changes based on settings of the MS. For example, the execution views will not be shown if it is not activated. These settings available in the frontend begin with `PROCEED_PUBLIC_`. To read in the settings in the frontend, us the following code:
  
 ```
-// in Backend, e.g. server components
-import { env } from '@/lib/env-vars';
-... env.YYY ...
-
-
 // in Frontend, e.g. client components
 const Component = () => {
   const env = use(EnvVarsContext);
