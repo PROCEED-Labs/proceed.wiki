@@ -63,14 +63,16 @@ const Component = () => {
 | `PROCEED_PUBLIC_ IAM_LOGIN_USER_ PASSWORD_ACTIVE` | "TRUE" | Boolean: "TRUE" or "FALSE | Activates that users can login and register via username and password. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true |  |
 | `PROCEED_PUBLIC_ IAM_PERSONAL_SPACES_ACTIVE` | "TRUE" | Boolean: "TRUE" or "FALSE | `true` activates that users have their own personal space. (Besides being in multiple organizational spaces.) <br/>`False` means that Users don't have an own Personal Space and can only be part of an Organizational Space. They can not register any new user account. Just Organizations can be created. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true | X |
 | `PROCEED_PUBLIC_ IAM_ONLY_ONE_ ORGANIZATIONAL_SPACE` | "FALSE" | Boolean: "TRUE" or "FALSE" | Only one Organizational Space is allowed in PROCEED MS. (Also no Personal Spaces.) This is useful for local deployment in a company. The organization information is defined in a seed file. It is not possible to switch to another Space. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true | X |
-
-
-| `PROCEED_PUBLIC_ IAM_LOGIN_USER_ PASSWORD_ACTIVE` | "TRUE" | Boolean: "TRUE" or "FALSE | Activates that users can login and register via username and password. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true |  |
-| `PROCEED_PUBLIC_ IAM_LOGIN_USER_ PASSWORD_ACTIVE` | "TRUE" | Boolean: "TRUE" or "FALSE | Activates that users can login and register via username and password. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true |  |
-| `PROCEED_PUBLIC_ IAM_LOGIN_USER_ PASSWORD_ACTIVE` | "TRUE" | Boolean: "TRUE" or "FALSE | Activates that users can login and register via username and password. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true |  |
-| `PROCEED_PUBLIC_ IAM_LOGIN_USER_ PASSWORD_ACTIVE` | "TRUE" | Boolean: "TRUE" or "FALSE | Activates that users can login and register via username and password. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true |  |
-
-
+| --- |
+| `PROCEED_PUBLIC_ IAM_LOGIN_OAUTH_ GOOGLE_ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE | Activates that users can login and register with Google OAuth. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true | X |
+| `PROCEED_PUBLIC_ IAM_LOGIN_OAUTH_ GOOGLE_CLIENT_ID` | "" | String | Google OAuth Client Id. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_GOOGLE_ACTIVE == true | X |
+| `PROCEED_PUBLIC_ IAM_LOGIN_OAUTH_ GOOGLE_CLIENT_SECRET` | "" | String | Google OAuth Client Secret. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_GOOGLE_ACTIVE == true | X |
+| `PROCEED_PUBLIC_ IAM_LOGIN_OAUTH_ X_ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE | Activates that users can login and register with X OAuth. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true | X |
+| `PROCEED_PUBLIC_ IAM_LOGIN_OAUTH_ X_CLIENT_ID` | "" | String | X OAuth Client Id. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_X_ACTIVE == true | X |
+| `PROCEED_PUBLIC_ IAM_LOGIN_OAUTH_ X_CLIENT_SECRET` | "" | String | X OAuth Client Secret. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_X_ACTIVE == true | X |
+| `PROCEED_PUBLIC_ IAM_LOGIN_OAUTH_ DISCORD_ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE | Activates that users can login and register with Discord OAuth. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true | X |
+| `PROCEED_PUBLIC_ IAM_LOGIN_OAUTH_ DISCORD_CLIENT_ID` | "" | String | Discord OAuth Client Id. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_DISCORD_ACTIVE == true | X |
+| `PROCEED_PUBLIC_ IAM_LOGIN_OAUTH_ DISCORD_CLIENT_SECRET` | "" | String | Discord OAuth Client Secret. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_DISCORD_ACTIVE == true | X |
 | --- |
 | `SCHEDULER_TOKEN` |  | String | A unique, secret token that the scheduler uses for triggering the tasks from outside. Main reason: for the cloud deployment, the scheduler is external and needs to trigger the tasks from outside. |  |
 | `SCHEDULER_INTERVAL` | "0 3 * * *" | String with cron values | Sets the time when the [Scheduler](PROCEED-MS-Scheduler) must run. Default: every day at 3am. |  |
