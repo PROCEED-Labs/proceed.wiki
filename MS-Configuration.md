@@ -48,6 +48,7 @@ const Component = () => {
 | Config Key | Default Value | Type and Values | Explanation| Read-Only* |
 | --- | --- | --- | --- | --- |
 | `PROCEED_PUBLIC_ PROCESS_DOCUMENTATION_ ACTIVE` | "TRUE" | Boolean: "TRUE" or "FALSE" | Activates the functionalities for process modelling |  |
+| `PROCEED_PUBLIC_ GANTT_ ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE" | Activates the functionalities for the Gantt Editor. (Maybe this variable will be removed later.) <br><br>_Dependencies:_ PROCEED_PUBLIC_PROCESS_DOCUMENTATION_ACTIVE == true |  |
 | `PROCEED_PUBLIC_ PROCESS_AUTOMATION_ ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE" | Activates the functionalities for process execution |  |
 | `PROCEED_PUBLIC_ CONFIG_SERVER_ ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE" | Activates the functionalities for the production machine configuration server |  |
 | --- |
