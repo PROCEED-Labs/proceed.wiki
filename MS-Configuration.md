@@ -78,7 +78,10 @@ const Component = () => {
 | `SCHEDULER_INTERVAL` | "0 3 * * *" | String with cron values | Sets the time when the [Scheduler](PROCEED-MS-Scheduler) must run. Default: every day at 3am. |  |
 | `SCHEDULER_JOB_ DELETE_INACTIVE_GUESTS` | 30 | Days as Integer | The timeout for deleting inactive guest accounts. |  |
 | `SCHEDULER_JOB_ DELETE_OLD_ARTIFACTS` | 7 | Days as Integer | The timeout for deleting artifacts with a ref counter of 0.  |  |
-
+| --- |
+| `NODE_ENV` | "development" | "development", "test", "production"  | Next.js environment variable. Should be set to "production" after building the MS. <br><br>https://nextjs.org/docs/pages/building-your-application/configuring/environment-variables#good-to-know | X |
+| --- |
+| `PROCEED_PUBLIC_STORAGE_DEPLOYMENT_ENV` | "local" | "local", "cloud"  | Sets the storage system for files which are not stored in the DB. E.g. pictures. `"local"` stores the files on the local file system. `"cloud"` stores the files on a Google bucket. | X |
 
 MS_ENABLED_RESOURCES=['Process', 'Folder', 'GanttChart']
 
