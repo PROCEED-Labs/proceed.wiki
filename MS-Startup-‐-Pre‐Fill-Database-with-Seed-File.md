@@ -55,7 +55,7 @@ export const seedDbConfig: DBSeed = {
         'john_the_doe', // This username has to match one defined in the users array
       ],
       contactPhoneNumber: '+49 123456789',
-      contactEmail: 'johndoe@proceed-labs.org',
+      contactEmail: 'john.the.doe@proceed-labs.org',
       roles: [
         {
           name: 'Project Manager',
