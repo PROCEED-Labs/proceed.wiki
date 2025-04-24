@@ -1,120 +1,167 @@
-The MS has a functionality to read in a seed file and write the data about a Space(s) into the DB at startup if the Space(s) does not exist. 
+This page describes the database seed file used by the Management System (MS) at startup to pre-populate the database with initial users and organizations.
 
-The seed file is located in the file `/src/management-system-v2/seed-db-with-spaces.config.ts`. The data is written at startup of the MS. The seed file looks like the example in the following code:
+The seed file is located at the following path within the MS source code:
+`src/management-system-v2/seed-db-with-spaces.config.ts`
 
-```JS
-export interface SeedDbWithSpaces {
-  /** Name of User */
-  spaces: Array<
-    | {
-        /** Type of Space, mandatory, Personal Spaces also create user accounts, Organizational Spaces have permission management */
-        type: 'Organization';
-        /** Name of Space, must be unique */
-        spaceName: string;
-        /** Description of Space */
-        description: string;
-        /** Contact Phone Number of Space Responsible */
-        contactPhoneNumber?: string;
-        /** Contact Email of Space Responsible */
-        contactEmail?: string;
-        /** Logo of Space shown instead of the PROCEED logo in the left top corner. Put file into folder src/management-system-v2/public/ */
-        spaceLogo?: string;
-        /** Owners of the Space. Contains the tempId's of Personal Spaces. */
-        owners: number[];
-        /** Settings of the Space */
-        settings?: object;
-        /** Members of the Space */
-        members?: number[];
-        /** Roles of the Space. Still TODO */
-        roles: object[];
-        /** Defines the Roles each  Members has in the Space. Still TODO */
-        roleMembers: object;
-      }
-    | {
-        /** Type of Space */
-        type: 'Personal';
-        /** Temporary ID of Space, necessary to link organizational spaces with users in the seed file, is not written in the DB -> internally, a unique ID is created by MS  */
-        tempId: number;
-        /** First Name of the User */
-        firstName: string;
-        /** Last Name of the User */
-        lastName: string;
-        /** Username of the User. Must be unique */
-        username: string;
-        /** Initial Password of the User. */
-        initialPassword?: string;
-        /** Email of the User. Must be unique */
-        email?: string;
-        /** Phone Number of the User */
-        phoneNumber?: string;
-        /** Path to the Profile Image of the User. Put file into folder src/management-system-v2/public/ */
-        profileImage?: string;
-        /** Number Format of the User */
-        numberFormat?: string;
-        /** Date Format of the User */
-        dateFormat?: string;
-        /** Settings of the Personal Space */
-        settings?: object;
-      }
-  >;
-}
+## Structure
 
-export const seedDbConfig: SeedDbWithSpaces = {
-  spaces: [
+The seed file is a TypeScript file exporting a constant object named `seedDbConfig` has the `DBSeed` type. This object contains two arrays:
+
+- `users`: An array of objects, each defining a user.
+- `organizations`: An array of objects, each defining an organization, including its members, administrators, and roles.
+
+Relationships between users and organizations (like ownership, membership, and roles) are established by referencing usernames defined in the `users` array within the `organizations` array.
+
+Each user and organization must have an UUID, this is used to identify them in the database and to avoid conflicts if the seed file is used multiple times.
+
+## Example
+
+Here is an example of the `seedDbConfig` structure:
+
+```ts
+import { DBSeed } from './lib/db-seed';
+
+export const seedDbConfig: DBSeed = {
+  users: [
     {
-      type: 'Organization',
-      spaceName: 'M',
-      description: 'M Space for Techdaten-Server ',
-      contactPhoneNumber: ' ',
-      contactEmail: ' ',
-      spaceLogo: '/seed-files/mercedes-logo.png',
-      owners: [1],
-      settings: {
-        'documentation.visible': false,
-        'automation.visible': false,
-        'configServer.visible': true, // actually not needed: by default every view is true
-        'configServer.naming': 'Techdata Server',
-      },
-      members: [2],
-      roles: [{}],
-      roleMembers: {},
+      id: 'f74f98eb-241c-438f-a49c-d56f0882600b',
+      firstName: 'John',
+      lastName: 'Doe',
+      username: 'john_the_doe',
+      email: 'john.the.doe@proceed-labs.org',
+      initialPassword: '#JohnDoe123',
     },
     {
-      type: 'Personal',
-      tempId: 1,
-      firstName: 'Admin',
-      lastName: 'Strator',
-      username: 'admin',
-      initialPassword: '123456qwert',
-      email: 'admin@ac.me',
-      phoneNumber: '0123456789',
-      profileImage: '/seed-files/user.png',
-      numberFormat: '',
-      dateFormat: '',
-      settings: {
-        'documentation.visible': false,
-        'automation.visible': false,
-        'configServer.visible': true, // actually not needed: by default every view is true
-        'configServer.naming': 'Techdata Server',
-      },
+      id: 'c6121e46-f948-4ce1-ab1e-60a7e401ce32',
+      firstName: 'Jane',
+      lastName: 'Doe',
+      username: 'jane_the_doe',
+      email: 'jane.the.doe@proceed-labs.org',
+      initialPassword: '#JaneDoe123',
     },
+  ],
+  organizations: [
     {
-      type: 'Personal',
-      tempId: 2,
-      firstName: 'Max',
-      lastName: 'Mustermann',
-      username: 'max',
-      initialPassword: '123456qwert',
-      email: 'max@acme.de',
-      phoneNumber: '0123456789',
-      profileImage: '/seed-files/user2.png',
-      numberFormat: '',
-      dateFormat: '',
-      settings: {},
+      id: 'd2f16af1-8646-41ca-b923-eb24af24c9fc',
+      name: "John Doe's Organization",
+      description: "This is John Doe's organization",
+      owner: 'john_the_doe', // This username has to match one defined in the users array
+      members: [
+        // These usernames have to match one defined in the users array
+        'john_the_doe',
+        'jane_the_doe',
+      ],
+      admins: [
+        'john_the_doe', // This username has to match one defined in the users array
+      ],
+      contactPhoneNumber: '+49 123456789',
+      contactEmail: 'johndoe@proceed-labs.org',
+      roles: [
+        {
+          name: 'Project Manager',
+          members: ['jane_the_doe'],
+          permissions: {
+            Setting: ['view', 'update'],
+            Folder: ['view', 'update'],
+            Process: ['view', 'update'],
+          },
+        },
+      ],
     },
   ],
 };
-
-export default seedDbConfig;
-
 ```
+
+## Caveats
+
+Once a user or organization is created, changing its values in the seed file will not update the database. The only way to achieve this, is by changing their UUID (although with users you could have calshing usernames).
+
+The exceptions to this are:
+
+- adding new members to an organization
+- adding admins to an organization
+- adding roles to an organization
+- adding new members to a role
+
+## Seed Structure
+
+### DBSeed
+
+The DBSeed type defines the expected structure of the seed configuration object. Below is a detailed breakdown of the types involved, presented using Markdown tables.
+
+| Property      | Type                 | Description                           | Required |
+| ------------- | -------------------- | ------------------------------------- | -------- |
+| users         | `UserSeed[]`         | An array of user definitions.         | Yes      |
+| organizations | `OrganizationSeed[]` | An array of organization definitions. | Yes      |
+
+### `UserSeed'
+
+Defines the properties for creating a user.
+
+| Property        | Type     | Description                                          | Required |
+| --------------- | -------- | ---------------------------------------------------- | -------- |
+| id              | `string` | A unique identifier (UUID) for the user.             | Yes      |
+| firstName       | `string` | The user's first name.                               | Yes      |
+| lastName        | `string` | The user's last name.                                | Yes      |
+| username        | `string` | A unique username for the user. Used for references. | Yes      |
+| initialPassword | `string` | The initial password for the user.                   | Yes      |
+| phoneNumber     | `string` | The user's phone number.                             | Yes      |
+| email           | `string` | The user's email address.                            | Yes      |
+
+<!-- TODO  this isn't properly implemented yet-->
+<!-- | profileImage    | `string` |                                                      |          | -->
+
+### `OrganizationSeed`
+
+| Property           | Type       | Description                                                        | Required |
+| ------------------ | ---------- | ------------------------------------------------------------------ | -------- |
+| id                 | `string`   | A unique identifier (UUID) for the organization.                   | Yes      |
+| name               | `string`   | The name of the organization.                                      | Yes      |
+| description        | `string`   | A description of the organization.                                 | Yes      |
+| contactPhoneNumber | `string`   | A contact phone number (only german phone numbers are allowed.     |          |
+| contactEmail       | `string`   | A contact E-Mail address.                                          |          |
+| owner              | `string`   | The username of owner of the organization.                         | Yes      |
+| members            | `string[]` | List of usernames that will be part of the organization            | Yes      |
+| admins             | `string[]` | List of usernames that will be administrators of the organization. | Yes      |
+| roles              | `Role[]`   |                                                                    |          |
+
+ <!-- TODO:         | spaceLogo  | `string`                                                           | A url to the organization's logo. |     | --> |
+
+### `Role`
+
+| Property    | Type          | Description                                                                                                                                      | Required |
+| ----------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------- |
+| name        | `string`      | Name of the role.                                                                                                                                | Yes      |
+| description | `string`      | Description for the role.                                                                                                                        |          |
+| note        | `string`      | Note for the role, this is displayed to users who can edit the role. The note cannot be changed after it has been set.                           |          |
+| expiration  | `string`      | Iso string of the date on which the role expires. After this date the role's permissions will be removed, however, the role will not be deleted. |          |
+| members     | `string[]`    | A list of usernames that will be part of this role.                                                                                              | Yes      |
+| permissions | `Permissions` | Permissions for the role.                                                                                                                        | Yes      |
+
+### `Permissions`
+
+| Property  | Type       | Description                                             | Required |
+| --------- | ---------- | ------------------------------------------------------- | -------- |
+| Process   | `Action[]` | Permissions for Process resources.                      |          |
+| Project   | `Action[]` | Permissions for Project resources.                      |          |
+| Template  | `Action[]` | Permissions for Template resources.                     |          |
+| Task      | `Action[]` | Permissions for Task resources.                         |          |
+| Machine   | `Action[]` | Permissions for Machine resources.                      |          |
+| Execution | `Action[]` | Permissions for Execution resources.                    |          |
+| Role      | `Action[]` | Permissions for managing Roles within the organization. |          |
+| User      | `Action[]` | Permissions for managing Users within the organization. |          |
+| Setting   | `Action[]` | Permissions for organization settings.                  |          |
+
+### `Action`
+
+Action is an enum with the following values:
+
+| Value    | Description                                                  |
+| -------- | ------------------------------------------------------------ |
+| 'none'   | No permissions.                                              |
+| 'view'   | Allows a user to view the resource.                          |
+| 'update' | Allows a user to update the resource.                        |
+| 'create' | Allows a user to create instances of the resource.           |
+| 'delete' | Allows a user to delete resource instances.                  |
+| 'manage' | Combination of 'update', 'create', and 'delete' permissions. |
+| 'admin'  | Allows any action on the resource                            |
