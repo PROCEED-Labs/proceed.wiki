@@ -5,7 +5,7 @@ The seed file is located at the following path within the MS source code:
 
 ## Structure
 
-The seed file is a TypeScript file exporting a constant object named `seedDbConfig` has the `DBSeed` type. This object contains two arrays:
+The seed file is a TypeScript file exporting a constant object named `seedDbConfig`, which has the `DBSeed` type. This object contains two arrays:
 
 - `users`: An array of objects, each defining a user.
 - `organizations`: An array of objects, each defining an organization, including its members, administrators, and roles.
@@ -72,9 +72,9 @@ export const seedDbConfig: DBSeed = {
 };
 ```
 
-## Caveats
+## Attention: no user or organization updated after MS restart
 
-Once a user or organization is created, changing its values in the seed file will not update the database. The only way to achieve this, is by changing their UUID (although with users you could have calshing usernames).
+Once a user or organization is created, changing its values in the seed file will not update the database. The only way to achieve this, is by changing their UUID (although with users you could have clashing usernames).
 
 The exceptions to this are:
 
