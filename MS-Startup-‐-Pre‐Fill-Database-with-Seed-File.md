@@ -164,4 +164,4 @@ Action is an enum with the following values:
 | 'create' | Allows a user to create instances of the resource.           |
 | 'delete' | Allows a user to delete resource instances.                  |
 | 'manage' | Combination of 'update', 'create', and 'delete' permissions. |
-| 'admin'  | Allows any action on the resource                            |
+| 'admin'  | Allows any action on the resource.                           |
