@@ -82,6 +82,9 @@ const Component = () => {
 | `NODE_ENV` | "development" | "development", "test", "production"  | Next.js environment variable. Should be set to "production" after building the MS. <br><br>https://nextjs.org/docs/pages/building-your-application/configuring/environment-variables#good-to-know | X |
 | --- |
 | `PROCEED_PUBLIC_STORAGE_DEPLOYMENT_ENV` | "local" | "local", "cloud"  | Sets the storage system for files which are not stored in the DB. E.g. pictures. `"local"` stores the files on the local file system. `"cloud"` stores the files on a Google bucket. | X |
+| `PROCEED_PUBLIC_STORAGE_CLOUD_BUCKET_NAME` | "" | ""  | <br><br>_Dependencies:_ PROCEED_PUBLIC_STORAGE_DEPLOYMENT_ENV == cloud | X |
+| `PROCEED_PUBLIC_STORAGE_CLOUD_BUCKET_CREDENTIALS` | "" | ""  | <br><br>_Dependencies:_ PROCEED_PUBLIC_STORAGE_DEPLOYMENT_ENV == cloud | X |
+
 
 MS_ENABLED_RESOURCES=['Process', 'Folder', 'GanttChart']
 
