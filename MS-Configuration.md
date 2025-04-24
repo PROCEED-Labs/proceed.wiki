@@ -84,11 +84,30 @@ const Component = () => {
 | `PROCEED_PUBLIC_STORAGE_DEPLOYMENT_ENV` | "local" | "local", "cloud"  | Sets the storage system for files which are not stored in the DB. E.g. pictures. `"local"` stores the files on the local file system. `"cloud"` stores the files on a Google bucket. | X |
 | `PROCEED_PUBLIC_STORAGE_CLOUD_BUCKET_NAME` | "" | ""  | <br><br>_Dependencies:_ PROCEED_PUBLIC_STORAGE_DEPLOYMENT_ENV == cloud | X |
 | `PROCEED_PUBLIC_STORAGE_CLOUD_BUCKET_CREDENTIALS` | "" | ""  | <br><br>_Dependencies:_ PROCEED_PUBLIC_STORAGE_DEPLOYMENT_ENV == cloud | X |
+| --- |
+| `NEXTAUTH_URL` | "" | https://research.proceed-labs.org  |  | X |
+| `NEXTAUTH_SECRET` | "" |   | Format? make optional? | X |
+| `NEXTAUTH_???` | "" |   | ? | X |
+| --- |
+| `INVITATION_ENCRYPTION_SECRET` | "" |   | Format? make optional? | X |
+| --- |
+| `SHARING_ENCRYPTION_SECRET` | "" |   | Format? make optional? | X |
+| --- |
+| `GUEST_REFERENCE_SECRET` | "" |   | Format? make optional? | X |
+| --- |
+| `DATABASE_URL` | "" | postgresql://proceed_user:GDUQDm3...EG3g6E@research.proceed-labs.org:5433/proceed_db_research?schema=public |  | X |
+| `PRISMA_???` | "" |   |  | X |
+| --- |
+| `MS_ENABLED_RESOURCES` | "" |   |  | X |
+| --- |
+| `MQTT_SERVER_ADDRESS` | "" |   | URL | X |
+| `MQTT_USERNAME` | "" |   | URL | X |
+| `MQTT_PASSWORD` | "" |   | URL | X |
+| `MQTT_BASETOPIC` | "" |   | URL | X |
+| --- |
+| `` | "" |   |  | X |
 
 
-MS_ENABLED_RESOURCES=['Process', 'Folder', 'GanttChart']
-
-- MQTT Server
 
 
 ## Settings in Personal and Organizational Spaces
