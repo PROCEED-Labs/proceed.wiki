@@ -69,7 +69,7 @@ const Component = () => {
 | `NEXTAUTH_URL_INTERNAL` | "" | String  | Optional. https://next-auth.js.org/configuration/options#nextauth_url_internal |  |
 | `INVITATION_ENCRYPTION_SECRET` | "" |   | Used to encrypt |  |
 | `SHARING_ENCRYPTION_SECRET` | "" |   | Format? make optional? |  |
-| `GUEST_REFERENCE_SECRET` | "" |   | Format? make optional? | X |
+| `GUEST_REFERENCE_SECRET` | "" |   | Format? make optional? |  |
 | --- |
 | `PROCEED_PUBLIC_ IAM_LOGIN_OAUTH_ GOOGLE_ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE | Activates that users can login and register with Google OAuth. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true | X |
 | `PROCEED_PUBLIC_ IAM_LOGIN_OAUTH_ GOOGLE_CLIENT_ID` | "" | String | Google OAuth Client Id. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_GOOGLE_ACTIVE == true | X |
@@ -88,9 +88,9 @@ const Component = () => {
 | --- |
 | `NODE_ENV` | "development" | "development", "test", "production"  | Next.js environment variable. Should be set to "production" after building the MS. <br><br>https://nextjs.org/docs/pages/building-your-application/configuring/environment-variables#good-to-know | X |
 | --- |
-| `PROCEED_PUBLIC_STORAGE_DEPLOYMENT_ENV` | "local" | "local", "cloud"  | Sets the storage system for files which are not stored in the DB. E.g. pictures. `"local"` stores the files on the local file system. `"cloud"` stores the files on a Google bucket. | X |
-| `PROCEED_PUBLIC_STORAGE_CLOUD_BUCKET_NAME` | "" | ""  | <br><br>_Dependencies:_ PROCEED_PUBLIC_STORAGE_DEPLOYMENT_ENV == cloud | X |
-| `PROCEED_PUBLIC_STORAGE_CLOUD_BUCKET_CREDENTIALS` | "" | ""  | <br><br>_Dependencies:_ PROCEED_PUBLIC_STORAGE_DEPLOYMENT_ENV == cloud | X |
+| `PROCEED_PUBLIC_STORAGE_ DEPLOYMENT_ENV` | "local" | "local", "cloud"  | Sets the storage system for files which are not stored in the DB. E.g. pictures. `"local"` stores the files on the local file system. [see this wiki page](MS-Storage-of-Large-Files). `"cloud"` stores the files on a Google bucket. <br/><br/> (is starts with `PROCEED_PUBLIC_` because the frontend needs to decide where to store files. in the case of "cloud", it directly writes files into an bucket with a presigned link.) <br><br>_Dependencies if `== "cloud"`:_ STORAGE_CLOUD_ BUCKET_NAME, STORAGE_CLOUD_ BUCKET_CREDENTIALS  |  |
+| `STORAGE_CLOUD_ BUCKET_NAME` | "" | ""  | <br><br>_Dependencies:_ PROCEED_PUBLIC_STORAGE_DEPLOYMENT_ENV == cloud |  |
+| `STORAGE_CLOUD_ BUCKET_CREDENTIALS` | "" | ""  | <br><br>_Dependencies:_ PROCEED_PUBLIC_STORAGE_DEPLOYMENT_ENV == cloud |  |
 | --- |
 | `DATABASE_URL` | "" | postgresql://proceed_user:GDUQDm3...EG3g6E@research.proceed-labs.org:5433/proceed_db_research?schema=public |  | X |
 | `PRISMA_???` | "" |   |  | X |
