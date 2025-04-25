@@ -42,10 +42,12 @@ This wiki documents important information about the internal structures and impl
 ## PROCEED Management System
 
 - [Code Structure and Software Libs](MS-Code-Structure) 
-- [Database: Prisma Guide](MS-Prisma-Guide)
 - [Configuration Values](MS-Configuration)
+- [Database: Prisma Guide](MS-Prisma-Guide)
+- [Storage of large files on the local file system or a Google Cloud Bucket](MS-Storage-of-Large-Files)
 - [Startup ‐ Pre‐Fill Database with Seed File](MS-Startup-‐-Pre‐Fill-Database-with-Seed-File)
 - [Responsive Design in PROCEED](MS-Responsive-Design-in-PROCEED)
+
 
 #### MS Core and Components
 
