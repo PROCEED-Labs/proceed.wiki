@@ -1,3 +1,35 @@
+## 25.04.25
+
+Felipe:
+- Legacy DB entfernt
+- Sign In Modal
+- Seed-Datei 
+- Started: Env Var change at runtime
+
+Janis:
+- Pull Requests
+
+Maxi:
+- not yet much
+
+Can:
+- Config Server: moving
+
+Kai:
+- MB project and hosting
+
+Philipp:
+- process list
+- started: shortcuts in nav 
+
+Anish:
+- Copy Bug seen if Copying with Shortcut
+- Templates
+- Import and Export
+
+
+
+
 ## 10.04.2025
 
 Anish:
