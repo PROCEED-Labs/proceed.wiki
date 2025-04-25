@@ -89,8 +89,8 @@ const Component = () => {
 | `NODE_ENV` | "development" | "development", "test", "production"  | Next.js environment variable. Should be set to "production" after building the MS. <br><br>https://nextjs.org/docs/pages/building-your-application/configuring/environment-variables#good-to-know | X |
 | --- |
 | `PROCEED_PUBLIC_STORAGE_ DEPLOYMENT_ENV` | "local" | "local", "cloud"  | Sets the storage system for files which are not stored in the DB. E.g. pictures. `"local"` stores the files on the local file system. [see this wiki page](MS-Storage-of-Large-Files). `"cloud"` stores the files on a Google bucket. <br/><br/> (is starts with `PROCEED_PUBLIC_` because the frontend needs to decide where to store files. in the case of "cloud", it directly writes files into an bucket with a presigned link.) <br><br>_Dependencies if `== "cloud"`:_ STORAGE_CLOUD_ BUCKET_NAME, STORAGE_CLOUD_ BUCKET_CREDENTIALS  |  |
-| `STORAGE_CLOUD_ BUCKET_NAME` | "" | ""  | <br><br>_Dependencies:_ PROCEED_PUBLIC_STORAGE_DEPLOYMENT_ENV == cloud |  |
-| `STORAGE_CLOUD_ BUCKET_CREDENTIALS` | "" | ""  | <br><br>_Dependencies:_ PROCEED_PUBLIC_STORAGE_DEPLOYMENT_ENV == cloud |  |
+| `STORAGE_CLOUD_ BUCKET_NAME` | "" | ""  | Name of the Google Bucket where the files should be stored in the case of "cloud" <br><br>_Dependencies:_ PROCEED_PUBLIC_STORAGE_DEPLOYMENT_ENV == cloud |  |
+| `STORAGE_CLOUD_ BUCKET_CREDENTIALS` | "" | ""  | Path of the json-credential-file of the Google Bucket <br><br>_Dependencies:_ PROCEED_PUBLIC_STORAGE_DEPLOYMENT_ENV == cloud |  |
 | --- |
 | `DATABASE_URL` | "" | postgresql://proceed_user:GDUQDm3...EG3g6E@research.proceed-labs.org:5433/proceed_db_research?schema=public |  | X |
 | `PRISMA_???` | "" |   |  | X |
