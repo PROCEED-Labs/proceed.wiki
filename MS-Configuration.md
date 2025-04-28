@@ -64,12 +64,12 @@ const Component = () => {
 | `PROCEED_PUBLIC_ IAM_PERSONAL_SPACES_ACTIVE` | "TRUE" | Boolean: "TRUE" or "FALSE | `true` activates that users have their own personal space. (Besides being in multiple organizational spaces.) <br/>`False` means that Users don't have an own Personal Space and can only be part of an Organizational Space. They can not register any new user account. Just Organizations can be created. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true | X |
 | `PROCEED_PUBLIC_ IAM_ONLY_ONE_ ORGANIZATIONAL_SPACE` | "FALSE" | Boolean: "TRUE" or "FALSE" | Only one Organizational Space is allowed in PROCEED MS. (Also no Personal Spaces.) This is useful for local deployment in a company. The organization information is defined in a seed file. It is not possible to switch to another Space. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true | X |
 | --- |
-| `NEXTAUTH_URL` | "" | String, e.g. "https://production.proceed-labs.org"  | Needed for OAuth authentification with `NextAuth.js`. When deploying to production, set the NEXTAUTH_URL environment variable to the canonical URL of your site. https://next-auth.js.org/configuration/options#nextauth_url |  |
+| `NEXTAUTH_URL` | "" | String/URL, e.g. "https://production.proceed-labs.org"  | Needed for OAuth authentification with `NextAuth.js`. When deploying to production, set the NEXTAUTH_URL environment variable to the canonical URL of your site. https://next-auth.js.org/configuration/options#nextauth_url |  |
 | `NEXTAUTH_SECRET` | "" | String | Used to encrypt the NextAuth.js JWT, and to hash email verification tokens. https://next-auth.js.org/configuration/options#nextauth_secret |  |
-| `NEXTAUTH_URL_INTERNAL` | "" | String  | Optional. https://next-auth.js.org/configuration/options#nextauth_url_internal |  |
-| `INVITATION_ENCRYPTION_SECRET` | "" |   | Used to encrypt |  |
-| `SHARING_ENCRYPTION_SECRET` | "" |   | Format? make optional? |  |
-| `GUEST_REFERENCE_SECRET` | "" |   | Format? make optional? |  |
+| `NEXTAUTH_URL_INTERNAL` | "" | String/URL | Optional. https://next-auth.js.org/configuration/options#nextauth_url_internal |  |
+| `INVITATION_ENCRYPTION_SECRET` | "" | String  | Used to create invitation links (with encrypted jwt) for users if an admin in an organizational space wants to add a user via mail. |  |
+| `SHARING_ENCRYPTION_SECRET` | "" | String | Format? make optional? |  |
+| `GUEST_REFERENCE_SECRET` | "" | String | Used to encrypt data (in a jwt in the sign in mail) to convert a guest user to a normal user. |  |
 | --- |
 | `PROCEED_PUBLIC_ IAM_LOGIN_OAUTH_ GOOGLE_ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE | Activates that users can login and register with Google OAuth. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true | X |
 | `PROCEED_PUBLIC_ IAM_LOGIN_OAUTH_ GOOGLE_CLIENT_ID` | "" | String | Google OAuth Client Id. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_GOOGLE_ACTIVE == true | X |
