@@ -67,19 +67,19 @@ const Component = () => {
 | `NEXTAUTH_URL` | "" | String/URL, e.g. "https://production.proceed-labs.org"  | Needed for OAuth authentification with `NextAuth.js`. When deploying to production, set the NEXTAUTH_URL environment variable to the canonical URL of your site. https://next-auth.js.org/configuration/options#nextauth_url |  |
 | `NEXTAUTH_SECRET` | "" | String | Used to encrypt the NextAuth.js JWT, and to hash email verification tokens. https://next-auth.js.org/configuration/options#nextauth_secret |  |
 | `NEXTAUTH_URL_INTERNAL` | "" | String/URL | Optional. https://next-auth.js.org/configuration/options#nextauth_url_internal |  |
-| `INVITATION_ENCRYPTION_SECRET` | "" | String  | Used to create invitation links (with encrypted jwt) for users if an admin in an organizational space wants to add a user via mail. |  |
+| `IAM_ORG_USER_INVITATION_ENCRYPTION_SECRET` | "" | String  | Used to encrypt JWTs for links in invitation mails for users if an admin in an organizational space wants to add a user via mail. <br><br>_Dependencies:_ PROCEED_PUBLIC_MAILSERVER_ACTIVE == true |  |
 | `SHARING_ENCRYPTION_SECRET` | "" | String | Format? make optional? |  |
-| `GUEST_REFERENCE_SECRET` | "" | String | Used to encrypt data (in a jwt in the sign in mail) to convert a guest user to a normal user. |  |
+| `GUEST_REFERENCE_SECRET` | "" | String | Used to encrypt JWTs for links in Sign-In mails to convert a guest user to a normal user. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_MAIL_ACTIVE == true |  |
 | --- |
 | `PROCEED_PUBLIC_ IAM_LOGIN_OAUTH_ GOOGLE_ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE | Activates that users can login and register with Google OAuth. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true | X |
-| `PROCEED_PUBLIC_ IAM_LOGIN_OAUTH_ GOOGLE_CLIENT_ID` | "" | String | Google OAuth Client Id. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_GOOGLE_ACTIVE == true | X |
-| `PROCEED_PUBLIC_ IAM_LOGIN_OAUTH_ GOOGLE_CLIENT_SECRET` | "" | String | Google OAuth Client Secret. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_GOOGLE_ACTIVE == true | X |
+| `IAM_LOGIN_OAUTH_ GOOGLE_CLIENT_ID` | "" | String | Google OAuth Client Id. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_GOOGLE_ACTIVE == true | X |
+| `IAM_LOGIN_OAUTH_ GOOGLE_CLIENT_SECRET` | "" | String | Google OAuth Client Secret. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_GOOGLE_ACTIVE == true | X |
 | `PROCEED_PUBLIC_ IAM_LOGIN_OAUTH_ X_ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE | Activates that users can login and register with X OAuth. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true | X |
-| `PROCEED_PUBLIC_ IAM_LOGIN_OAUTH_ X_CLIENT_ID` | "" | String | X OAuth Client Id. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_X_ACTIVE == true | X |
-| `PROCEED_PUBLIC_ IAM_LOGIN_OAUTH_ X_CLIENT_SECRET` | "" | String | X OAuth Client Secret. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_X_ACTIVE == true | X |
+| `IAM_LOGIN_OAUTH_ X_CLIENT_ID` | "" | String | X OAuth Client Id. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_X_ACTIVE == true | X |
+| `IAM_LOGIN_OAUTH_ X_CLIENT_SECRET` | "" | String | X OAuth Client Secret. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_X_ACTIVE == true | X |
 | `PROCEED_PUBLIC_ IAM_LOGIN_OAUTH_ DISCORD_ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE | Activates that users can login and register with Discord OAuth. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true | X |
-| `PROCEED_PUBLIC_ IAM_LOGIN_OAUTH_ DISCORD_CLIENT_ID` | "" | String | Discord OAuth Client Id. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_DISCORD_ACTIVE == true | X |
-| `PROCEED_PUBLIC_ IAM_LOGIN_OAUTH_ DISCORD_CLIENT_SECRET` | "" | String | Discord OAuth Client Secret. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_DISCORD_ACTIVE == true | X |
+| `IAM_LOGIN_OAUTH_ DISCORD_CLIENT_ID` | "" | String | Discord OAuth Client Id. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_DISCORD_ACTIVE == true | X |
+| `IAM_LOGIN_OAUTH_ DISCORD_CLIENT_SECRET` | "" | String | Discord OAuth Client Secret. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_DISCORD_ACTIVE == true | X |
 | --- |
 | `SCHEDULER_TOKEN` |  | String | A unique, secret token that the scheduler uses for triggering the tasks from outside. Main reason: for the cloud deployment, the scheduler is external and needs to trigger the tasks from outside. |  |
 | `SCHEDULER_INTERVAL` | "0 3 * * *" | String with cron values | Sets the time when the [Scheduler](PROCEED-MS-Scheduler) must run. Default: every day at 3am. |  |
