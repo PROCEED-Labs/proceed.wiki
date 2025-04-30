@@ -57,11 +57,7 @@ const Component = () => {
 | `PROCEED_PUBLIC_ PROCESS_AUTOMATION_ ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE" | Activates the functionalities for process execution |  |
 | `PROCEED_PUBLIC_ CONFIG_SERVER_ ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE" | Activates the functionalities for the production machine configuration server |  |
 | --- |
-| `PROCEED_PUBLIC_ MAILSERVER_ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE" | Activates the possibility for using a mail server in PROCEED (if the connection settings are correct). |  |
-| `MAILSERVER_URL` | "" | String | The URL of the SMTP server to send mails. <br><br>_Dependencies:_ PROCEED_PUBLIC_MAILSERVER_ACTIVE == true |
-| `MAILSERVER_PORT` | "465" | Number | The PORT of the SMTP server to send mails. We use SMTP with encryption to connect to the mail server. <br><br>_Dependencies:_ PROCEED_PUBLIC_MAILSERVER_ACTIVE == true |  |
-| `MAILSERVER_MS_DEFAULT_ MAIL_ADDRESS` | "" | String | The mail address for the general, administrative, user-independent mails of the MS. E.g. "no-reply@proceed-labs.org" for registration mails. <br><br>_Dependencies:_ PROCEED_PUBLIC_MAILSERVER_ACTIVE == true |  |
-| `MAILSERVER_MS_DEFAULT_ MAIL_PASSWORD` | "" | String | The password for the general mail address of the MS. <br><br>_Dependencies:_ PROCEED_PUBLIC_MAILSERVER_ACTIVE == true |  |
+| `NODE_ENV` | "development" | "development", "test", "production"  | Next.js environment variable. Should be set to "production" after building the MS. <br><br>https://nextjs.org/docs/pages/building-your-application/configuring/environment-variables#good-to-know | X |
 | --- |
 | `NEXTAUTH_URL` | "" | String/URL, e.g. "https://production.proceed-labs.org"  | Needed for OAuth authentification with `NextAuth.js`. When deploying to production, set the NEXTAUTH_URL environment variable to the canonical URL of your site. https://next-auth.js.org/configuration/options#nextauth_url |  |
 | `NEXTAUTH_SECRET` | "" | String | Production: _required_ <br><br> [Auth.js uses](https://next-auth.js.org/configuration/options#nextauth_secret) this var to 1. encrypt a [session JWT](https://authjs.dev/concepts/session-strategies) used in cookies and 2. to hash Sign In email verification tokens.  | X |
@@ -70,33 +66,36 @@ const Component = () => {
 | `SHARING_ENCRYPTION_SECRET` | "" | String | Format? make optional? | X |
 | `IAM_GUEST_CONVERSION _REFERENCE_SECRET` | "" | String | Used to encrypt JWTs for links in Sign-In mails to convert a guest user to a normal user. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_MAIL_ACTIVE == true | X |
 | --- |
+| `PROCEED_PUBLIC_STORAGE_ DEPLOYMENT_ENV` | "local" | "local", "cloud"  | Sets the storage system for files which are not stored in the DB. E.g. pictures. `"local"` stores the files on the local file system. [see this wiki page](MS-Storage-of-Large-Files). `"cloud"` stores the files on a Google bucket. <br/><br/> (is starts with `PROCEED_PUBLIC_` because the frontend needs to decide where to store files. in the case of "cloud", it directly writes files into an bucket with a presigned link.) <br><br>_Dependencies if `== "cloud"`:_ STORAGE_CLOUD_ BUCKET_NAME, STORAGE_CLOUD_ BUCKET_CREDENTIALS  |  |
+| `STORAGE_CLOUD_ BUCKET_NAME` | "" | ""  | Name of the Google Bucket where the files should be stored in the case of "cloud" <br><br>_Dependencies:_ PROCEED_PUBLIC_STORAGE_DEPLOYMENT_ENV == cloud |  |
+| `STORAGE_CLOUD_ BUCKET_CREDENTIALS` | "" | ""  | Path of the json-credential-file of the Google Bucket <br><br>_Dependencies:_ PROCEED_PUBLIC_STORAGE_DEPLOYMENT_ENV == cloud |  |
+| --- |
+| `PROCEED_PUBLIC_ MAILSERVER_ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE" | Activates the possibility for using a mail server in PROCEED (if the connection settings are correct). |  |
+| `MAILSERVER_URL` | "" | String | The URL of the SMTP server to send mails. <br><br>_Dependencies:_ PROCEED_PUBLIC_MAILSERVER_ACTIVE == true |
+| `MAILSERVER_PORT` | "465" | Number | The PORT of the SMTP server to send mails. We use SMTP with encryption to connect to the mail server. <br><br>_Dependencies:_ PROCEED_PUBLIC_MAILSERVER_ACTIVE == true |  |
+| `MAILSERVER_MS_DEFAULT_ MAIL_ADDRESS` | "" | String | The mail address for the general, administrative, user-independent mails of the MS. E.g. "no-reply@proceed-labs.org" for registration mails. <br><br>_Dependencies:_ PROCEED_PUBLIC_MAILSERVER_ACTIVE == true |  |
+| `MAILSERVER_MS_DEFAULT_ MAIL_PASSWORD` | "" | String | The password for the general mail address of the MS. <br><br>_Dependencies:_ PROCEED_PUBLIC_MAILSERVER_ACTIVE == true |  |
+| --- |
 | `PROCEED_PUBLIC_IAM_ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE" | Activates the identity and access management, so that 1. users can register and login, 2. organizations with multiple users and roles/rights can be created. If deactivated (false), resources like processes are created under the default user "Admin".<br/>This setting will consider no existing data about any Spaces in the database. | X |
 | `PROCEED_PUBLIC_ IAM_LOGIN_MAIL_ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE" | Activates that users can login and register via mail. (Mail server settings must be set.) <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true, (PROCEED_PUBLIC_)MAILSERVER_* == true and contactable, NEXTAUTH_URL, NEXTAUTH_SECRET |  |
 | `PROCEED_PUBLIC_ IAM_LOGIN_USER_ PASSWORD_ACTIVE` | "TRUE" | Boolean: "TRUE" or "FALSE | Activates that users can login and register via username and password. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true |  |
 | `PROCEED_PUBLIC_ IAM_PERSONAL_SPACES_ACTIVE` | "TRUE" | Boolean: "TRUE" or "FALSE | `true` activates that users have their own personal space. (Besides being in multiple organizational spaces.) <br/>`False` means that Users don't have an own Personal Space and can only be part of an Organizational Space. They can not register any new user account. Just Organizations can be created. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true | X |
 | `PROCEED_PUBLIC_ IAM_ONLY_ONE_ ORGANIZATIONAL_SPACE` | "FALSE" | Boolean: "TRUE" or "FALSE" | Only one Organizational Space is allowed in PROCEED MS. (Also no Personal Spaces.) This is useful for local deployment in a company. The organization information is defined in a seed file. It is not possible to switch to another Space. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true | X |
 | --- |
-
-| `PROCEED_PUBLIC_ IAM_LOGIN_OAUTH_ GOOGLE_ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE | Activates that users can login and register with Google OAuth. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true | X |
-| `IAM_LOGIN_OAUTH_ GOOGLE_CLIENT_ID` | "" | String | Google OAuth Client Id. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_GOOGLE_ACTIVE == true | X |
-| `IAM_LOGIN_OAUTH_ GOOGLE_CLIENT_SECRET` | "" | String | Google OAuth Client Secret. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_GOOGLE_ACTIVE == true | X |
-| `PROCEED_PUBLIC_ IAM_LOGIN_OAUTH_ X_ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE | Activates that users can login and register with X OAuth. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true | X |
-| `IAM_LOGIN_OAUTH_ X_CLIENT_ID` | "" | String | X OAuth Client Id. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_X_ACTIVE == true | X |
-| `IAM_LOGIN_OAUTH_ X_CLIENT_SECRET` | "" | String | X OAuth Client Secret. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_X_ACTIVE == true | X |
-| `PROCEED_PUBLIC_ IAM_LOGIN_OAUTH_ DISCORD_ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE | Activates that users can login and register with Discord OAuth. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true | X |
-| `IAM_LOGIN_OAUTH_ DISCORD_CLIENT_ID` | "" | String | Discord OAuth Client Id. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_DISCORD_ACTIVE == true | X |
-| `IAM_LOGIN_OAUTH_ DISCORD_CLIENT_SECRET` | "" | String | Discord OAuth Client Secret. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_DISCORD_ACTIVE == true | X |
+| `PROCEED_PUBLIC_ IAM_LOGIN_OAUTH_ GOOGLE_ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE | Activates that users can login and register with Google OAuth. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true |  |
+| `IAM_LOGIN_OAUTH_ GOOGLE_CLIENT_ID` | "" | String | Google OAuth Client Id. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_GOOGLE_ACTIVE == true |  |
+| `IAM_LOGIN_OAUTH_ GOOGLE_CLIENT_SECRET` | "" | String | Google OAuth Client Secret. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_GOOGLE_ACTIVE == true |  |
+| `PROCEED_PUBLIC_ IAM_LOGIN_OAUTH_ X_ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE | Activates that users can login and register with X OAuth. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true |  |
+| `IAM_LOGIN_OAUTH_ X_CLIENT_ID` | "" | String | X OAuth Client Id. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_X_ACTIVE == true |  |
+| `IAM_LOGIN_OAUTH_ X_CLIENT_SECRET` | "" | String | X OAuth Client Secret. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_X_ACTIVE == true |  |
+| `PROCEED_PUBLIC_ IAM_LOGIN_OAUTH_ DISCORD_ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE | Activates that users can login and register with Discord OAuth. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true |  |
+| `IAM_LOGIN_OAUTH_ DISCORD_CLIENT_ID` | "" | String | Discord OAuth Client Id. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_DISCORD_ACTIVE == true |  |
+| `IAM_LOGIN_OAUTH_ DISCORD_CLIENT_SECRET` | "" | String | Discord OAuth Client Secret. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_DISCORD_ACTIVE == true |  |
 | --- |
 | `SCHEDULER_TOKEN` |  | String | A unique, secret token that the scheduler uses for triggering the tasks from outside. Main reason: for the cloud deployment, the scheduler is external and needs to trigger the tasks from outside. |  |
 | `SCHEDULER_INTERVAL` | "0 3 * * *" | String with cron values | Sets the time when the [Scheduler](PROCEED-MS-Scheduler) must run. Default: every day at 3am. |  |
 | `SCHEDULER_JOB_ DELETE_INACTIVE_GUESTS` | 30 | Days as Integer | The timeout for deleting inactive guest accounts. |  |
 | `SCHEDULER_JOB_ DELETE_OLD_ARTIFACTS` | 7 | Days as Integer | The timeout for deleting artifacts with a ref counter of 0.  |  |
-| --- |
-| `NODE_ENV` | "development" | "development", "test", "production"  | Next.js environment variable. Should be set to "production" after building the MS. <br><br>https://nextjs.org/docs/pages/building-your-application/configuring/environment-variables#good-to-know | X |
-| --- |
-| `PROCEED_PUBLIC_STORAGE_ DEPLOYMENT_ENV` | "local" | "local", "cloud"  | Sets the storage system for files which are not stored in the DB. E.g. pictures. `"local"` stores the files on the local file system. [see this wiki page](MS-Storage-of-Large-Files). `"cloud"` stores the files on a Google bucket. <br/><br/> (is starts with `PROCEED_PUBLIC_` because the frontend needs to decide where to store files. in the case of "cloud", it directly writes files into an bucket with a presigned link.) <br><br>_Dependencies if `== "cloud"`:_ STORAGE_CLOUD_ BUCKET_NAME, STORAGE_CLOUD_ BUCKET_CREDENTIALS  |  |
-| `STORAGE_CLOUD_ BUCKET_NAME` | "" | ""  | Name of the Google Bucket where the files should be stored in the case of "cloud" <br><br>_Dependencies:_ PROCEED_PUBLIC_STORAGE_DEPLOYMENT_ENV == cloud |  |
-| `STORAGE_CLOUD_ BUCKET_CREDENTIALS` | "" | ""  | Path of the json-credential-file of the Google Bucket <br><br>_Dependencies:_ PROCEED_PUBLIC_STORAGE_DEPLOYMENT_ENV == cloud |  |
 | --- |
 | `DATABASE_URL` | "" | postgresql://proceed_user:GDUQDm3...EG3g6E@research.proceed-labs.org:5433/proceed_db_research?schema=public |  | X |
 | `PRISMA_???` | "" |   |  | X |
