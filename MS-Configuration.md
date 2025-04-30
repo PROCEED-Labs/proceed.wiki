@@ -65,7 +65,7 @@ const Component = () => {
 | `PROCEED_PUBLIC_ IAM_ONLY_ONE_ ORGANIZATIONAL_SPACE` | "FALSE" | Boolean: "TRUE" or "FALSE" | Only one Organizational Space is allowed in PROCEED MS. (Also no Personal Spaces.) This is useful for local deployment in a company. The organization information is defined in a seed file. It is not possible to switch to another Space. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true | X |
 | --- |
 | `NEXTAUTH_URL` | "" | String/URL, e.g. "https://production.proceed-labs.org"  | Needed for OAuth authentification with `NextAuth.js`. When deploying to production, set the NEXTAUTH_URL environment variable to the canonical URL of your site. https://next-auth.js.org/configuration/options#nextauth_url |  |
-| `NEXTAUTH_SECRET` | "" | String | Used to encrypt the NextAuth.js JWT, and to hash email verification tokens. https://next-auth.js.org/configuration/options#nextauth_secret | X |
+| `NEXTAUTH_SECRET` | "" | String | Production: _required_ <br><br> [Auth.js uses](https://next-auth.js.org/configuration/options#nextauth_secret) this var to 1. encrypt a [session JWT](https://authjs.dev/concepts/session-strategies) used in cookies and 2. to hash Sign In email verification tokens.  | X |
 | `NEXTAUTH_URL_INTERNAL` | "" | String/URL | Optional. https://next-auth.js.org/configuration/options#nextauth_url_internal |  |
 | `IAM_ORG_USER_INVITATION_ENCRYPTION_SECRET` | "" | String  | Used to encrypt JWTs for links in invitation mails for users if an admin in an organizational space wants to add a user via mail. <br><br>_Dependencies:_ PROCEED_PUBLIC_MAILSERVER_ACTIVE == true | X |
 | `SHARING_ENCRYPTION_SECRET` | "" | String | Format? make optional? | X |
