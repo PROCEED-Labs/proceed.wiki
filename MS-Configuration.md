@@ -99,19 +99,10 @@ const Component = () => {
 | `SCHEDULER_INTERVAL` | "0 3 * * *" | String with cron values | Sets the time when the [Scheduler](PROCEED-MS-Scheduler) must run. Default: every day at 3am. |  |
 | `SCHEDULER_JOB_ DELETE_INACTIVE_GUESTS` | 30 | Days as Integer | The timeout for deleting inactive guest accounts. |  |
 | `SCHEDULER_JOB_ DELETE_OLD_ARTIFACTS` | 7 | Days as Integer | The timeout for deleting artifacts with a ref counter of 0.  |  |
-| --- |
+| `---` |  |   |  |  |
+
 
 | `MS_ENABLED_RESOURCES` | "" |   |  | X |
-| --- |
-| `MQTT_SERVER_ADDRESS` | "" |   | URL | X |
-| `MQTT_USERNAME` | "" |   | URL | X |
-| `MQTT_PASSWORD` | "" |   | URL | X |
-| `MQTT_BASETOPIC` | "" |   | URL | X |
-| --- |
-| `` | "" |   |  | X |
-
-
-
 
 ## Settings in Personal and Organizational Spaces
 
