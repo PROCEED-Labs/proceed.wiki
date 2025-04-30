@@ -60,15 +60,18 @@ const Component = () => {
 | `NODE_ENV` | "development" | "development", "test", "production"  | Next.js environment variable. Should be set to "production" after building the MS. <br><br>https://nextjs.org/docs/pages/building-your-application/configuring/environment-variables#good-to-know | X |
 | --- |
 | `NEXTAUTH_URL` | "" | String/URL, e.g. "https://production.proceed-labs.org"  | Needed for OAuth authentification with `NextAuth.js`. When deploying to production, set the NEXTAUTH_URL environment variable to the canonical URL of your site. https://next-auth.js.org/configuration/options#nextauth_url |  |
-| `NEXTAUTH_SECRET` | "" | String | Production: _required_ <br><br> [Auth.js uses](https://next-auth.js.org/configuration/options#nextauth_secret) this var to 1. encrypt a [session JWT](https://authjs.dev/concepts/session-strategies) used in cookies and 2. to hash Sign In email verification tokens.  | X |
 | `NEXTAUTH_URL_INTERNAL` | "" | String/URL | Optional. https://next-auth.js.org/configuration/options#nextauth_url_internal |  |
+| `NEXTAUTH_SECRET` | "" | String | Production: _required_ <br><br> [Auth.js uses](https://next-auth.js.org/configuration/options#nextauth_secret) this var to 1. encrypt a [session JWT](https://authjs.dev/concepts/session-strategies) used in cookies and 2. to hash Sign In email verification tokens.  | X |
 | `IAM_ORG_USER_ INVITATION_ENCRYPTION_ SECRET` | "" | String  | Used to encrypt JWTs for links in invitation mails for users if an admin in an organizational space wants to add a user via mail. <br><br>_Dependencies:_ PROCEED_PUBLIC_MAILSERVER_ACTIVE == true | X |
 | `SHARING_ENCRYPTION_SECRET` | "" | String | Format? make optional? | X |
 | `IAM_GUEST_CONVERSION _REFERENCE_SECRET` | "" | String | Used to encrypt JWTs for links in Sign-In mails to convert a guest user to a normal user. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_MAIL_ACTIVE == true | X |
 | --- |
-| `PROCEED_PUBLIC_STORAGE_ DEPLOYMENT_ENV` | "local" | "local", "cloud"  | Sets the storage system for files which are not stored in the DB. E.g. pictures. `"local"` stores the files on the local file system. [see this wiki page](MS-Storage-of-Large-Files). `"cloud"` stores the files on a Google bucket. <br/><br/> (is starts with `PROCEED_PUBLIC_` because the frontend needs to decide where to store files. in the case of "cloud", it directly writes files into an bucket with a presigned link.) <br><br>_Dependencies if `== "cloud"`:_ STORAGE_CLOUD_ BUCKET_NAME, STORAGE_CLOUD_ BUCKET_CREDENTIALS  |  |
-| `STORAGE_CLOUD_ BUCKET_NAME` | "" | ""  | Name of the Google Bucket where the files should be stored in the case of "cloud" <br><br>_Dependencies:_ PROCEED_PUBLIC_STORAGE_DEPLOYMENT_ENV == cloud |  |
-| `STORAGE_CLOUD_ BUCKET_CREDENTIALS` | "" | ""  | Path of the json-credential-file of the Google Bucket <br><br>_Dependencies:_ PROCEED_PUBLIC_STORAGE_DEPLOYMENT_ENV == cloud |  |
+| `DATABASE_URL` | "" | String | Production: _required_ Connection string to the database [that Prisma uses](https://www.prisma.io/docs/orm/reference/connection-urls#env). E.g. `postgresql://janedoe:mypassword@localhost:5433/proceed_db_research?schema=public`  | X |
+| _Prisma Env Variables_ |  |  | Optional, https://www.prisma.io/docs/orm/reference/environment-variables-reference | X |
+| --- |
+| `PROCEED_PUBLIC_STORAGE_ DEPLOYMENT_ENV` | "local" | "local", "cloud"  | Sets the storage system for files which are not stored in the DB. E.g. pictures. `"local"` stores the files on the local file system. [see this wiki page](MS-Storage-of-Large-Files). `"cloud"` stores the files on a Google bucket. <br/><br/> (is starts with `PROCEED_PUBLIC_` because the frontend needs to decide where to store files. in the case of "cloud", it directly writes files into an bucket with a presigned link.) <br><br>_Dependencies if `== "cloud"`:_ STORAGE_CLOUD_ BUCKET_NAME, STORAGE_CLOUD_ BUCKET_CREDENTIALS  | X |
+| `STORAGE_CLOUD_ BUCKET_NAME` | "" | ""  | Name of the Google Bucket where the files should be stored in the case of "cloud" <br><br>_Dependencies:_ PROCEED_PUBLIC_STORAGE_DEPLOYMENT_ENV == cloud | X |
+| `STORAGE_CLOUD_ BUCKET_CREDENTIALS` | "" | ""  | Path of the json-credential-file of the Google Bucket <br><br>_Dependencies:_ PROCEED_PUBLIC_STORAGE_DEPLOYMENT_ENV == cloud | X |
 | --- |
 | `PROCEED_PUBLIC_ MAILSERVER_ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE" | Activates the possibility for using a mail server in PROCEED (if the connection settings are correct). |  |
 | `MAILSERVER_URL` | "" | String | The URL of the SMTP server to send mails. <br><br>_Dependencies:_ PROCEED_PUBLIC_MAILSERVER_ACTIVE == true |
@@ -97,9 +100,7 @@ const Component = () => {
 | `SCHEDULER_JOB_ DELETE_INACTIVE_GUESTS` | 30 | Days as Integer | The timeout for deleting inactive guest accounts. |  |
 | `SCHEDULER_JOB_ DELETE_OLD_ARTIFACTS` | 7 | Days as Integer | The timeout for deleting artifacts with a ref counter of 0.  |  |
 | --- |
-| `DATABASE_URL` | "" | postgresql://proceed_user:GDUQDm3...EG3g6E@research.proceed-labs.org:5433/proceed_db_research?schema=public |  | X |
-| `PRISMA_???` | "" |   |  | X |
-| --- |
+
 | `MS_ENABLED_RESOURCES` | "" |   |  | X |
 | --- |
 | `MQTT_SERVER_ADDRESS` | "" |   | URL | X |
