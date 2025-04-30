@@ -43,9 +43,9 @@ const Component = () => {
 
 ### Configurable Values of Environment Variables and System Settings
 
-> *_Read-Only_: these configuration values are not changeable at runtime in the System Settings anymore, because they would require to restart the MS and probably delete all data in the DB as well. They can be only set at startup with environment variables. 
+> *_Only-Env_: these configuration values are not changeable at runtime in the System Settings anymore, because they would require to restart the MS and probably delete all data in the DB as well. They can be only set at startup with environment variables. 
 
-| Config Key | Default Value | Type and Values | Explanation| Read-Only* |
+| Config Key | Default Value | Type and Values | Explanation| Only-Env* |
 | --- | --- | --- | --- | --- |
 | `PROCEED_PUBLIC_ PROCESS_DOCUMENTATION_ ACTIVE` | "TRUE" | Boolean: "TRUE" or "FALSE" | Activates the functionalities for process modelling |  |
 | `PROCEED_PUBLIC_ GANTT_ ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE" | Activates the functionalities for the Gantt Editor. (Maybe this variable will be removed later.) <br><br>_Dependencies:_ PROCEED_PUBLIC_PROCESS_DOCUMENTATION_ACTIVE == true |  |
