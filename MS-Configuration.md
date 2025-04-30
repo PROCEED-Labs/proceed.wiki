@@ -67,9 +67,9 @@ const Component = () => {
 | `NEXTAUTH_URL` | "" | String/URL, e.g. "https://production.proceed-labs.org"  | Needed for OAuth authentification with `NextAuth.js`. When deploying to production, set the NEXTAUTH_URL environment variable to the canonical URL of your site. https://next-auth.js.org/configuration/options#nextauth_url |  |
 | `NEXTAUTH_SECRET` | "" | String | Production: _required_ <br><br> [Auth.js uses](https://next-auth.js.org/configuration/options#nextauth_secret) this var to 1. encrypt a [session JWT](https://authjs.dev/concepts/session-strategies) used in cookies and 2. to hash Sign In email verification tokens.  | X |
 | `NEXTAUTH_URL_INTERNAL` | "" | String/URL | Optional. https://next-auth.js.org/configuration/options#nextauth_url_internal |  |
-| `IAM_ORG_USER_INVITATION_ENCRYPTION_SECRET` | "" | String  | Used to encrypt JWTs for links in invitation mails for users if an admin in an organizational space wants to add a user via mail. <br><br>_Dependencies:_ PROCEED_PUBLIC_MAILSERVER_ACTIVE == true | X |
+| `IAM_ORG_USER_ INVITATION_ENCRYPTION_SECRET` | "" | String  | Used to encrypt JWTs for links in invitation mails for users if an admin in an organizational space wants to add a user via mail. <br><br>_Dependencies:_ PROCEED_PUBLIC_MAILSERVER_ACTIVE == true | X |
 | `SHARING_ENCRYPTION_SECRET` | "" | String | Format? make optional? | X |
-| `IAM_GUEST_CONVERSION_REFERENCE_SECRET` | "" | String | Used to encrypt JWTs for links in Sign-In mails to convert a guest user to a normal user. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_MAIL_ACTIVE == true | X |
+| `IAM_GUEST_CONVERSION _REFERENCE_SECRET` | "" | String | Used to encrypt JWTs for links in Sign-In mails to convert a guest user to a normal user. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_MAIL_ACTIVE == true | X |
 | --- |
 | `PROCEED_PUBLIC_ IAM_LOGIN_OAUTH_ GOOGLE_ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE | Activates that users can login and register with Google OAuth. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true | X |
 | `IAM_LOGIN_OAUTH_ GOOGLE_CLIENT_ID` | "" | String | Google OAuth Client Id. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_GOOGLE_ACTIVE == true | X |
