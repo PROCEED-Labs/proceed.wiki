@@ -47,6 +47,11 @@ const Component = () => {
 
 | Config Key | Default Value | Type and Values | Explanation| Only-Env* |
 | --- | --- | --- | --- | --- |
+| `PROCEED_PUBLIC_ GENERAL_MS_LOGO` | "" | String, Filename inside the _/public_ folder  | The default logo for all spaces shown in MS in the left corner |  |
+| `PROCEED_PUBLIC_ GENERAL_DEFAULT_ CURRENCY` | "EUR" | String, [from list](https://github.com/bengourley/currency-symbol-map/blob/master/map.js) | Defines the default currency for the MS |  |
+| `PROCEED_PUBLIC_ GENERAL_DEFAULT_ TIME_FORMAT` | "24" | "12" or "24" | Defines the default time format for the MS |  |
+| `PROCEED_PUBLIC_ GENERAL_DEFAULT_ DATE_FORMAT` | "" | String | TODO, maybe https://www.npmjs.com/package/dateformat |  |
+| --- |
 | `PROCEED_PUBLIC_ PROCESS_DOCUMENTATION_ ACTIVE` | "TRUE" | Boolean: "TRUE" or "FALSE" | Activates the functionalities for process modelling |  |
 | `PROCEED_PUBLIC_ GANTT_ ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE" | Activates the functionalities for the Gantt Editor. (Maybe this variable will be removed later.) <br><br>_Dependencies:_ PROCEED_PUBLIC_PROCESS_DOCUMENTATION_ACTIVE == true |  |
 | `PROCEED_PUBLIC_ PROCESS_AUTOMATION_ ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE" | Activates the functionalities for process execution |  |
