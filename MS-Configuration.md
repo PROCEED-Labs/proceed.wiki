@@ -7,7 +7,7 @@ The Management System (MS) can be configured in multiple ways:
 _Environment Variables_ are given to the MS at startup.  
 _System Settings_ are the **same** settings but in the UI of the admin dashboard. Most settings can be set by a system administrator at runtime, if these settings have not initially set by Environment Variables at MS startup.
 
-The MS System Admin Dashboard shows all possible settings, but they are not always configurable - sometimes just read-only: either it is a setting which can only be configured at startup with Environment Variables (see the following table) or the setting has been configured at startup by Environment Variables.
+The MS System Admin Dashboard shows all possible settings, but they are not always configurable - sometimes they are just _read-only_: either it is a setting which can only be configured at startup with Environment Variables (see the following table) or the setting has been configured at startup by Environment Variables. (If a setting is set via an environment variable, the admin can not change this setting anymore in the UI.)
 
 ### Set Environment Variables 
 
