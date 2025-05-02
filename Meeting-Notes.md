@@ -1,3 +1,27 @@
+## 02.05.25
+
+Felipe:
+-  Admin Dashboard und Env Variablen
+
+Janis:
+- Anish Branch: still comments
+- Settings Page with Sections
+
+Can:
+- Config Editor: jump to Sections, Delete Bug
+
+Kai:
+- Cloud File manager activated
+- PRs
+
+Philipp:
+- List Table
+
+Maxi:
+- table changes included
+- Release and Owners
+
+
 ## 25.04.25
 
 Felipe:
