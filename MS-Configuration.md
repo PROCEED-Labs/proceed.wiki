@@ -104,6 +104,80 @@ const Component = () => {
 
 | `MS_ENABLED_RESOURCES` | "" |   |  | X |
 
+## System Admin Dashboard
+
+All system settings are shown in the Admin Dashboard UI. Usually, an environment variable/system setting should be configurable in the UI by an admin. Its configured value will then be stored in the DB for being used after a restart. 
+
+There are exceptions that make a setting _read-only_ in the UI: 1. if a setting was set at startup by an environment variable, 2. if it is a setting which makes no sense to change it at runtime,  marked as _Only-Env_ in the [table](#configurable-values-of-environment-variables-and-system-settings).
+
+There are also some few settings in the Admin Dashboard which can not be set as environment variables, because that would be too complex (usually lists): _Additional Navigation Elements, Process Modeling Style Rules, Process Import Validation Rules, System MQTT Server, System Process Engines_
+
+And there are some environment variables, which are not shown in the UI: all MS secrets (except OAuth-Provider Secrets).
+
+```
+MS Admin System Dashboard
+    Settings
+        General
+            MS Logo, PROCEED_PUBLIC_GENERAL_MS_LOGO
+            Default Currency, PROCEED_PUBLIC_GENERAL_DEFAULT_CURRENCY           (-> use https://www.npmjs.com/package/currency-symbol-map)
+            Default Time Format, PROCEED_PUBLIC_GENERAL_DEFAULT_TIME_FORMAT     (-> 12h or 24h)
+            Default Date Format, PROCEED_PUBLIC_ GENERAL_DEFAULT_ DATE_FORMAT   (-> maybe: https://www.npmjs.com/package/dateformat)
+            Additional Navigation Elements (no Env Var): list in table format with columns Name*, Icon*, URL*, Show Status   (* = required, "Icon" can be selected from a predefined list, "URL" can be HTTP(S) or MQTT, "Show Status" tests with HTTP GET or MQTT Connection setup if the system is online and shows a green or red dot next to the navigation element)
+
+        Process Documentation, PROCEED_PUBLIC_PROCESS_DOCUMENTATION_ACTIVE: On/Off
+            Process Modeling Style Rules (no Env Var): rule list with checkboxes (popup-modal)
+            Process Import Validation Rules (no Env Var): rule list with checkboxes (popup-modal)
+            Gantt Viewer and Editor, PROCEED_PUBLIC_GANTT_ACTIVE: On/Off
+
+        Process Automation, PROCEED_PUBLIC_PROCESS_AUTOMATION_ACTIVE: On/Off
+            System MQTT Servers (no Env Var): list in table format: Own Name, MQTT-Server Address, Username, Password, Base Topic
+            System Process Engines (no Env Var): list in table format with Own Name, Engine Address
+
+        Config Server, PROCEED_PUBLIC_CONFIG_SERVER_ACTIVE: On/Off
+
+        NODE_ENV                                                (-> read-only because _Only-Env_)
+
+        NEXTAUTH_URL
+
+        DATABASE_URL                                            (-> read-only because _Only-Env_)
+
+        PROCEED_PUBLIC_STORAGE_DEPLOYMENT_ENV                   (-> read-only because _Only-Env_)
+            STORAGE_CLOUD_BUCKET_NAME                           (-> read-only because _Only-Env_)
+            STORAGE_CLOUD_BUCKET_CREDENTIALS                    (-> read-only because _Only-Env_)
+
+        Mail Server Active, PROCEED_PUBLIC_ MAILSERVER_ACTIVE, On/Off
+            MAILSERVER_URL
+            MAILSERVER_PORT
+            MAILSERVER_MS_DEFAULT_MAIL_ADDRESS
+            MAILSERVER_MS_DEFAULT_MAIL_PASSWORD
+
+        PROCEED_PUBLIC_IAM_ACTIVE: On/Off                       (-> read-only because _Only-Env_)
+            PROCEED_PUBLIC_IAM_LOGIN_MAIL_ACTIVE: On/Off        (-> read-only because _Only-Env_)
+            PROCEED_PUBLIC_IAM_LOGIN_USER_PASSWORD_ACTIVE       (-> read-only because _Only-Env_)
+            PROCEED_PUBLIC_IAM_PERSONAL_SPACES_ACTIVE           (-> read-only because _Only-Env_)
+            PROCEED_PUBLIC_IAM_ONLY_ONE_ORGANIZATIONAL_SPACE    (-> read-only because _Only-Env_)
+
+            PROCEED_PUBLIC_IAM_LOGIN_OAUTH_GOOGLE_ACTIVE
+                IAM_LOGIN_OAUTH_GOOGLE_CLIENT_ID
+                IAM_LOGIN_OAUTH_GOOGLE_CLIENT_SECRET
+            PROCEED_PUBLIC_ IAM_LOGIN_OAUTH_ X_ACTIVE
+                IAM_LOGIN_OAUTH_X_CLIENT_ID
+                IAM_LOGIN_OAUTH_X_CLIENT_SECRET
+            PROCEED_PUBLIC_IAM_LOGIN_OAUTH_DISCORD_ACTIVE
+                IAM_LOGIN_OAUTH_DISCORD_CLIENT_ID
+                IAM_LOGIN_OAUTH_DISCORD_CLIENT_SECRET
+
+        "Scheduler"
+            SCHEDULER_TOKEN
+            SCHEDULER_INTERVAL
+            SCHEDULER_JOB_DELETE_INACTIVE_GUESTS
+            SCHEDULER_JOB_DELETE_OLD_ARTIFACTS
+```
+
+
+
+
+
 ## Settings in Personal and Organizational Spaces
 
 _Personal_ and _Organizational_ Spaces are usually the same. They can have the same views and functionality enabled and disabled. The only difference is that a Personal Space is for one user and an Organizational Space is for multiple users. So, Organizational Space have additionally:
