@@ -186,7 +186,7 @@ Every Space has a _Settings_ View, where all Settings can be configured for the 
 
 The _Settings_ and _Management_ View has multiple section for each view/functionality:  
 
-´´´
+```
 Organization / Home
     Settings
         General
@@ -234,7 +234,7 @@ Organization / Home
         Categories: Tabbed Table for different Part of the MS, e.g. Org Structure Categories, Asset Categories, Config Server Categories, etc.
 
         Milestones
-´´´
+```
 
    
 
