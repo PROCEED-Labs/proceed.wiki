@@ -102,8 +102,6 @@ const Component = () => {
 | `---` |  |   |  |  |
 
 
-| `MS_ENABLED_RESOURCES` | "" |   |  | X |
-
 ## System Admin Dashboard
 
 All system settings are shown in the Admin Dashboard UI. Usually, an environment variable/system setting should be configurable in the UI by an admin. Its configured value will then be stored in the DB for being used after a restart. 
@@ -180,35 +178,69 @@ MS Admin System Dashboard
 
 ## Settings in Personal and Organizational Spaces
 
-_Personal_ and _Organizational_ Spaces are usually the same. They can have the same views and functionality enabled and disabled. The only difference is that a Personal Space is for one user and an Organizational Space is for multiple users. So, Organizational Space have additionally:
-1. Meta data about the organization:  Space Name, Description, Contact Phone Number, Contact Mail, Space Logo, Owners (multiple admins allowed)
-1. User, Role and Permission Management
+_Personal_ and _Organizational_ Spaces are usually the same. They can have the same views and functionality enabled and disabled. The only difference is that a Personal Space is for one user and an Organizational Space is for multiple users. So, Organizational Space have additionally: _Users, Roles and Permission Management_
 
-Every Space has a _Settings_ View, where all Settings can be configured for the Space. For Personal Spaces, you can open this view under _My Spaces_ or via the gear icon within the space drop down menu in the top right. For Organizational Spaces, as an Administrator you can directly click on _Settings_ in the left navigation pane. 
+> Actually, a Personal Space can be connected to a Home, for example to automate a smart home. Currently it is not possible to add multiple users to a home, but in the future we will maybe add this functionality. Then, there is nearly no difference between a Personal and an Organizational Space.
 
-The _Settings_ View has multiple section for each view/functionality:  
+Every Space has a _Settings_ View, where all Settings can be configured for the Space, and a _Management_ View, where all business objects for the space are organized. For Personal Spaces, you can open this views under _Home_ in the left navigation pane. For Organizational Spaces, as an Administrator, you can open this views under _Organization_ in the left navigation pane
 
-- Organizational Meta Data (only shown in Organization Spaces, not in Personal Space Settings): Space Name, Description, Contact Phone Number, Contact E-Mail, Space Logo, Owners (multiple admins allowed)
-- "Process Documentation": Option to enable/disable. If enabled, the following subcategories are shown:
-  - Process List: Option to enable/disable
-  - Process Editor: Option to enable/disable
-    - Process Modeling Style Rules
-  - Process Templates: Option to enable/disable
-  - Gantt Viewer and Editor: Option to enable/disable
-  - Import Validation Rules
-- "Process Automation": Option to enable/disable. If enabled, the following subcategories are shown:
-  - Dashboard: Option to enable/disable
-  - Projects: Option to enable/disable
-  - Executions: Option to enable/disable
-  - Machines: Option to enable/disable
-    - Add Execution Machines for a Space
- - "Config Server": Option to enable/disable. If enabled, the following subcategories are shown:
-   - Name of Config Sets
- - "Own Navigation Elements": links (with navigation text and icon) to external systems which can be added/shown to the navigation pane    
+The _Settings_ and _Management_ View has multiple section for each view/functionality:  
 
-As you can see, most settings are separated in sections which are related to the respective environment variables. But they are more fine granular and have multiple sub-sections, usually about every navigational element on the left navigational side. These setting sections and sub-section are not shown, if the respective environment variable is not activated, e.g. if `PROCEED_PUBLIC_PROCESS_DOCUMENTATION` is `false` then the settings sections about documentation and its subsection are not configurable.
+´´´
+Organization / Home
+    Settings
+        General
+            Logo
+            Default Currency
+            Default Time Format
+            Default Date Format
+            Additional Navigation Elements: list in table format with columns Name*, Icon*, URL*, Show Status
 
-One main option in each section is to disable the respective view/functionality for the whole Space. For example, in the settings menu it can be turned off that users of a space can see the _Automation_ view or even more specifically the _Machines_ view. By default, all view are activated. Their access rights are usually better controlled by roles, which can be configured more finely.
+        Process Documentation: On/Off   (-> section only visible if `PROCEED_PUBLIC_PROCESS_DOCUMENTATION_ACTIVE == true`)
+            Process List: On/Off
+            Projects: On/Off
+            Process Editor: On/Off
+            Process Templates: On/Off
+            Process Modeling Style Rules: rule list with checkboxes (popup-modal)
+            Process Import Validation Rules: rule list with checkboxes (popup-modal)
+            Gantt Viewer and Editor: On/Off    (-> section only visible if `PROCEED_PUBLIC_GANTT_ACTIVE == true`)
+                - here will be multiple config options about the BPMN to Gantt transformation
+
+        Process Automation: On/Off   (-> section only visible if `PROCEED_PUBLIC_PROCESS_AUTOMATION_ACTIVE == true`)
+            Dashboard: On/Off
+            Executions: On/Off
+            Machines: On/Off
+                Default Deployment to: "Own Process Engines" or "System Process Engines"
+                Allow Deployment to System Process Engines: On/Off
+                Add Own MQTT Servers: list in table format with Own Name, Server Address, Username, Password, Base Topic    (-> these settings are synced with the Machines page)
+                Add Own Process Engines: list in table format with Own Name, Engine Address                                 (->this setting is synced with the Machines page)
+
+        Config Server: On/Off   (-> section only visible if `PROCEED_PUBLIC_CONFIG_SERVER_ACTIVE == true`)
+            Name of Config Server: String
+            MQTT-Server: Own Name, Server Address, Username, Password, Base Topic
+            MQTT Topics
+
+    Management
+        Organization/Home Info: Name, Description, Contact Phone Number, Contact E-Mail, Owners (one user in Personal Spaces, multiple users allowed in Org Spaces -> will be admins)
+
+        Organization/Home Structure: multiple entries/units in table with Short Name*, Long Name, Description, Part of (reference another parent unit so that a hierachical structure is built up), Categories (multiple entries possible like Tags. predefined: Unit, Building, Room, Factory), Bookable, Location, Linked Assets
+
+        Assets and Items (Explanation in heading that it can be everything: Item in Inventory, Equipment, Tools, Consumable Material, Inspection Instruments): Short Name*, Long Name, Description, Categories (multiple entries possible like Tags. predefined: Inventory Item, Equipment, Tools, Consumable Material), Bookable, Manufacturer, Serial Number, Tags, Stored Quantity, Reserved Quantity, Available Quantity
+
+        Units
+
+        Competencies
+
+        Categories: Tabbed Table for different Part of the MS, e.g. Org Structure Categories, Asset Categories, Config Server Categories, etc.
+
+        Milestones
+´´´
+
+   
+
+As you can see, most settings are separated in sections which are related to the respective environment variables. But they are more fine granular and have multiple sub-sections, usually about every navigational element on the left navigational side. These setting sections and sub-section are not shown, if the respective environment variable is not activated, e.g. if `PROCEED_PUBLIC_PROCESS_DOCUMENTATION` is `false` then the settings sections about documentation and its subsection are not visible.
+
+One main option in each section is to disable the respective view/functionality for the whole Space. For example, in the settings menu it can be turned off that users of a space can see the _Automation_ view or even more specifically the _Machines_ view. By default, all views are activated. Their access rights are usually better controlled by roles, which can be configured more finely.
 
 
 ## User-specific Device Settings
