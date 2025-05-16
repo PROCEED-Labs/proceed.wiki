@@ -1,3 +1,27 @@
+## 16.05.25
+
+Can:
+- new UI table started
+- TODO: REST einbauen
+
+Felipe:
+- Janis PRs: Space Settings und Offline Tasks
+- Bug Fix Editor
+- Systems Admin Dashboard: Settings of Env Variables
+- Pass und Mail Registrierung
+
+Maxi:
+- Compentencies View started
+
+Philipp:
+- Read-Only Liste and Templates
+- TODO: Durations
+
+Kai:
+- Merge PROCEED in TDS
+- E2E-Tests with Firefox: Firefox out
+
+
 ## 02.05.25
 
 Felipe:
