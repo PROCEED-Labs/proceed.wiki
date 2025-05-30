@@ -1,3 +1,28 @@
+## 30.05.25
+Can:
+- config server: new tabellenlayout, short names, new table
+
+Felipe:
+- PRs
+- renamed env variables (but still needs a while for merge)
+- Env: Personal Spaces active
+- Buf Fix: seed file
+- Internationalization in `util` added
+- File Manager: error messages 
+- Script Editor: small bug fix
+- Mail Invitation: 
+- Profile Pictures started
+
+Maxi:
+- Competence Mgmt in MS added + UI
+
+Philipp:
+- TODO: Maxi Branch integration in list branch
+- XOR-Gateay
+
+Kai:
+- internet connection problems
+
 ## 16.05.25
 
 Can:
