@@ -48,9 +48,6 @@ const Component = () => {
 | Config Key | Default Value | Type and Values | Explanation| Only-Env* |
 | --- | --- | --- | --- | --- |
 | `PROCEED_PUBLIC_ GENERAL_MS_LOGO` | "" | String, Filename inside the _/public_ folder  | The default logo for all spaces shown in MS in the left corner |  |
-| `PROCEED_PUBLIC_ GENERAL_DEFAULT_ CURRENCY` | "EUR" | String, [from list](https://github.com/bengourley/currency-symbol-map/blob/master/map.js) | Defines the default currency for the MS |  |
-| `PROCEED_PUBLIC_ GENERAL_DEFAULT_ TIME_FORMAT` | "24" | "12" or "24" | Defines the default time format for the MS |  |
-| `PROCEED_PUBLIC_ GENERAL_DEFAULT_ DATE_FORMAT` | "" | String | TODO, maybe https://www.npmjs.com/package/dateformat |  |
 | --- |
 | `PROCEED_PUBLIC_ PROCESS_DOCUMENTATION_ ACTIVE` | "TRUE" | Boolean: "TRUE" or "FALSE" | Activates the functionalities for process modelling |  |
 | `PROCEED_PUBLIC_ GANTT_ ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE" | Activates the functionalities for the Gantt Editor. (Maybe this variable will be removed later.) <br><br>_Dependencies:_ PROCEED_PUBLIC_PROCESS_DOCUMENTATION_ACTIVE == true |  |
@@ -117,10 +114,7 @@ MS Admin System Dashboard
     Settings
         General
             MS Logo, PROCEED_PUBLIC_GENERAL_MS_LOGO
-            Default Currency, PROCEED_PUBLIC_GENERAL_DEFAULT_CURRENCY           (-> use https://www.npmjs.com/package/currency-symbol-map)
-            Default Time Format, PROCEED_PUBLIC_GENERAL_DEFAULT_TIME_FORMAT     (-> 12h or 24h)
-            Default Date Format, PROCEED_PUBLIC_ GENERAL_DEFAULT_ DATE_FORMAT   (-> maybe: https://www.npmjs.com/package/dateformat)
-            Additional Navigation Elements (no Env Var): list in table format with columns Name*, Icon*, URL*, Show Status   (* = required, "Icon" can be selected from a predefined list, "URL" can be HTTP(S) or MQTT, "Show Status" tests with HTTP GET or MQTT Connection setup if the system is online and shows a green or red dot next to the navigation element)
+            Additional Navigation Elements (no Env Var): list in table format with columns `Name*, Icon*, URL*, Show Status`   (* means _required fields_ , "Icon" can be selected from a predefined list, "URL" can be HTTP(S) or MQTT, "Show Status" tests with HTTP GET or MQTT Connection setup if the system is online and shows a green or red dot next to the navigation element)
 
         Process Documentation, PROCEED_PUBLIC_PROCESS_DOCUMENTATION_ACTIVE: On/Off
             Process Modeling Style Rules (no Env Var): rule list with checkboxes (popup-modal)
@@ -191,9 +185,6 @@ Organization / Home
     Settings
         General
             Logo
-            Default Currency
-            Default Time Format
-            Default Date Format
             Additional Navigation Elements: list in table format with columns Name*, Icon*, URL*, Show Status
 
         Process Documentation: On/Off   (-> section only visible if `PROCEED_PUBLIC_PROCESS_DOCUMENTATION_ACTIVE == true`)
