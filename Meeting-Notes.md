@@ -1,3 +1,32 @@
+## 06.06.25
+
+Felipe:
+- not much until now because of GS
+- profile Pictures
+- bugs detected in permission system
+
+Janis:
+- XOR and OR and Timer Event
+
+Can:
+- new table layout nearly finished
+- jumping to tree item 
+- REST started
+
+Philipp:
+- Process List but currently bug
+
+Maxi:
+- Custom ID in table
+- went on with competence server
+
+
+Kai:
+- Felipe PR
+- Image Upload Bug in Google Cloud: permission corrected
+
+
+
 ## 30.05.25
 Can:
 - config server: new tabellenlayout, short names, new table
