@@ -1,3 +1,31 @@
+## 13.06.25
+
+Can:
+- UI Bugs and UI Scrolling
+- REST-API
+
+Janis:
+- Start Event with UI
+
+Kai:
+- Merge Config Server
+- Link auf /Config
+- Research docker-compose
+- MS docker-compose for self-hosting
+
+Felipe:
+- File Manager flag removed and path calculated
+- Space Settings zu Organizations
+
+Philipp:
+- List View Bugs
+
+Maxi:
+- Matching Service started
+
+
+
+
 ## 06.06.25
 
 Felipe:
