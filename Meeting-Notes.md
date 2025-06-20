@@ -1,3 +1,29 @@
+## 20.06.25
+
+Can:
+- REST API
+- Bug Fixes and Validation
+
+
+Felipe:
+- Logo changeable
+
+Philipp:
+- problems with starting MS
+
+Janis:
+- UserTasks improved
+- Hotfixes for Automation
+- Variables
+
+Kai:
+- github pipeline problem
+- tests improved
+
+Maxi:
+- Server further development
+
+
 ## 13.06.25
 
 Can:
