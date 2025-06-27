@@ -1,3 +1,6 @@
+## 27.06.2025
+- short meeting because of LNDW
+
 ## 20.06.25
 
 Can:
