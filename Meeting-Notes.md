@@ -1,3 +1,26 @@
+## 04.07.2025
+
+Philipp:
+- unzip on windows
+- still open process list
+
+Maxi:
+- Competence Matcing module
+
+Janis:
+- nothing because LNDW
+
+Felipe:
+- new navigational elements
+
+Can:
+- nothing
+
+Kai:
+- reserach server
+
+
+
 ## 27.06.2025
 - short meeting because of LNDW
 
