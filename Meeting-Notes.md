@@ -1,3 +1,26 @@
+## 18.07.2025
+
+Philipp:
+- process list
+
+Felipe:
+- MS_ENABLED_RESOURCES removed
+- seed-file with logo
+- nav elements 
+
+Janis:
+- variables in USerTask UI
+- Instance View: Variables
+
+Kai:
+- TDS
+- Research server new configured 
+
+
+Maxi:
+- Competnece Matching nearly finished
+
+
 ## 04.07.2025
 
 Philipp:
