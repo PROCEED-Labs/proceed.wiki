@@ -1,3 +1,23 @@
+## 25.07.25
+
+Felipe:
+- Passwort ändern/setzen
+
+Janis:
+- Settings update: see if stored
+- Variablen: validierung
+
+Maxi:
+- Competence-Matching-Service
+
+Can:
+- TDS AAS angefangen
+
+Philipp:
+- nealy finished with process list
+
+
+
 ## 18.07.2025
 
 Philipp:
