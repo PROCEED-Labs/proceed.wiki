@@ -77,20 +77,21 @@ const Component = () => {
 | `MAILSERVER_MS_DEFAULT_ MAIL_PASSWORD` | "" | String | The password for the general mail address of the MS. <br><br>_Dependencies:_ PROCEED_PUBLIC_MAILSERVER_ACTIVE == true |  |
 | --- |
 | `PROCEED_PUBLIC_IAM_ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE" | Activates the identity and access management, so that 1. users can register and login, 2. organizations with multiple users and roles/rights can be created. If deactivated (false), resources like processes are created under the default user "Admin".<br/>This setting will consider no existing data about any Spaces in the database. | X |
+| `IAM_MS_ADMIN_DEFAULT_PASSWORD` | "proceed" | String | MS _admin_ password is always set in the seed file (default value, "proceed"), or optional inside this environment variable. This is useful for cloud deployment because another default password can be set. This password can be changed at runtime in the UI on the user page. Then, a restart of the MS does _not_ reset the admin password (even not if set via this env variables). | X |
 | `PROCEED_PUBLIC_ IAM_LOGIN_MAIL_ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE" | Activates that users can login and register via mail. (Mail server settings must be set.) <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true, (PROCEED_PUBLIC_)MAILSERVER_* == true and contactable, NEXTAUTH_URL, NEXTAUTH_SECRET |  |
 | `PROCEED_PUBLIC_ IAM_LOGIN_USER_ PASSWORD_ACTIVE` | "TRUE" | Boolean: "TRUE" or "FALSE | Activates that users can login and register via username and password. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true |  |
 | `PROCEED_PUBLIC_ IAM_PERSONAL_SPACES_ACTIVE` | "TRUE" | Boolean: "TRUE" or "FALSE | `true` activates that users have their own personal space. (Besides being in multiple organizational spaces.) <br/>`False` means that Users don't have an own Personal Space and can only be part of an Organizational Space. They can not register any new user account. Just Organizations can be created. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true | X |
 | `PROCEED_PUBLIC_ IAM_ONLY_ONE_ ORGANIZATIONAL_SPACE` | "FALSE" | Boolean: "TRUE" or "FALSE" | Only one Organizational Space is allowed in PROCEED MS. (Also no Personal Spaces.) This is useful for local deployment in a company. The organization information is defined in a seed file. It is not possible to switch to another Space. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true | X |
 | --- |
-| `PROCEED_PUBLIC_ IAM_LOGIN_OAUTH_ GOOGLE_ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE | Activates that users can login and register with Google OAuth. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true |  |
-| `IAM_LOGIN_OAUTH_ GOOGLE_CLIENT_ID` | "" | String | Google OAuth Client Id. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_GOOGLE_ACTIVE == true |  |
-| `IAM_LOGIN_OAUTH_ GOOGLE_CLIENT_SECRET` | "" | String | Google OAuth Client Secret. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_GOOGLE_ACTIVE == true |  |
-| `PROCEED_PUBLIC_ IAM_LOGIN_OAUTH_ X_ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE | Activates that users can login and register with X OAuth. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true |  |
-| `IAM_LOGIN_OAUTH_ X_CLIENT_ID` | "" | String | X OAuth Client Id. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_X_ACTIVE == true |  |
-| `IAM_LOGIN_OAUTH_ X_CLIENT_SECRET` | "" | String | X OAuth Client Secret. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_X_ACTIVE == true |  |
-| `PROCEED_PUBLIC_ IAM_LOGIN_OAUTH_ DISCORD_ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE | Activates that users can login and register with Discord OAuth. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true |  |
-| `IAM_LOGIN_OAUTH_ DISCORD_CLIENT_ID` | "" | String | Discord OAuth Client Id. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_DISCORD_ACTIVE == true |  |
-| `IAM_LOGIN_OAUTH_ DISCORD_CLIENT_SECRET` | "" | String | Discord OAuth Client Secret. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_DISCORD_ACTIVE == true |  |
+| `PROCEED_PUBLIC_ IAM_LOGIN_OAUTH_ GOOGLE_ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE | Activates that users can login and register with Google OAuth. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true | X |
+| `IAM_LOGIN_OAUTH_ GOOGLE_CLIENT_ID` | "" | String | Google OAuth Client Id. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_GOOGLE_ACTIVE == true | X |
+| `IAM_LOGIN_OAUTH_ GOOGLE_CLIENT_SECRET` | "" | String | Google OAuth Client Secret. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_GOOGLE_ACTIVE == true | X |
+| `PROCEED_PUBLIC_ IAM_LOGIN_OAUTH_ X_ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE | Activates that users can login and register with X OAuth. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true | X |
+| `IAM_LOGIN_OAUTH_ X_CLIENT_ID` | "" | String | X OAuth Client Id. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_X_ACTIVE == true | X |
+| `IAM_LOGIN_OAUTH_ X_CLIENT_SECRET` | "" | String | X OAuth Client Secret. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_X_ACTIVE == true | X |
+| `PROCEED_PUBLIC_ IAM_LOGIN_OAUTH_ DISCORD_ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE | Activates that users can login and register with Discord OAuth. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_ACTIVE == true | X |
+| `IAM_LOGIN_OAUTH_ DISCORD_CLIENT_ID` | "" | String | Discord OAuth Client Id. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_DISCORD_ACTIVE == true | X |
+| `IAM_LOGIN_OAUTH_ DISCORD_CLIENT_SECRET` | "" | String | Discord OAuth Client Secret. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_DISCORD_ACTIVE == true | X |
 | --- |
 | `SCHEDULER_TOKEN` |  | String | A unique, secret token that the scheduler uses for triggering the tasks from outside. Main reason: for the cloud deployment, the scheduler is external and needs to trigger the tasks from outside. |  |
 | `SCHEDULER_INTERVAL` | "0 3 * * *" | String with cron values | Sets the time when the [Scheduler](PROCEED-MS-Scheduler) must run. Default: every day at 3am. |  |
