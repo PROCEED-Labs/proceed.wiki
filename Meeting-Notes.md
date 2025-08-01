@@ -1,3 +1,26 @@
+## 01.08.2025
+
+Maxi:
+- competence matcher
+- next week holiday
+
+Felipe:
+- many auth things
+
+Can:
+- AAS started
+
+Janis:
+- UserTask with Checkboxes
+- file attachment startet
+
+Philipp:
+- bug fixes for process list and tests started
+
+Kai:
+- many PRs merged
+
+
 ## 25.07.25
 
 Felipe:
