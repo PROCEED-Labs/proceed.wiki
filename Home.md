@@ -31,9 +31,7 @@ This wiki documents important information about the internal structures and impl
 ## Documentation concerning _MS_ and _Engine_
 
 - [Functional Architecture: Components of the PROCEED System](Functional-Architecture---Components-of-the-PROCEED-System)
-- [API/Interface: REST, GraphQL, MQTT and WebSocket Interfaces in Engine and MS](REST,-GraphQL,-MQTT-and-WebSocket-Interface-Overview)
-- [API/Interface (Only _Engine_): Process Execution Modification at Runtime (Instance Data)](Process-Instance,-Tokens,-Datastructure-and-REST-Endpoint)
-- [API/Interface: Interface and Structure of the Process File and its related Artifacts]([API]-Interface-and-Structure-of-the-Process-File-and-its-related-Artifacts)
+
 - [API/Interface: Common Functionality on Engine and MS (Config, Logging, Machine, Evaluation)]([API]-Common-Functionality)
 - [Configuration Files of the MS and Engine -- not in `config_default.json`](Config-Files)
 - [Process Validation Rules (for Import, Style Guide and Deployment)](Process-Validation-Rules-(for-Import,-Style-Guide-and-Deployment))
@@ -47,6 +45,8 @@ This wiki documents important information about the internal structures and impl
 - [Storage of large files on the local file system or a Google Cloud Bucket](MS-Storage-of-Large-Files)
 - [Startup ‐ Pre‐Fill Database with Seed File](MS-Startup-‐-Pre‐Fill-Database-with-Seed-File)
 - [Responsive Design in PROCEED](MS-Responsive-Design-in-PROCEED)
+---
+- [MS API: REST Interface](MS-API---REST-Interface-Overview)
 
 
 #### MS Core and Components
@@ -66,6 +66,10 @@ This wiki documents important information about the internal structures and impl
 - [Engine usage, import and build structures](Engine-usage,-import-and-build-structures)
 - [NodeJS Native Part Module System](NodeJS-Native-Part-Module-System)
 - [PROCEED Engine Installation and Setup](PROCEED-Engine-Installation-and-Setup)
+---
+- [API/Interface: REST, GraphQL, MQTT Interfaces of the PROCEED Engine](PROCEED-Engine-API-‐-REST,-GraphQL,-MQTT-Interface-Overview)
+- [API/Interface: Process Execution Modification at Runtime (Instance Data)](PROCEED-Engine-‐-Process-Instance,-Tokens,-Datastructure-and-REST-Endpoint)
+- [API/Interface: Interface and Structure of the Process File and its related Artifacts](PROCEED-Engine-API-‐-Interface-and-Structure-of-the-Process-File-and-its-related-Artifacts)
 
 
 #### Engine Modules:
