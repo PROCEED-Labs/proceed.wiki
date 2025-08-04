@@ -1,37 +1,21 @@
-The Management System and the Engine have APIs to access and modify the data on the respective system. Our goal is to provide the same interfaces for both systems where useful (because both systems handle the same process data). For the specific endpoints, please have a look onto the linked pages of the main wiki page.
-
-Currently, we provide the following interfaces: HTTP(S) (REST), self-implemented GraphQL, MQTT, WebSockets. The interfaces are mapped in a consistent way between all technologies.
+Currently, the _PROCEED Engine_ provides the following interfaces: HTTP (REST), self-implemented GraphQL, MQTT. The interfaces are mapped in a consistent way between all technologies.
 
 # REST API
 
-> Available on the following Systems: Engine, Management System
-
-- The REST API is provided on the Engine and MS
 - The API interface description is separated content-wise to multiple wiki pages. See:
   - [Process-Instance,-Tokens,-Datastructure-and-REST-Endpoint](Process-Instance,-Tokens,-Datastructure-and-REST-Endpoint)
   - [Interface-and-Structure-of-the-Process-File-and-its-related-Artifacts]([API]-Interface-and-Structure-of-the-Process-File-and-its-related-Artifacts)
   - [Common-Functionality]([API]-Common-Functionality)
-- The MS uses it mainly for the Frontend to receive the data
-- The MS has an OpenAPI documentation published on the website about the API: https://docs.proceed-labs.org/msapi.html
-
-## Authentification
-
-- Currently, only the Management System in the production version requires a (user) authentification for REST API calls
-
-**TODO: Descibe the Auth System for REST API calls** 
 
 
 
 # GraphQL
 
-> Available on the following Systems: Engine
+The Engine enables an self-implemented version of an GraphQL interface on all of our REST APIs. In the path, the client can add an `entries` query parameter to specify the properties that you want to retrieve in the response - resulting in kind of an GraphQL API. 
 
-The Engine enables an self-implemented version of an GraphQL interface on all of our REST APIs. 
+> Example: `GET /process/{definitions-Id}/instance/{instanceId}`
 
-Requests to the Engine pass through a middleware that allows for response objects to be filtered on the Engine before they are sent back to the requesting client - resulting in kind of an GraphQL API. 
-The attributes that are to be sent back are specified using the `entries` query parameter.
-
-If the complete response would look like the following: 
+The complete response looks like the following: 
 ```js
 {
   "processId": "<process-id>",
@@ -64,7 +48,8 @@ If the complete response would look like the following:
 }
 ```
 
-Then adding the query `?entries=processId,processInstanceId,log` to the request URL will return:
+Adding the query `GET /process/{definitions-Id}/instance/{instanceId}?entries=processId,processInstanceId,log` to the request URL will return:
+
 ```js
 {
   "processId": "<process-id>",
@@ -98,8 +83,6 @@ It is also possible to filter nested objects or objects inside arrays by definin
 
 
 # MQTT
-
-> Available on the following Systems: Engine, Management System
 
 - If configured, an Engine sends _monitoring data_ to topics and enables the _usage of the REST API_ via MQTT
 - The Management System _receives monitoring_ data via MQTT. Currently it does not send data to MQTT.
@@ -249,15 +232,3 @@ bpmnString: <String>
     - `<BPMN-configured-Topic>/proceed-pms/process/<definitions-id>/instance/<instance-id>` -> last updated by any engine (decentralized approach) 
 
 
-
-
-
-# WebSockets
-
-> Available on the following Systems: Management System
-
-A WebSocket API is available on the Management System. This is used for editing and changing process diagrams collaboratively. 
-
-For editing a process, the BPMN is loaded normally via the REST interface. Afterwards, every change a sent as event from the client to the server via WebSockets. On the server, the change is distributed to all other clients that has the process loaded, so that every client can built a correct version of the current process diagram.
-
-**_%%TODO: explain WebSocket interface (see source code)_**
