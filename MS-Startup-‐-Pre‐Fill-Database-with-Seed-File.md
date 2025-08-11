@@ -72,12 +72,15 @@ export const seedDbConfig: DBSeed = {
 };
 ```
 
-## Attention: no user or organization updated after MS restart
+## Update strategy
 
-Once a user or organization is created, changing its values in the seed file will not update the database. The only way to achieve this, is by changing their UUID (although with users you could have clashing usernames).
+Changes are written to the database only if the seed version is newer (i.e., has a later date) than the current version in the database, or if the database is empty.
 
-The exceptions to this are:
+However, the changes made to the database only create new users, organizations, or roles, they do not update existing ones. This means that if a user or organization already exists in the database, it will not be modified by changes made to the seed file. The MS determines whether a user, organization, or role already exists by checking the UUIDs defined in the seed file.
 
+Here is a list of changes that are applied when the seed file is updated:
+
+- creating new users, organizations
 - adding new members to an organization
 - adding admins to an organization
 - adding roles to an organization
@@ -91,6 +94,7 @@ The DBSeed type defines the expected structure of the seed configuration object.
 
 | Property      | Type                 | Description                           | Required |
 | ------------- | -------------------- | ------------------------------------- | -------- |
+| version       | `string`             | Date string in ISO format.            | Yes      |
 | users         | `UserSeed[]`         | An array of user definitions.         | Yes      |
 | organizations | `OrganizationSeed[]` | An array of organization definitions. | Yes      |
 
@@ -113,24 +117,24 @@ Defines the properties for creating a user.
 
 ### `OrganizationSeed`
 
-| Property           | Type       | Description                                                        | Required |
-| ------------------ | ---------- | ------------------------------------------------------------------ | -------- |
-| id                 | `string`   | A unique identifier (UUID) for the organization.                   | Yes      |
-| name               | `string`   | The name of the organization.                                      | Yes      |
-| description        | `string`   | A description of the organization.                                 | Yes      |
-| contactPhoneNumber | `string`   | A contact phone number (only german phone numbers are allowed.     |          |
-| contactEmail       | `string`   | A contact E-Mail address.                                          |          |
-| owner              | `string`   | The username of owner of the organization.                         | Yes      |
-| members            | `string[]` | List of usernames that will be part of the organization            | Yes      |
-| admins             | `string[]` | List of usernames that will be administrators of the organization. | Yes      |
-| roles              | `Role[]`   |                                                                    |          |
-
- <!-- TODO:         | spaceLogo  | `string`                                                           | A url to the organization's logo. |     | --> |
+| Property           | Type       | Description                                                                | Required |
+| ------------------ | ---------- | -------------------------------------------------------------------------- | -------- |
+| id                 | `string`   | A unique identifier (UUID) for the organization.                           | Yes      |
+| name               | `string`   | The name of the organization.                                              | Yes      |
+| description        | `string`   | A description of the organization.                                         | Yes      |
+| contactPhoneNumber | `string`   | A contact phone number (only german phone numbers are allowed.             |          |
+| contactEmail       | `string`   | A contact E-Mail address.                                                  |          |
+| spaceLogo          | `string`   | The path to an image in the public folder (Needs to start with "public/"). |          |
+| owner              | `string`   | The username of owner of the organization.                                 | Yes      |
+| members            | `string[]` | List of usernames that will be part of the organization                    | Yes      |
+| admins             | `string[]` | List of usernames that will be administrators of the organization.         | Yes      |
+| roles              | `Role[]`   |                                                                            |          |
 
 ### `Role`
 
 | Property    | Type          | Description                                                                                                                                      | Required |
 | ----------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------- |
+| id          | `string`      | A unique identifier (UUID) for the role.                                                                                                         | Yes      |
 | name        | `string`      | Name of the role.                                                                                                                                | Yes      |
 | description | `string`      | Description for the role.                                                                                                                        |          |
 | note        | `string`      | Note for the role, this is displayed to users who can edit the role. The note cannot be changed after it has been set.                           |          |
