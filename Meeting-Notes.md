@@ -1,3 +1,7 @@
+## 12.08.2025
+
+Felipe und Kai, other on holdiays
+
 ## 01.08.2025
 
 Maxi:
