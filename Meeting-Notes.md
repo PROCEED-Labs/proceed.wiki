@@ -1,3 +1,17 @@
+## 19.08.2025
+
+Janis:
+- Files in UserTasks
+
+Felipe:
+- MS Auth things and fixes
+- permission and role system updated
+
+Can:
+- 
+
+
+
 ## 12.08.2025
 
 Felipe und Kai, other on holdiays
