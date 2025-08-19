@@ -8,7 +8,10 @@ Felipe:
 - permission and role system updated
 
 Can:
-- 
+- TDS AAS export
+
+Maxi:
+- Competence improvement
 
 
 
