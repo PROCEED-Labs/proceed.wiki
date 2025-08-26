@@ -1,3 +1,15 @@
+## 26.08.2025
+
+Kai:
+- Bug Fix of critical shudown: bcrypt native module replaced
+
+Can:
+- aas and new structure
+
+Janis:
+- PRs
+- pictures in userTasks
+
 ## 19.08.2025
 
 Janis:
