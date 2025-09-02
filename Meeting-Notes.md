@@ -1,3 +1,13 @@
+### 02.09.2025
+
+Janis:
+- UserTask: image linking bug in ms
+- UserTask: images from url or variable
+- UserTask: text with links
+
+Can:
+- TDS improvements with new structure
+
 ## 26.08.2025
 
 Kai:
