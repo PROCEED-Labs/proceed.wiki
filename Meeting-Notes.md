@@ -1,4 +1,12 @@
-### 02.09.2025
+## 09.09.2025
+
+Can:
+- new structure
+- more on backend
+
+Janis, Kai, Zain, Maxi
+
+## 02.09.2025
 
 Janis:
 - UserTask: image linking bug in ms
