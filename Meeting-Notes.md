@@ -1,3 +1,33 @@
+## 16.09.2025
+
+Can:
+- new structure implemented in backend and DB 
+
+Zain:
+- TDS UI
+
+Kai:
+- Bug Fixes
+- MCP-Protcol integration
+
+Felipe:
+- bug REST communication 
+- scheduler implemented
+- logo update
+
+Janis:
+- PR updated and bug fixes: user ownerships
+- Generic UserTask Table View
+- UT: tables improved
+
+Philipp:
+- process list continue
+
+Maxi:
+- comparison of different models
+
+
+
 ## 09.09.2025
 
 Can:
