@@ -93,10 +93,11 @@ const Component = () => {
 | `IAM_LOGIN_OAUTH_ DISCORD_CLIENT_ID` | "" | String | Discord OAuth Client Id. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_DISCORD_ACTIVE == true | X |
 | `IAM_LOGIN_OAUTH_ DISCORD_CLIENT_SECRET` | "" | String | Discord OAuth Client Secret. <br><br>_Dependencies:_ PROCEED_PUBLIC_IAM_LOGIN_OAUTH_DISCORD_ACTIVE == true | X |
 | --- |
-| `SCHEDULER_TOKEN` |  | String | A unique, secret token that the scheduler uses for triggering the tasks from outside. Main reason: for the cloud deployment, the scheduler is external and needs to trigger the tasks from outside. |  |
-| `SCHEDULER_INTERVAL` | "0 3 * * *" | String with cron values | Sets the time when the [Scheduler](PROCEED-MS-Scheduler) must run. Default: every day at 3am. |  |
-| `SCHEDULER_JOB_ DELETE_INACTIVE_GUESTS` | 30 | Days as Integer | The timeout for deleting inactive guest accounts. |  |
-| `SCHEDULER_JOB_ DELETE_OLD_ARTIFACTS` | 7 | Days as Integer | The timeout for deleting artifacts with a ref counter of 0.  |  |
+| `SCHEDULER_INTERNAL_ACTIVE` | true | Boolean | Whether to activate the internal scheduler. For the cloud, it should be deactivated since we use the scheduler of the cloud provider. | x |
+| `SCHEDULER_INTERNAL_INTERVAL` | "0 3 * * *" | String with cron values | Sets the time when the [Scheduler](PROCEED-MS-Scheduler) should run. Default: every day at 3am. Hint: The scheduler only needs to run once to trigger a route at the MS. Inside the MS, there are multiple "Jobs" (Scheduling Tasks), which will run after the trigger. | x |
+| `SCHEDULER_SECURITY_TOKEN` |  | String | A unique, secret token that the MS expects and that the scheduler uses for triggering the tasks from outside. Main reason: for the cloud deployment, the scheduler is external and needs to trigger the tasks from outside. But we don't want to allow others to also trigger the scheduling tasks. |  |
+| `SCHEDULING_TASK_ DELETE_INACTIVE_GUESTS` | 30 | Days as Integer | This is a hard-coded "Job" (Scheduling Task) inside the MS which runs after triggered by the Scheduler: it checks if there are Guest accounts that have not been used for this specified _time_. If older, the task will delete these inactive guest accounts. |  |
+| `SCHEDULING_TASK_ DELETE_OLD_ARTIFACTS` | 7 | Days as Integer | This is a hard-coded "Job" (Scheduling Task) inside the MS which runs after triggered by the Scheduler: it checks if there are unused artifacts (ref counter == 0) accounts that have not been used for this specified _time_. If older, the task will delete these unused artifacts.  |  |
 | `---` |  |   |  |  |
 
 
