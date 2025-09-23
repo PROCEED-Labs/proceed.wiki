@@ -1,3 +1,27 @@
+## 23.09.2025
+
+Zain:
+- TDS GUI improvements
+
+Janis:
+- Tasklist with Numbers of open Tasks
+
+Felipe:
+- UserTasks UI updates
+- UserTasks upload of images: bug with reference counter
+- scheduler started
+
+Kai:
+- MCP research
+
+Philipp:
+- working at the review
+
+Maxi:
+- assessing multiple matching systems
+
+
+
 ## 16.09.2025
 
 Can:
