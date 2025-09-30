@@ -1,3 +1,26 @@
+## 30.09.2025
+
+Felipe:
+- scheduler
+- script tasks started
+
+Zain:
+- TDS improvements
+
+Kai:
+- Transformations
+- standalone docker
+- MCP versus A2A protocol
+
+Maxi:
+- matching service: tweaking of the values
+
+Janis:
+- UserTask Editor
+
+Philipp:
+- Process List Review nearly finished
+
 ## 23.09.2025
 
 Zain:
