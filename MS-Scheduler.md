@@ -2,7 +2,8 @@ The PROCEED Management System has a _Scheduler_ to trigger actions (we call them
 
 Since we target two deployment environments - cloud and self-hosted - we use different Scheduler implementations. In the cloud, we use the pre-existing scheduler of the cloud provider which triggers the Scheduling Tasks via a REST call. For the self-hosted deployment, we use our own scheduler based on [the `cron` lib](https://www.npmjs.com/package/cron) which calls the Scheduling Tasks internally.
 
-<img width="1798" height="555" alt="image" src="https://github.com/user-attachments/assets/c77a4a15-938f-4891-b0d2-398ee252117b" />
+<img width="1352" height="739" alt="image" src="https://github.com/user-attachments/assets/942a3453-0b78-4b46-99fb-ebb1a6c35ebd" />
+
 
 
 ## Configuring the Schedulers
