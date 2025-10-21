@@ -1,3 +1,24 @@
+## 21.10.2025
+
+Felipe:
+- script server
+- pause and stop of processes
+
+Janis:
+- PR
+- opening and closing of parent elements
+
+Philipp:
+- process list
+
+Zain:
+- many points from the config issue
+
+Kai:
+- MCP integration
+
+
+
 ## 30.09.2025
 
 Felipe:
