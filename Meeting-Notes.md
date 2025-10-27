@@ -1,3 +1,32 @@
+## 27.10.2025
+
+Felipe:
+- Stop and Resume
+- PR
+- Bug Fix: image storage
+- Scritp Tasks
+
+Janis:
+- UserTask issues
+
+Maxi:
+- Competence Matcher into PROCEED
+
+Can:
+- AAS and REST
+
+Zain:
+- UI in TDS
+
+Philipp:
+- process list
+- welcome page started
+
+Kai:
+- pop-up for PROCEED Labs
+- TDS stuff 
+
+
 ## 21.10.2025
 
 Felipe:
