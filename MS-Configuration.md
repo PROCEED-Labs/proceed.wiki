@@ -50,8 +50,10 @@ const Component = () => {
 | `PROCEED_PUBLIC_ GENERAL_MS_LOGO` | "" | String, Filename inside the _/public_ folder  | The default logo for all spaces shown in MS in the left corner |  |
 | --- |
 | `PROCEED_PUBLIC_ PROCESS_DOCUMENTATION_ ACTIVE` | "TRUE" | Boolean: "TRUE" or "FALSE" | Activates the functionalities for process modelling |  |
-| `PROCEED_PUBLIC_ GANTT_ ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE" | Activates the functionalities for the Gantt Editor. (Maybe this variable will be removed later.) <br><br>_Dependencies:_ PROCEED_PUBLIC_PROCESS_DOCUMENTATION_ACTIVE == true |  |
+| `PROCEED_PUBLIC_ GANTT_ ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE" | Activates the functionalities for the Gantt Editor. (Maybe this variable will be removed later.) <br><br>_Dependencies:_ `PROCEED_PUBLIC_PROCESS_DOCUMENTATION_ACTIVE == true` |  |
 | `PROCEED_PUBLIC_ PROCESS_AUTOMATION_ ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE" | Activates the functionalities for process execution |  |
+| `PROCEED_PUBLIC_ COMPETENCE_MATCHING_ ACTIVE` | "TRUE" | Boolean: "TRUE" or "FALSE" | Activates the functionalities to assign competencies to users and to start the matching process within the process editor for UserTasks. <br><br>_Dependencies:_ `PROCEED_PUBLIC_PROCESS_DOCUMENTATION_ACTIVE == true` and `PROCEED_PUBLIC_PROCESS_AUTOMATION_ACTIVE == true` |  |
+| `PROCEED_PUBLIC_ PROCESS_AUTOMATION_ SERVICE_TASK_ ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE" | Activates the Service Task Editor for creating execution instructions for process execution. <br><br>_Dependencies:_ `PROCEED_PUBLIC_PROCESS_DOCUMENTATION_ACTIVE == true` and `PROCEED_PUBLIC_PROCESS_AUTOMATION_ACTIVE == true` |  |
 | `PROCEED_PUBLIC_ CONFIG_SERVER_ ACTIVE` | "FALSE" | Boolean: "TRUE" or "FALSE" | Activates the functionalities for the production machine configuration server |  |
 | --- |
 | `NODE_ENV` | "development" | "development", "test", "production"  | Next.js environment variable. Should be set to "production" after building the MS. <br><br>https://nextjs.org/docs/pages/building-your-application/configuring/environment-variables#good-to-know | X |
