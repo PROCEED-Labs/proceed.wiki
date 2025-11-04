@@ -1,3 +1,29 @@
+## 03.11.2025
+
+Can:
+- bug fixes and smaller improvements
+- versioning started
+
+Zain:
+- Release modal
+- Advanced Section
+
+Felipe:
+- TDS Config Server: Release
+- Stop and Resume Bug on Engine
+- NextJS version update to 16
+
+Janis:
+- UserTask Checkbox is stored
+- worked on unfinished PRs
+
+Philipp:
+- Process List
+- Welcome Page
+
+
+
+
 ## 27.10.2025
 
 Felipe:
