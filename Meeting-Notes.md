@@ -1,3 +1,24 @@
+## 10.11.2025
+
+Felipe:
+- pause and stop finished
+
+Janis:
+- UserTasks Bug Fixes and improvements
+
+Can and Zain:
+- Versioning
+- Sections
+
+Philipp:
+- PR Process List
+- Welcome: scrolling fixed
+
+Maxi:
+- Competence Matcher
+
+
+
 ## 03.11.2025
 
 Can:
