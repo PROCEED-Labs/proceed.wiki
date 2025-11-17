@@ -1,3 +1,29 @@
+## 17.11.2025
+
+Felipe:
+- Pause and Resume: tests failing
+
+Can:
+- Config Server: create Versions works
+- TODO: getting new version
+
+Zain:
+- Config: new UI structure
+- English selection
+
+Janis:
+- UT: File Upload
+
+Philipp:
+- Start Page: nearly finished
+- todo: lazy loading of favorite processes
+
+Maxi:
+- competence matcher settings in env
+- some problems with deployment pipeline
+
+
+
 ## 10.11.2025
 
 Felipe:
