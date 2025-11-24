@@ -1,3 +1,30 @@
+## 24.11.2025
+
+Felipe:
+- Stop and Resume Bug Fixes
+- PR Review
+- Blockly
+- Execution Issue
+
+Can:
+- Versioning
+
+Philipp:
+- Start Page with Lazy Loading
+
+Janis:
+- TaskList mit Counter
+- Temp Variablen
+
+Maxi:
+- competence Matcher env variable
+- Bug Fix Matching Server: Thread Error stabalized
+
+Kai:
+- TDS
+
+
+
 ## 17.11.2025
 
 Felipe:
