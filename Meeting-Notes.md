@@ -1,3 +1,23 @@
+## 01.12.2025
+
+Janis:
+- Variable Handling
+- Automation activated
+
+Felipe:
+- open multiple scripts for script tasks
+- error handling started
+
+Philipp:
+- Start Page
+
+Zain, Can, and Kai:
+- Versioning
+
+Maxi:
+- Improving the Competence Matcher
+
+
 ## 24.11.2025
 
 Felipe:
