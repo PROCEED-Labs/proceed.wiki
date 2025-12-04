@@ -85,7 +85,7 @@ For testing the validity of a BPMN XML process, e.g. [this one](https://docs.pro
     1. don't _support_ every XML element, e.g. `schemaLocation` (XML schema version only 1.0?)
     1. don't implement every XSD Type, e.g. ID
 
-- go into the dir `docs/static/xsd` of the xsd file: there are already the _BPMN XSD files_, a `Test_BPMN_XML.bpmn` file, the `XSD-PROCEED.xsd` and a `XSD-TEST-Parent-File.xsd` file
+- go into the dir `public/xsd` of the xsd file: there are already the _BPMN XSD files_, a `Test_BPMN_XML.bpmn` file, the `XSD-PROCEED.xsd` and a `XSD-TEST-Parent-File.xsd` file
     - the latter contains the [`import` of the local `BPMN_2_XSD-BPMN20.xsd` and the `XSD-PROCEED.xsd` file](https://stackoverflow.com/questions/17002324/xmllint-validate-an-xml-file-against-two-xsd-schemas-envelope-payload), the online URLs in `schemaLocation` are not used (not supported by this tools)
   - the _BPMN XSD files_ are modified for strict evaluation (`processContents="lax"` attribute is removed)
 - everything you want to change, test it directly in `XSD-PROCEED.xsd` and `Test_BPMN_XML.bpmn`
