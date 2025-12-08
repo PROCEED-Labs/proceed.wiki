@@ -1,3 +1,33 @@
+## 08.12.2025
+
+Janis:
+- executable
+- deploy into Version modal
+
+Can:
+- two versioning bug with machine datasets
+- other small bugs
+
+Zain:
+- last versioning features config server
+
+felipe:
+- multiple script tasks
+- new error handling
+
+Philipp:
+- Start Page: responsive
+
+Maxi:
+- Preparing Matching service
+
+Kai:
+- Next Update vulnerability
+- TDS code
+- Pipeline: Main Bug with google images
+- Pipeline: PR import of images
+
+
 ## 01.12.2025
 
 Janis:
