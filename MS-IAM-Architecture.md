@@ -27,12 +27,6 @@
 
 - Poll policies on container startup from Cloud Storage, so that OPA can enforce the policies for authorization
 
-#### MS Server <> Auth0
-
-- Authentication via Authorization Code Flow with PKCE (see following section)
-- Get userinfo from Auth0
-- Create user at Auth0
-
 ## Login (OpenID Connect/Oauth)
 
 ![sequence_diagram](uploads/37c623a0069b0c071db6ea5a0f8c7a7a/sequence_diagram.png)
