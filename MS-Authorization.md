@@ -17,7 +17,7 @@ All of these apply on a per-space basis, meaning they only apply to the space th
 
 ### Resources and Actions
 
-While the concept of permissions may seem straightforward, their implementation is more nuanced than simply following the tuples stored within roles. When creating an ability (see [casl section](TODO:LINK)), the permissions are transformed into new tuples with more complex conditions. This transformation is handled in `src/management-system-v2/lib/authorization/caslRules.ts`.
+While the concept of permissions may seem straightforward, their implementation is more nuanced than simply following the tuples stored within roles. When creating an ability (see [casl section](<(#ms-roles-in-casl)>)), the permissions are transformed into new tuples with more complex conditions. This transformation is handled in `src/management-system-v2/lib/authorization/caslRules.ts`.
 
 The MS currently supports the following resources (defined in `src/management-system-v2/lib/ability/caslAbility.ts`):
 
@@ -110,7 +110,7 @@ An ability is built with a list of rules that depend on 4 parameters (last 3 are
 
 2. **Subject**
 
-   The subject or subject type that you want to check the user action on. In our case, it is either a [Resource type or Resource instance](TODO:LINK).
+   The subject or subject type that you want to check the user action on. In our case, it is either a [Resource type or Resource instance](#terminology).
 
 3. **Fields**
 
