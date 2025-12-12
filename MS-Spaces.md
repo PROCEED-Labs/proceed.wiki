@@ -5,7 +5,7 @@ This page gives a high-level overview of spaces in PROCEED.
 **Spaces** (originally called environments) are isolated workspaces within the PROCEED Management System where users can create and manage their assets. They provide a multi-tenant architecture that enables both individual work and team collaboration while maintaining strict data isolation between different tenants.
 
 > [!NOTE]
-> Spaces were originally called "environments" in PROCEED's development. While we've renamed them to "spaces" for clarity, both terms are still used throughout the codebase and documentation. You may see references to `environmentId`, `getCurrentEnvironment()`, or similar environment-related naming.
+> Spaces were originally called "environments" in PROCEED's development. While we've renamed them to "spaces" for clarity, both terms are still used throughout the codebase and documentation.
 
 ## Concept
 
