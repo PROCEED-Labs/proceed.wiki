@@ -38,7 +38,6 @@ In client-side components, you can use the `useSession` hook to access NextAuth'
 
 import { useSession } from "next-auth/react";
 
-// This does not include error handling!
 export function ClientComponent() {
   const { data: session, status } = useSession();
 
