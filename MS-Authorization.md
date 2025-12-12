@@ -17,7 +17,7 @@ All of these apply on a per-space basis, meaning they only apply to the space th
 
 ### Resources and Actions
 
-While the concept of permissions may seem straightforward, their implementation is more nuanced than simply following the tuples stored within roles. When creating an ability (see [casl section](<(#ms-roles-in-casl)>)), the permissions are transformed into new tuples with more complex conditions. This transformation is handled in `src/management-system-v2/lib/authorization/caslRules.ts`.
+While the concept of permissions may seem straightforward, their implementation is more nuanced than simply following the tuples stored within roles. When creating an ability (see [CASL section](#ms-roles-in-casl)), the permissions are transformed into new tuples with more complex conditions. This transformation is handled in `src/management-system-v2/lib/authorization/caslRules.ts`.
 
 The MS currently supports the following resources (defined in `src/management-system-v2/lib/ability/caslAbility.ts`):
 
