@@ -51,6 +51,7 @@ This wiki documents important information about the internal structures and impl
 
 #### MS Core and Components
 
+- [Spaces](MS-Spaces)
 - [HTML Editor: generated HTML Code](MS-HTML-Editor)
 - [Identity & Access Management: Authentication](MS-Authentication)
 - [Identity & Access Management: Authorization](MS-Authorization)
