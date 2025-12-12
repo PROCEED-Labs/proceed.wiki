@@ -2,7 +2,9 @@
 
 ## Concept
 
-The PROCEED MS uses a Role-Based Access Control system to manage user authorization and determine what actions a user can perform. Roles are bundles of permissions that are granted to users. A user can have multiple roles, and all the permissions of the roles are additively combined. That is, by adding a permission, a user can never do less than before.
+The PROCEED MS uses a Role-Based Access Control system to manage user authorization and determine what actions a user can perform. Roles are bundles of permissions that are granted to users. A user can have multiple roles, and all the permissions of the roles are additively combined. That is, by adding a permission, a user can never do less than before. All of these apply on a per-space basis, meaning they only apply to the space they are part of.
+
+Roles only exist for organizations, personal spaces also use the role system internally since they share the same server endpoints. In personal spaces, the owner (the space's only user) is automatically granted permission to carry out all actions.
 
 ### Terminology
 
@@ -12,8 +14,6 @@ The following terms are important to understand the role system in the MS:
 - **Action**: An action is a specific operation that can be performed on a resource, e.g., view, update, create, delete.
 - **Permission**: A permission is a tuple consisting of a resource type and a list of actions that specifies which actions a user can perform on resource instances. Optionally, a permission can have conditions that must be met by resource instances for the user to be able to perform the actions.
 - **Role**: A role is a set of permissions. Roles can be assigned to users, who then inherit the role's permissions. Roles can have expiration dates, after which all permissions are revoked.
-
-All of these apply on a per-space basis, meaning they only apply to the space they are part of.
 
 ### Resources and Actions
 
@@ -49,6 +49,10 @@ The MS resources were chosen to enable the system to use only CRUD actions (defi
 > `manage` is an alias that represents `update`, `create`, and `delete` (it is not stored as a combination of these as you'll see in the next section).
 >
 > `admin` is an action that, when allowed, permits the user to carry out any action. In some places in the MS, `admin` is explicitly checked, and it is not sufficient to have permission to carry out all other actions.
+
+### System admin
+
+System admins are automatically granted every permission for every environment.
 
 ### Storage of Permissions for Roles
 
