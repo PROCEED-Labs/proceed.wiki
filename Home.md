@@ -52,7 +52,7 @@ This wiki documents important information about the internal structures and impl
 #### MS Core and Components
 
 - [HTML Editor: generated HTML Code](MS-HTML-Editor)
-- [Identity & Access Management: Authentication](MS-IAM-Authentication)
+- [Identity & Access Management: Authentication](MS-Authentication)
 - [Identity & Access Management: Authorization](MS-Authorization)
 - [Scheduler: Triggering Actions after a Defined Timeout](MS-Scheduler)
 
