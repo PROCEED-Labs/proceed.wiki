@@ -42,3 +42,6 @@ Roles can be associated with specific folders, and their permissions cascade dow
 ## Overview
 
 The following diagram shows a conceptual overview of how everything in the MS is related (keep in mind that this does not directly reflect database models)
+
+<img width="100%" height="auto" alt="concept_uml" src="https://github.com/user-attachments/assets/0e2246f1-8de9-46fe-9d3c-120fbddef30b" />
+
