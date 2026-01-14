@@ -47,6 +47,7 @@ This wiki documents important information about the internal structures and impl
 - [Responsive Design in PROCEED](MS-Responsive-Design-in-PROCEED)
 ---
 - [MS API: REST Interface](MS-API---REST-Interface-Overview)
+- [Chatbot LLM: MCP-Interactions with the PROCEED MS](MS-LLM-MCP-Interactions)
 
 
 #### MS Core and Components
