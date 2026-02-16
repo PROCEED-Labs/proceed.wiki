@@ -24,10 +24,6 @@ An Instance in a PROCEED Engine has the following data structure:
   "processInitiatorId": "<uuid>", 
   "spaceIdOfProcessInitiator": "<uuid>",
 
-This info should not be stored inside the BPMN, so that the BPMN is transferable to other MS (market place).
-
-
-
   "globalStartTime": <number: date-time in ms since 1.1.1970>,
   "instanceState": [
     "PAUSING||PAUSED||STOPPED", // variant 1: single status
