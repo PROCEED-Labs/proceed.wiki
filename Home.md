@@ -78,7 +78,7 @@ This wiki documents important information about the internal structures and impl
   - [Engine Network Discovery](PROCEED-Engine-Network-Discovery)
   - [Network Abstraction: Communication and Procotol Abstraction](PROCEED-Engine-Network-Abstraction)
 - [Process (Instance) Manager Module](PROCEED-Engine-Process-Manager-Module)
-  - [Process Instance and Tokens and REST Endpoints (API/Interface)](Process-Instance,-Tokens,-Datastructure-and-REST-Endpoint)
+  - [Process Instance and Tokens and REST Endpoints (API/Interface)](PROCEED-Engine-‐-Process-Instance,-Tokens,-Datastructure-and-REST-Endpoint)
   - [Decider, Constraints and Examples](Decision-Making)
   - [Script execution environment for ScriptTasks and making services for it](Script-Executor)
 - Machine Module
