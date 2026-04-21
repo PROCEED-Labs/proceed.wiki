@@ -52,9 +52,17 @@ An Instance in a PROCEED Engine has the following data structure:
       "localExecutionTime": <number: time in ms>,
       "currentFlowNodeProgress": <number: 0-100>,  //  <-- cleared after FlowNode
       "actualOwner": ["c0923d63-753f-4c12-a41a-7f6a179ccc83", "e6915b75-ac0e-454a-9ad3-3fae08d5576e"],  //  <-- user ids who work on a usertask
-      "intermediateVariablesState": {  // cleared after flow node
+      "variablesIntermediateState": {  // cleared after flow node
         "a": 20
       },
+      "variablesDirectChangesInProcessInstanceScope": [  // cleared after flow node
+        {
+            "variableName": "StringVar",
+            "oldValue": "aaa",
+            "newValue": "Set 0",
+            "time": 1776763628614
+        }
+      ],
       "milestones": {     //  <-- optional, cleared after FlowNode
             "<milestone-id>": <number: 0-100>,
             "<milestone-id>": <number: 0-100>,
@@ -77,9 +85,10 @@ An Instance in a PROCEED Engine has the following data structure:
       "localExecutionTime": <number: time in ms>,
       "currentFlowNodeProgress": <number: 0-100>,  //  <-- cleared after FlowNode
       "actualOwner": ["c0923d63-753f-4c12-a41a-7f6a179ccc83", "e6915b75-ac0e-454a-9ad3-3fae08d5576e"],  //  <-- user ids who work on a usertask
-      "intermediateVariablesState": {  // cleared after flow node
+      "variablesIntermediateState": {  // cleared after flow node
         "b": 35
       },
+      "variablesDirectChangesInProcessInstanceScope": [ ],
       "milestones": {     //  <-- optional, cleared after FlowNode
             "<milestone-id>": <number: 0-100>,
             "<milestone-id>": <number: 0-100>,
@@ -96,16 +105,16 @@ An Instance in a PROCEED Engine has the following data structure:
     "a": {
       "value": 10,
       "log": [
-        { "changedTime": <number: date-time in ms since 1.1.1970>, "changedBy": "<flow-node-id>", "oldValue": <old-process-value> },
-        { "changedTime": <number: date-time in ms since 1.1.1970>, "changedBy": "<flow-node-id>", "oldValue": <old-process-value> },
+        { "changedTime": <number: date-time in ms since 1.1.1970>, "changedBy": "<flow-node-id>", "newValue": <new-process-value>, "oldValue": <old-process-value> }, // "oldValue" is omitted if it is the first value initialization, "changedBy" is omitted if the value was set by a start event form
+        { "changedTime": <number: date-time in ms since 1.1.1970>, "changedBy": "<flow-node-id>", "newValue": <new-process-value>, "oldValue": <old-process-value> },
         ...
       ]
     },
     "name": {
       "value": "max",
       "log": [
-        { "changedTime": <number: date-time in ms since 1.1.1970>, "changedBy": "<flow-node-id>", "oldValue": <old-process-value> },
-        { "changedTime": <number: date-time in ms since 1.1.1970>, "changedBy": "<flow-node-id>", "oldValue": <old-process-value> },
+        { "changedTime": <number: date-time in ms since 1.1.1970>, "changedBy": "<flow-node-id>", "newValue": <new-process-value>, "oldValue": <old-process-value> },
+        { "changedTime": <number: date-time in ms since 1.1.1970>, "changedBy": "<flow-node-id>", "newValue": <new-process-value>, "oldValue": <old-process-value> },
         ...
       ]
   },
@@ -174,7 +183,7 @@ An Instance in a PROCEED Engine has the following data structure:
 | spaceIdOfProcessInitiator | The Space-Id of the user and its global Data Store. |  |  | X |
 | instanceState | indicates the current State of a Process Instance. Usually, this Array is calculated by the `state` of every token - we call this the _mixed_ state. If all tokens have the same state, it contains only this one entry. If the tokens have different states, the Array contains every unique state only one time.<br> There is also a _single_ state with only one entry in the array. This state is set via the API, overriding and indicating the intended state which is valid for all tokens.<br><br>_RUNNING_ = instance is executing <br>_PAUSING_ = instance will be paused in the future and is waiting for every token to be paused. This can need some time because every activity (especially Script Tasks) needs to finish its execution first to not be in an inconsistent state. PAUSING is a _single_ state and will override all other states to indicate that the instance is going to pause.<br>_PAUSED_ = indicates that the instance is completely paused. After an instance is in PAUSING mode, it needs to wait for every _active_ token to go into the PAUSED state. This can take a while since the running activity is first fully executed. If all tokens are in PAUSED state or in an _end_ state, the instanceState also goes into PAUSED. PAUSED is a _single_ state and will override all other states to indicate that the instance is paused.<br>_READY_ = waiting at a GW for further tokens or at an (intermediate) catching event for the event to occur <br>_DEPLOYMENT-WAITING_ = waiting to find an appropriate next Machine for deployment <br>_FORWARDED_ = all instance tokens are forwarded to other engines, instance ended on this machine <br>_ENDED_ = all tokens have ended <br> _ABORTED_ = a Terminate end event ended all open tokens (not named "terminated" because ambiguity with the BPMN Spec for interrupting boundary events) <br>_FAILED_ = an Interrupting Error Event had occured (on a boundary or in an event subprocess)<br>_TERMINATED_ = an Interrupting Non-Error Event had occured, e.g. Timer, Condition, etc. (on a boundary or in an event subprocess)<br>_ERROR-SEMANTIC_ = for functional error within the BPMN diagram. For example, if an activity throws an error, but there is no error handler available (e.g. no error boundary event) <br>_ERROR-TECHNICAL_ = occurs if the token notices critical technical problems, e.g. a syntax error in a script <br>_ERROR-CONSTRAINT-UNFULFILLED_ = the token/instance is stopped because an execution constraint was not fulfilled (e.g. maxStorageTime) <br>_ERROR-UNKNOWN_ = is the catch-all error. It occurs if there was an error thrown that we (the devs) didn't foresee and that we could not catch by another error handler. By catching this error, we prevent that the Engine crashes and manual recovery should be possible. <br>_STOPPED_ = instance was stopped by an external application via the API, e.g. by an MS (not in mixed state)<br>_SKIPPED_ = is a very short status of a token. It occurs if a token is set to another FlowElement by an external application via the API, e.g. by an MS. The status is set, the log is written and then the token is put to the new FlowElement, resulting in overriding the token with another state like RUNNING. <br><br>The start of a process, _PAUSING/PAUSED_ and _STOPPED_ state is set by an external program via the API for the whole instance (see `/instanceState` endpoint). <br><br>If an error happens during token execution (state _ERROR-SEMANTIC or ERROR-TECHNICAL_) only this one token is stopped not the whole instance (Reason: to don't interrupt parallel processes and allow manual recovery). | X | X | X |
 | globalStartTime | time and date of the instance start |  | X | X |
-| variables | the process variables | X | X | X |
+| variables | contains the process variables and the values of the current process instance. If a variable is changed multiple times during an instance, it has a `log` with all changes (`{ "changedTime": <number: date-time in ms since 1.1.1970>, "changedBy": "<flow-node-id>", "newValue": <new-process-value>, "oldValue": <old-process-value> }`. <br><br>`"oldValue"` is omitted if it is the first value initialization, `"changedBy"` is omitted if the value was set by a start event form. | X | X | X |
 | log | contains entries about the execution of a FlowNode by the tokens (not FlowElement, i.e. no Sequence Flow). It is usually filled _after_ a FlowNode was executed. But there are also some more situations when an entry is written: if the token is forwarded to another Engine, if a splitting Gateway is reached (the incoming token is logged and deleted, new outgoing tokens are then generated), and if a boundary event occurs.<br> There are different _types_ of log entries: normal execution entry, error entry, and forwarding entry <br><br>Error Entry: _errorMessage_ is optional and only filled in case of the state _ERROR-SEMANTIC_, _ERROR-TECHNICAL_, _ERROR-CONSTRAINT-UNFULFILLED_, _ERROR-UNKNOWN_. <br><br>Forwarding Entry: If the token gets into the state _FORWARDED_, the PROCEED Engine logs the _tokenId, flowNodeId_ (which is a SequenceFlow), the _startTime_ (time before the Decider started), the _endTime_ (time when the Token is sent to the next Machine) and _nextMachine_ info. | X | X |  |
 | adaptationLog | contains entries about changes to the instance state that were triggered by a user and are not a result of regular execution |  | X |  |
 | isCurrentlyExecuted InBpmnEngine | if the local execution of the instance is still running inside the BPMN Engine (not the surrounding PROCEED Engine) | X |  |  |
@@ -191,7 +200,8 @@ An Instance in a PROCEED Engine has the following data structure:
 | token. currentFlowNodeProgress | Indicates the current progress of a FlowNode (currently only Script Task Activities are supported). | X |  |  |
 | token. milestones | Indicates the current progress of multiple milestones. A UserTask and ScriptTask can set Milestones with a `<milestone-id>` and the progress between 0 and 100. E.g. `"M1": 87`. The milestones object is written to the log and deleted from the token after the FlowNode has completed and the token moves on. | X |  |  |
 | token. actualOwner | Contains the ids of the users who worked on a user task |  | X |  |
-| token. intermediateVariablesState | Contains the changes of process variables made during the execution of the current FlowNode. They are usually not immediately written to the global variables (unless you do it on purpose within the FlowNode). When the FlowNode is successfully completed, the variables will be written to the instances variables. |  | X |  |
+| token. variablesIntermediateState | Contains the value changes of process variables made during the execution of the current FlowNode with this token. They are stored as task-local variables and not immediately written to the process instance variables. When the FlowNode is successfully completed, the variables will be written to the instances variables with time and oldValue. |  | X |  |
+| token. variablesDirectChangesInProcessInstanceScope | Contains the changes of process variables made during the execution of the current FlowNode with this token. They are immediately written to the process instance variables. (Beside the instance variables, this info is stored in the token as well for usability and to easily write it into the log.)  |  | X |  |
 | token. costsRealSetByOwner | The actual costs of the current activity, which are set during execution | X |  |  |
 | token. deciderStorageRounds | The number of Decider rounds a Token already waits for deployment | X |  |   |
 | token. deciderStorageTime | The milliseconds (number) of Storage Time inside the re-evaluation storage a Token already waits for deployment. This time is not completely correct, since it gets only updated once out of the re-evaluation storage and, again, in the decider for another round. | X |  |   |
